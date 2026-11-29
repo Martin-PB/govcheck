@@ -37,7 +37,8 @@ def sample_ruleset():
 class GitHubRulesetAuditTests(unittest.TestCase):
     def test_active_single_contributor_ruleset_is_reported_without_overclaim(self):
         report = AUDIT.audit_ruleset(sample_ruleset())
-        self.assertEqual(report["finding_count"], 0)
+        self.assertEqual(report["finding_count"], 1)
+        self.assertIn("required-status-checks-empty", {item["kind"] for item in report["findings"]})
         self.assertTrue(report["pull_request_required"])
         self.assertEqual(report["required_approving_review_count"], 0)
         self.assertEqual(report["required_status_checks"], [])

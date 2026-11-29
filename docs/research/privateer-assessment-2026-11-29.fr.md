@@ -4,25 +4,25 @@
 
 ## 1. Identité et maturité actuelle
 
-La cible est **Privateer Core (`pvtr`)**, maintenu par `privateerproj`, et non le dépôt distinct `privateer-agent` ni le seul plugin scanner GitHub.
+La cible est **[Privateer Core (`pvtr`)](../references.fr.md#r-250)**, maintenu par `privateerproj`, et non le dépôt distinct `privateer-agent` ni le seul plugin scanner GitHub.
 
 - Dépôt Core : [privateerproj/pvtr](https://github.com/privateerproj/pvtr).
 - Dernière version observée au 2026-11-29 : **v0.24.3**, publiée le 2026-11-14 ; le tag de release est l'identité source reproductible de cet instantané.
 - Licence : Apache-2.0.
-- Le projet a rejoint l'OpenSSF Sandbox le 2026-10-13. La participation Sandbox est un signal de développement/maturité du projet, pas une certification de sécurité ni une graduation.
-- Core orchestre des plugins. La documentation officielle précise que **toute la logique de validation réside dans les plugins ; Core ne vérifie rien lui-même**.
+- Le projet a rejoint l'[OpenSSF Sandbox](../references.fr.md#r-254) le 2026-10-13. La participation Sandbox est un signal de développement/maturité du projet, pas une certification de sécurité ni une graduation.
+- Core orchestre des plugins. La [documentation officielle](../references.fr.md#r-251) précise que **toute la logique de validation réside dans les plugins ; Core ne vérifie rien lui-même**.
 
-## 2. Architecture et sorties
+## 2. Architecture et sorties ([R-251](../references.fr.md#r-251))
 
 Privateer sépare cinq rôles :
 
-1. **OSPS Baseline** — catalogue externe de contrôles de sécurité.
-2. **Gemara Layer 2** — catalogue/ exigences de contrôle lisibles par machine.
+1. **[OSPS Baseline](../references.fr.md#r-252)** — catalogue externe de contrôles de sécurité.
+2. **[Gemara Layer 2](../references.fr.md#r-253)** — catalogue/exigences de contrôle lisibles par machine.
 3. **Plugin** — collecte des données d'une cible et exécution des étapes d'évaluation.
 4. **Privateer Core / SDK** — lancement des plugins, application de configuration/applicabilité et collecte des résultats.
 5. **Gemara Layer 5 EvaluationLog** — enregistrement structuré d'évaluation ; Privateer peut aussi produire des rapports JSON/SARIF et publier les résultats via des services externes.
 
-Le scanner de dépôt GitHub est le plugin OpenSSF [ossf/pvtr-github-repo-scanner](https://github.com/ossf/pvtr-github-repo-scanner), distinct de Core. Son README actuel indique que le catalogue `osps-baseline` embarqué suit la dernière Baseline incluse (2026-08), avec des versions de catalogue épinglables. Il précise que les contrôles de maturité 1 sont les plus rigoureusement testés ; les niveaux 2 et 3 peuvent être moins rigoureusement testés et certaines évaluations nécessitent une revue humaine.
+Le scanner de dépôt GitHub est le plugin OpenSSF [ossf/pvtr-github-repo-scanner](../references.fr.md#r-255), distinct de Core. Son README actuel indique que le catalogue `osps-baseline` embarqué suit la dernière Baseline incluse (2026-08), avec des versions de catalogue épinglables. Il précise que les contrôles de maturité 1 sont les plus rigoureusement testés ; les niveaux 2 et 3 peuvent être moins rigoureusement testés et certaines évaluations nécessitent une revue humaine.
 
 ## 3. Sémantique des résultats — ne pas les réduire aux statuts GovCheck
 

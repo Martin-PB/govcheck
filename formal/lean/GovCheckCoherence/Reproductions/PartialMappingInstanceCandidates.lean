@@ -40,11 +40,13 @@ structure CoverageClaim
   revisionBinding : MappingRevisionBinding
   inhabitedDomain : ∃ source, mapping.domain source
 
-/-- An operative partial mapping requires a separate active coverage claim.
-    Candidate/unknown/conflict/stale proposals are not instances of this type. -/
-structure OperativePartialMapping (SourceInstance TargetInstance : Type) where
-  mapping : TypeIndexedPartialMapping SourceInstance TargetInstance
-  coverage : CoverageClaim mapping
+/-- A mapping is operative only when accompanied by its separately typed
+    revision-bound coverage claim. Candidate/unknown/conflict/stale proposals
+    are not instances of this type. -/
+abbrev OperativePartialMapping
+    {SourceInstance TargetInstance : Type}
+    (mapping : TypeIndexedPartialMapping SourceInstance TargetInstance) :=
+  CoverageClaim mapping
 
 /-- Non-operative proposals retain uncertainty without pretending to satisfy
     the inhabited-domain obligation. -/
@@ -75,7 +77,11 @@ def boolInstanceMapping : TypeIndexedPartialMapping Bool Bool where
 
 theorem bool_domain_distinguishes_instances :
     boolInstanceMapping.domain true ∧ ¬ boolInstanceMapping.domain false := by
-  constructor <;> simp [boolInstanceMapping]
+  change true = true ∧ ¬ false = true
+  constructor
+  · rfl
+  · intro impossible
+    cases impossible
 
 /-- A Type-indexed mapping can still be empty; the carrier alone is insufficient. -/
 def emptyBoolMapping : TypeIndexedPartialMapping Bool Bool where
@@ -100,14 +106,13 @@ theorem empty_mapping_cannot_have_coverage_claim :
     ¬ Nonempty (CoverageClaim emptyBoolMapping) :=
   empty_domain_cannot_have_coverage_claim emptyBoolMapping (by
     intro source
-    simp [emptyBoolMapping])
+    change False → False
+    intro impossible
+    exact impossible)
 
 theorem empty_mapping_cannot_be_operative :
-    ¬ Nonempty { operative : OperativePartialMapping Bool Bool //
-      operative.mapping = emptyBoolMapping } := by
-  intro operativeExists
-  rcases operativeExists with ⟨operative, mappingIsEmpty⟩
-  exact empty_mapping_cannot_have_coverage_claim ⟨mappingIsEmpty ▸ operative.coverage⟩
+    ¬ Nonempty (OperativePartialMapping emptyBoolMapping) :=
+  empty_mapping_cannot_have_coverage_claim
 
 theorem witnessed_mapping_has_covered_source
     {SourceInstance TargetInstance : Type}
@@ -117,9 +122,10 @@ theorem witnessed_mapping_has_covered_source
 
 theorem operative_mapping_has_covered_source
     {SourceInstance TargetInstance : Type}
-    (mapping : OperativePartialMapping SourceInstance TargetInstance) :
-    ∃ source, mapping.mapping.domain source :=
-  mapping.coverage.inhabitedDomain
+    {mapping : TypeIndexedPartialMapping SourceInstance TargetInstance}
+    (claim : OperativePartialMapping mapping) :
+    ∃ source, mapping.domain source :=
+  claim.inhabitedDomain
 
 def emptyDomainUnknownProposal : NonOperativeMappingProposal where
   status := .unknown

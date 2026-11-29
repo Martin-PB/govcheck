@@ -96,11 +96,17 @@ theorem empty_domain_cannot_have_coverage_claim
   rcases claim.inhabitedDomain with ⟨source, sourceInDomain⟩
   exact empty source sourceInDomain
 
-theorem empty_mapping_cannot_be_operative :
+theorem empty_mapping_cannot_have_coverage_claim :
     ¬ Nonempty (CoverageClaim emptyBoolMapping) :=
   empty_domain_cannot_have_coverage_claim emptyBoolMapping (by
     intro source
     simp [emptyBoolMapping])
+
+theorem empty_mapping_cannot_be_operative :
+    ¬ Nonempty (OperativePartialMapping Bool Bool) := by
+  intro operativeExists
+  rcases operativeExists with ⟨operative⟩
+  exact empty_mapping_cannot_have_coverage_claim ⟨operative.coverage⟩
 
 theorem witnessed_mapping_has_covered_source
     {SourceInstance TargetInstance : Type}

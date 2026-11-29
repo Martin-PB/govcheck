@@ -49,6 +49,21 @@ Il ne s'agit pas encore d'une preuve complète de cohérence du métamodèle. En
 
 Le terme de preuve est vérifié par le noyau Lean épinglé, mais les champs `premises`, `assumptions`, `kernelIdentity` et `kernelVersion` sont des métadonnées de provenance qui ne sont pas encore reliées mécaniquement à la fermeture complète des dépendances du terme de preuve. Les identifiants de Claims sont associés à des propositions Lean dans le sujet de la correspondance, mais aucun analyseur de production n'a encore été démontré comme préservant cette liaison. Les candidats approximatifs, limités à la traçabilité ou non pris en charge sont des valeurs non opérationnelles de type `MappingProposal` ; ils ne portent aucune preuve sémantique.
 
+## Limite de composition des mappings partiels
+
+La reproduction importée
+[`Reproductions.PartialMappingComposition](GovCheckCoherence/Reproductions/PartialMappingComposition.lean)
+construit deux ponts partiels dont les domaines d'entrée sont habités, mais
+dont la composition possède un domaine vide. Le premier pont associe la source
+à une instance Bool existentielle ; le domaine du second pont sélectionne une
+autre instance. Lean démontre que les deux domaines d'entrée sont habités et
+que le domaine composé est vide.
+
+Cela consigne une limite de l'interface actuelle des types et de la composition.
+Cela n'adopte aucune exigence normative de non-vacuité et ne modifie pas le
+contrat de mapping opérationnel. En particulier, la non-vacuité de chacun des
+domaines d'entrée n'est pas préservée par composition.
+
 ## Statut de vérification
 
 L'API de correspondance renforcée a été compilée et auditée quant à ses axiomes avec la chaîne Lean 4.19.0 épinglée dans [l'exécution de workflow 43437994055](https://github.com/Martin-PB/govcheck/actions/runs/43437994055), sur la révision source formelle `6580daaeef6c506b0a2da30c790cac43481a15f3`. Le workflow a compilé `GovCheckCoherence`, audité 36 déclarations sous `GovCheckCoherence.Proofs` (toutes dans la liste d'autorisation configurée `propext`, `Classical.choice`, `Quot.sound`) et le rapport explicite `#print axioms` n'a trouvé aucun axiome pour les déclarations de théorèmes répertoriées. Le catalogue des artefacts consigne cette révision exacte vérifiée et cette exécution de workflow.

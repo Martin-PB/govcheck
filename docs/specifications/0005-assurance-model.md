@@ -75,6 +75,38 @@ Report claims, status, evidence, assumptions, limitations, state binding, proven
 
 A conforming implementation binds evidence to exact states/governance revisions, exposes assumptions/TCB, preserves contradictions and invalidations, distinguishes bounded from exhaustive exploration, accounts for proof axioms/kernel, and requires conformance evidence before implementation-level claims. No engine or proof infrastructure exists yet.
 
+## Worked mixed-chain examples (illustrative, not adopted policy)
+
+The following fictional examples make the claim/evidence/conformance/decision boundaries concrete. They are explanatory records, not GovCheck test results or normative acceptance rules.
+
+### Example A — a mixed chain with its limits preserved
+
+| Record | Relation/method | Exact scope | Result and limit |
+|---|---|---|---|
+| `REQ-17@r4` | Human-approved interpretation of a requirement sentence | Source document digest, fragment, interpreter, approver and date are recorded | Establishes the approved interpretation only; the original natural-language statement is not mechanically proved. |
+| `MODEL-17@c8` | Formalization of that interpretation | Proposition digest, model revision, assumptions `H1,H2`, and mapping rationale | The model is a representation of the interpretation; fidelity remains a separate claim. |
+| `PROOF-17@p2` | Lean kernel checks theorem `M17` | Exact proposition, Lean/kernel version, imported theorem closure and axioms | Establishes `M17` under `H1,H2`; it does not prove the interpretation or implementation correct. |
+| `MC-17@run9` | TLC model check | Exact TLA+ module/configuration, constants, bounds, tool digest and completion state | No counterexample in the explored finite state space; not an unbounded theorem. |
+| `TEST-17@run12` | Test suite executes implementation against selected cases | Exact candidate, environment, test version and input set | The selected cases passed; this is empirical testimony, not a proof of refinement. |
+| `CONF-17` | Implementation-to-model conformance claim | Requires a declared refinement relation and a separate conformance method | **Unknown / not established** until that obligation is discharged. |
+| `DEC-17` | Authority decision over the exact candidate | Candidate/base/governance identities, decision authority, scope and effective event | A separate act; it cannot be inferred from `PROOF-17`, `MC-17` or `TEST-17`. |
+
+A truthful summary is: **“The model theorem was kernel-checked under H1/H2; the bounded model check completed without a counterexample; selected implementation tests passed; implementation conformance and acceptance are not established by these results.”**
+
+### Example B — an invalid compressed claim
+
+The summary **“The implementation is formally verified because the tests pass and TLC found no counterexample”** is invalid. It conflates three subjects and methods: test execution concerns selected implementation cases; TLC concerns the exact bounded model/configuration; the Lean theorem concerns the exact proposition and assumptions. No refinement/conformance relation connects them in this example.
+
+### Example C — provenance is not semantic derivation
+
+A PROV-O `wasDerivedFrom` assertion from `artifact-B@b2` to `artifact-A@a5` records provenance lineage. It does not establish that requirement B logically follows from requirement A, that B refines A, or that B is true. A GovCheck semantic `derives` claim needs its own relation profile, rule/rationale and proof/evidence obligation. Preserve the native provenance edge separately ([R-24](../references.md#r-24), [R-102](../references.md#r-102)).
+
+### Example D — a verification verdict is not a decision
+
+A SysML verification result of `Inconclusive` or `Error` must not be normalized to `Pass` or `Fail`. The source verdict, method, subject/configuration and context remain intact; any GovCheck conversion is a separately specified mapping. Nor does a `Pass` verdict authorize publication: acceptance is an authority-bound decision (see [R-245](../references.md#r-245) for a source-level grammar issue, not an adopted semantic correction).
+
+These examples complement [Architecture 0021](../architecture/0021-assurance-claims-and-freshness.md) and [Specification 0008](0008-interoperable-assurance-attestations.md). A report may summarize a chain only if it preserves every material assumption, subject/revision, method, outcome, freshness state and unresolved link.
+
 ## Bibliographic references
 
 - [R-05 — TLA+ and TLC state-transition modeling](../references.md#r-05)

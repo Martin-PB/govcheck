@@ -341,7 +341,7 @@
 <a id="r-24"></a>
 
 ### R-24 — W3C PROV-O
-- **Cité par :** [0017](architecture/0017-artifact-identity-revision-and-versioning.fr.md), [0018](architecture/0018-version-governance-and-compatibility-authority.fr.md) · [ADR 0004](decisions/0004-semantic-versioning-contracts.fr.md) · [Portefeuille de travaux](work-portfolio/README.fr.md), [ADR 0007](decisions/0007-mandatory-sources.fr.md) · [matrice candidate de relations typées](research/typed-metamodel-relation-candidate.fr.md), [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md)
+- **Cité par :** [0017](architecture/0017-artifact-identity-revision-and-versioning.fr.md), [0018](architecture/0018-version-governance-and-compatibility-authority.fr.md) · [ADR 0004](decisions/0004-semantic-versioning-contracts.fr.md) · [Portefeuille de travaux](work-portfolio/README.fr.md), [ADR 0007](decisions/0007-mandatory-sources.fr.md) · [matrice candidate de relations typées](research/typed-metamodel-relation-candidate.fr.md), [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md), [modèle d'assurance 0005](specifications/0005-assurance-model.fr.md)
 
 - **Sources primaires :** [PROV-O — Recommandation W3C du 30 avril 2013](https://www.w3.org/TR/prov-o/) · [Vue d'ensemble PROV](https://www.w3.org/TR/prov-overview/).
 - **Note de version :** PROV-O exprime le modèle de données PROV en OWL 2 et est extensible ; GovCheck l'utilise uniquement comme vocabulaire de provenance.
@@ -1029,7 +1029,7 @@
 
 <a id="r-102"></a>
 ### R-102 — Famille W3C PROV
-- **Cité par :** [0027-domain-semantic-standards-decisions-and-bootstrap](architecture/0027-domain-semantic-standards-decisions-and-bootstrap.fr.md), [metamodel-design-dossier](decisions/metamodel-design-dossier.fr.md), [metamodel-ontology-reuse-assessment](research/metamodel-ontology-reuse-assessment.fr.md) · [matrice candidate de relations typées](research/typed-metamodel-relation-candidate.fr.md), [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md)
+- **Cité par :** [0027-domain-semantic-standards-decisions-and-bootstrap](architecture/0027-domain-semantic-standards-decisions-and-bootstrap.fr.md), [metamodel-design-dossier](decisions/metamodel-design-dossier.fr.md), [metamodel-ontology-reuse-assessment](research/metamodel-ontology-reuse-assessment.fr.md) · [matrice candidate de relations typées](research/typed-metamodel-relation-candidate.fr.md), [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md), [modèle d'assurance 0005](specifications/0005-assurance-model.fr.md)
 - **Source primaire :** [Vue d'ensemble W3C PROV](https://www.w3.org/TR/prov-overview/)
 - **Concepts pertinents :** famille de modèles de provenance interopérables couvrant entités, activités, agents et relations de dérivation/attribution, avec modèle de données, ontologie, contraintes et spécifications de sérialisation.
 - **Utilité pour GovCheck :** vocabulaire et famille de représentations candidates pour la provenance des décisions, sources, artefacts générés, observations et preuves.
@@ -1746,4 +1746,4 @@
 - **Source primaire :** [SYSML21-737 — SatisfyRequirementUsage production makes assert and not mandatory](https://issues.omg.org/issues/SYSML21-737).
 - **Utilité :** relève une incohérence grammaticale entre la production SatisfyRequirementUsage de SysML 2.0 et les exemples/l'implémentation pilote, reprise dans les éléments SysML 2.1 Beta 2 selon l'issue.
 - **Limite :** il s'agit d'une question de grammaire, pas d'une redéfinition de la sémantique de satisfaction. Ne pas traiter le rapport d'issue comme une correction adoptée ni normaliser silencieusement le texte source.
-- **Cité par :** [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md).
+- **Cité par :** [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md)., [modèle d'assurance 0005](specifications/0005-assurance-model.fr.md)

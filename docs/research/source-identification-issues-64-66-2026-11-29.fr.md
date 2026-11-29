@@ -10,7 +10,7 @@ L'archive source est `Évaluer l’intégration des dépôts.pdf` (224 pages). I
 
 Le passage nomme explicitement **Microsoft Agent Package Manager** et le décrit comme un gestionnaire de dépendances versionnées pour les instructions agents, skills et serveurs MCP. Le lien visible dans le PDF est tronqué (`microsoft.githu…`) ; l'archive seule ne fournit donc pas une URL complète.
 
-**Statut d'identité : confirmé.** Le projet officiel actuel est [`microsoft/apm`](https://github.com/microsoft/apm), avec sa documentation officielle sur [microsoft.github.io/apm](https://microsoft.github.io/apm/). Sa description identifie APM / Agent Package Manager et documente manifestes, lockfiles, installation de dépendances et politiques. Le nom et les fonctions correspondent fortement au passage historique ; la source est cataloguée R-246.
+**Statut d'identité : confirmé.** Le projet officiel actuel est [`microsoft/apm`](https://github.com/microsoft/apm), avec sa documentation officielle sur [microsoft.github.io/apm](https://microsoft.github.io/apm/). Sa description identifie APM / Agent Package Manager et documente manifestes, lockfiles, installation de dépendances et politiques. Le nom et les fonctions correspondent fortement au passage historique ; la source est cataloguée [R-246](../references.fr.md#r-246).
 
 **Disposition GovCheck :** candidat informatif pour la distribution/reproductibilité du contexte destiné aux agents. Il n'est pas adopté comme autorité normative de gouvernance et ne prouve ni la correction sémantique des instructions ni le contrôle de toutes les actions de chaque harness.
 
@@ -31,9 +31,9 @@ Le passage nomme explicitement **Microsoft Agent Package Manager** et le décrit
 Le passage **n'établit pas** que le nom désigne Alfred Tarski, ni n'identifie un logiciel ou système formel précis.
 
 Une vérification de sources primaires révèle plusieurs projets distincts portant le nom Tarski :
-- [Tarski AI Planning Modeling Framework](https://github.com/aig-upf/tarski), framework Python pour représentations de planification telles que PDDL/FSTRIPS/RDDL ;
-- [Tarski's World](https://github.com/spamegg1/tarski), outil pédagogique de sémantique de la logique du premier ordre ;
-- [Tarski pour formules de Tarski / ensembles semi-algébriques](https://github.com/chriswestbrown/tarski).
+- [Tarski AI Planning Modeling Framework (R-247)](../references.fr.md#r-247), framework Python pour représentations de planification telles que PDDL/FSTRIPS/RDDL ;
+- [Tarski's World (R-248)](../references.fr.md#r-248), outil pédagogique de sémantique de la logique du premier ordre ;
+- [Système de formules semi-algébriques Tarski (R-249)](../references.fr.md#r-249).
 
 Aucun n'est identifié comme le vérificateur visé dans la conversation archivée. Le premier est un framework de planification, le deuxième un outil pédagogique de sémantique, le troisième un système de calcul symbolique ; aucun ne doit être substitué silencieusement au référent inconnu.
 
@@ -41,7 +41,7 @@ Aucun n'est identifié comme le vérificateur visé dans la conversation archiv�
 
 ## Résultat
 
-- #64 : identité confirmée ; source officielle ajoutée comme R-246, avec usage et limites explicites.
+- #64 : identité confirmée ; source officielle ajoutée comme [R-246](../references.fr.md#r-246), avec usage et limites explicites.
 - #65 : inconnu conservé ; aucune expansion ni entrée au catalogue.
 - #66 : inconnu conservé ; pages 143/146 enregistrées ; aucun projet ni référence adopté.
 

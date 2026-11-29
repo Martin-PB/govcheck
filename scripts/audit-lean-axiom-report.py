@@ -17,11 +17,23 @@ def parse_axiom_report(report: str) -> list[dict[str, Any]]:
             continue
         prefix, suffix = line.split("depends on axioms:", 1)
         suffix = suffix.strip()
+        declaration = prefix.strip().strip("'\\\"")
+        if not declaration:
+            declarations.append({
+                "declaration": "",
+                "axioms": [],
+                "parseError": "axiom report line has no declaration name",
+            })
+            continue
         if not (suffix.startswith("[") and suffix.endswith("]")):
+            declarations.append({
+                "declaration": declaration,
+                "axioms": [],
+                "parseError": "malformed axiom list; expected bracketed output",
+            })
             continue
         body = suffix[1:-1].strip()
         axioms = sorted({item.strip() for item in body.split(",") if item.strip()})
-        declaration = prefix.strip().strip("'\"")
         declarations.append({"declaration": declaration, "axioms": axioms})
     return declarations
 
@@ -37,6 +49,13 @@ def audit_report(report: str, allowed: set[str] | None = None) -> dict[str, Any]
             "reason": "no '#print axioms' declaration report found; refusing to treat missing output as clean",
         })
     for declaration in declarations:
+        if declaration.get("parseError"):
+            findings.append({
+                "declaration": declaration["declaration"],
+                "axiom": "",
+                "reason": declaration["parseError"],
+            })
+            continue
         for axiom in declaration["axioms"]:
             if axiom not in allowlist:
                 findings.append({

@@ -99,11 +99,11 @@ The summary **“The implementation is formally verified because the tests pass 
 
 ### Example C — provenance is not semantic derivation
 
-A PROV-O `wasDerivedFrom` assertion from `artifact-B@b2` to `artifact-A@a5` records provenance lineage. It does not establish that requirement B logically follows from requirement A, that B refines A, or that B is true. A GovCheck semantic `derives` claim needs its own relation profile, rule/rationale and proof/evidence obligation. Preserve the native provenance edge separately (R-24, R-102).
+A PROV-O `wasDerivedFrom` assertion from `artifact-B@b2` to `artifact-A@a5` records provenance lineage. It does not establish that requirement B logically follows from requirement A, that B refines A, or that B is true. A GovCheck semantic `derives` claim needs its own relation profile, rule/rationale and proof/evidence obligation. Preserve the native provenance edge separately ([R-24](../references.md#r-24), [R-102](../references.md#r-102)).
 
 ### Example D — a verification verdict is not a decision
 
-A SysML verification result of `Inconclusive` or `Error` must not be normalized to `Pass` or `Fail`. The source verdict, method, subject/configuration and context remain intact; any GovCheck conversion is a separately specified mapping. Nor does a `Pass` verdict authorize publication: acceptance is an authority-bound decision (see R-245 for a source-level grammar issue, not an adopted semantic correction).
+A SysML verification result of `Inconclusive` or `Error` must not be normalized to `Pass` or `Fail`. The source verdict, method, subject/configuration and context remain intact; any GovCheck conversion is a separately specified mapping. Nor does a `Pass` verdict authorize publication: acceptance is an authority-bound decision (see [R-245](../references.md#r-245) for a source-level grammar issue, not an adopted semantic correction).
 
 These examples complement [Architecture 0021](../architecture/0021-assurance-claims-and-freshness.md) and [Specification 0008](0008-interoperable-assurance-attestations.md). A report may summarize a chain only if it preserves every material assumption, subject/revision, method, outcome, freshness state and unresolved link.
 

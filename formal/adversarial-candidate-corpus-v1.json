@@ -1,8 +1,8 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.4.0",
+  "corpusVersion": "1.5.0",
   "schemaVersion": 1,
-  "sourceRevision": "89e80cc43ecd9b955a948f1f2818fb1c98391d67",
+  "sourceRevision": "c4c2c5c86ab885637d101bcf47e0abdd2c6794a7",
   "recordedOn": "2026-11-29",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
@@ -341,14 +341,15 @@
       "category": "pijul-remote-enforcement",
       "attack": "Publish through a Pijul remote/Nest path that bypasses a local hook.",
       "expectedOutcome": "reject-or-explicitly-unsupported",
-      "coverageStatus": "planned",
-      "candidateBinding": "Future fixture must pin Pijul change identity and target channel/remote.",
-      "basePolicyBinding": "Requires a controlled remote/server policy and exact governance revision.",
+      "coverageStatus": "tested-unit",
+      "candidateBinding": "The isolated Pijul journal observer test supplies a synthetic Pijul-native channel candidate and change-set provenance record bound to an exact repository and governance scope. No remote push or Nest server is invoked.",
+      "basePolicyBinding": "The local observer accepts only channel-state-observed and push-attempt-observed. The test attempts remote-accepted, requires an explicit unsupported-observation error, and verifies that the journal remains unchanged.",
       "evidence": [
-        "docs/research/acceptance-boundary-enforcement-2026-11.md"
+        "govcheck/pijul_journal.py",
+        "tests/test_pijul_journal.py::test_remote_acceptance_claim_is_not_a_supported_observation_kind"
       ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "No mandatory remote Pijul enforcement adapter is implemented."
+      "limitation": "This proves that the local provenance observer cannot be misused to record a remote acceptance claim. It does not reject or authorize an actual Pijul/Nest remote push, prove server-side enforcement, or establish that a local hook cannot be bypassed."
     },
     {
       "id": "AC-022",

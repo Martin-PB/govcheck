@@ -73,6 +73,38 @@ Rapporter claims, statut, preuves, hypothèses, limites, état lié, provenance,
 
 Une implémentation conforme lie les preuves aux états/révisions exacts, expose hypothèses/TCB, conserve contradictions et invalidations, distingue exploration bornée/exhaustive, comptabilise axiomes/noyau et exige des preuves de conformité avant toute affirmation sur le programme. Aucun moteur ni dispositif de preuve n'existe encore.
 
+## Exemples de chaînes mixtes (illustratifs, sans adoption)
+
+Les exemples fictifs suivants rendent concrètes les frontières entre affirmation, évidence, conformité et décision. Ce sont des enregistrements explicatifs, pas des résultats de tests GovCheck ni des règles normatives d'acceptation.
+
+### Exemple A — chaîne mixte dont les limites sont préservées
+
+| Enregistrement | Relation/méthode | Portée exacte | Résultat et limite |
+|---|---|---|---|
+| `REQ-17@r4` | Interprétation humaine approuvée d'une phrase d'exigence | Digest du document source, fragment, interprète, approbateur et date | Établit uniquement l'interprétation approuvée ; le texte naturel original n'est pas prouvé mécaniquement. |
+| `MODEL-17@c8` | Formalisation de cette interprétation | Digest de la proposition, révision du modèle, hypothèses `H1,H2` et justification du mapping | Le modèle représente l'interprétation ; sa fidélité reste une affirmation distincte. |
+| `PROOF-17@p2` | Vérification du théorème `M17` par le noyau Lean | Proposition exacte, version Lean/noyau, clôture des théorèmes importés et axiomes | Établit `M17` sous `H1,H2` ; ne prouve ni l'interprétation ni la correction de l'implémentation. |
+| `MC-17@run9` | Model checking TLC | Module/configuration TLA+ exacts, constantes, bornes, digest outil et état d'achèvement | Aucun contre-exemple dans l'espace fini exploré ; pas un théorème non borné. |
+| `TEST-17@run12` | Exécution de tests sur des cas sélectionnés de l'implémentation | Candidat exact, environnement, version des tests et jeu d'entrées | Les cas sélectionnés réussissent ; c'est un témoignage empirique, pas une preuve de raffinement. |
+| `CONF-17` | Affirmation de conformité implémentation-vers-modèle | Nécessite une relation de raffinement déclarée et une méthode de conformité séparée | **Inconnu / non établi** tant que l'obligation n'est pas satisfaite. |
+| `DEC-17` | Décision d'autorité sur le candidat exact | Identités candidat/base/gouvernance, autorité, portée et événement d'effet | Acte séparé ; ne se déduit pas de `PROOF-17`, `MC-17` ou `TEST-17`. |
+
+Résumé fidèle : **« Le théorème du modèle a été vérifié par le noyau sous H1/H2 ; le model checking borné s'est terminé sans contre-exemple ; certains tests de l'implémentation ont réussi ; la conformité de l'implémentation et l'acceptation ne sont pas établies par ces résultats. »**
+
+### Exemple B — résumé compressé invalide
+
+Le résumé **« L'implémentation est formellement vérifiée puisque les tests passent et que TLC n'a trouvé aucun contre-exemple »** est invalide. Il confond trois sujets et méthodes : les tests portent sur des cas sélectionnés de l'implémentation ; TLC porte sur le modèle/configuration bornés exacts ; le théorème Lean porte sur la proposition et les hypothèses exactes. Aucun lien de raffinement/conformité ne les relie dans cet exemple.
+
+### Exemple C — la provenance n'est pas une dérivation sémantique
+
+Une assertion PROV-O `wasDerivedFrom` de `artifact-B@b2` vers `artifact-A@a5` enregistre une filiation de provenance. Elle n'établit pas que l'exigence B découle logiquement de A, que B raffine A ou que B est vraie. Une affirmation GovCheck de dérivation sémantique `derives` exige son propre profil de relation, sa règle/justification et une obligation de preuve/évidence. Préserver séparément le lien de provenance natif ([R-24](../references.fr.md#r-24), [R-102](../references.fr.md#r-102)).
+
+### Exemple D — un verdict de vérification n'est pas une décision
+
+Un résultat de vérification SysML `Inconclusive` ou `Error` ne doit pas être normalisé en `Pass` ou `Fail`. Le verdict source, la méthode, le sujet/configuration et le contexte restent intacts ; toute conversion GovCheck est un mapping spécifié séparément. Un verdict `Pass` n'autorise pas non plus la publication : l'acceptation est une décision liée à l'autorité (voir [R-245](../references.fr.md#r-245) pour une question grammaticale de source, pas une correction sémantique adoptée).
+
+Ces exemples complètent [l'Architecture 0021](../architecture/0021-assurance-claims-and-freshness.fr.md) et la [Spécification 0008](0008-interoperable-assurance-attestations.fr.md). Un rapport ne peut résumer une chaîne que s'il préserve chaque hypothèse importante, sujet/révision, méthode, résultat, état de fraîcheur et lien non résolu.
+
 ## Références bibliographiques
 
 - [R-05 — TLA+ et TLC](../references.fr.md#r-05)

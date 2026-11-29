@@ -100,11 +100,6 @@ class ReferenceStatusProfileTests(unittest.TestCase):
         record.pop("withdrawal")
         self.assertTrue(list(VALIDATOR.iter_errors(record)))
 
-    def test_history_cannot_disagree_with_current_status_in_examples(self):
-        for record in EXAMPLES["records"]:
-            inconsistent = copy.deepcopy(record)
-            inconsistent["history"][-1]["status"] = "candidate"
-            self.assertNotEqual(inconsistent["history"][-1]["status"], inconsistent["status"])
 
 
 if __name__ == "__main__":

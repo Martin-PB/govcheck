@@ -341,7 +341,7 @@
 
 <a id="r-24"></a>
 ### R-24 — W3C PROV-O
-- **Cited by:** [0017](architecture/0017-artifact-identity-revision-and-versioning.md), [0018](architecture/0018-version-governance-and-compatibility-authority.md) · [ADR 0004](decisions/0004-semantic-versioning-contracts.md) · [Work portfolio](work-portfolio/README.md), [ADR 0007](decisions/0007-mandatory-sources.md) · [typed metamodel relation candidate](research/typed-metamodel-relation-candidate.md), [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md)
+- **Cited by:** [0017](architecture/0017-artifact-identity-revision-and-versioning.md), [0018](architecture/0018-version-governance-and-compatibility-authority.md) · [ADR 0004](decisions/0004-semantic-versioning-contracts.md) · [Work portfolio](work-portfolio/README.md), [ADR 0007](decisions/0007-mandatory-sources.md) · [typed metamodel relation candidate](research/typed-metamodel-relation-candidate.md), [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md), [assurance model 0005](specifications/0005-assurance-model.md)
 
 - **Primary sources:** [PROV-O — W3C Recommendation, 30 April 2013](https://www.w3.org/TR/prov-o/) · [PROV overview](https://www.w3.org/TR/prov-overview/).
 - **Version note:** PROV-O expresses the PROV data model in OWL 2 and is extensible; GovCheck uses it as provenance vocabulary only.
@@ -1027,7 +1027,7 @@
 
 <a id="r-102"></a>
 ### R-102 — W3C PROV family
-- **Cited by:** [0027-domain-semantic-standards-decisions-and-bootstrap](architecture/0027-domain-semantic-standards-decisions-and-bootstrap.md), [metamodel-design-dossier](decisions/metamodel-design-dossier.md), [metamodel-ontology-reuse-assessment](research/metamodel-ontology-reuse-assessment.md) · [typed metamodel relation candidate](research/typed-metamodel-relation-candidate.md), [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md)
+- **Cited by:** [0027-domain-semantic-standards-decisions-and-bootstrap](architecture/0027-domain-semantic-standards-decisions-and-bootstrap.md), [metamodel-design-dossier](decisions/metamodel-design-dossier.md), [metamodel-ontology-reuse-assessment](research/metamodel-ontology-reuse-assessment.md) · [typed metamodel relation candidate](research/typed-metamodel-relation-candidate.md), [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md), [assurance model 0005](specifications/0005-assurance-model.md)
 - **Primary source:** [W3C PROV overview](https://www.w3.org/TR/prov-overview/)
 - **Relevant concepts:** interoperable provenance models for entities, activities, agents and derivation/attribution, with data model, ontology, constraints and serialization specifications.
 - **Use in GovCheck:** candidate vocabulary and representation family for provenance across decisions, sources, generated artifacts, observations and evidence.
@@ -1745,4 +1745,4 @@
 - **Primary source:** [SYSML21-737 — SatisfyRequirementUsage production makes assert and not mandatory](https://issues.omg.org/issues/SYSML21-737).
 - **Use:** records a grammar inconsistency between the SysML 2.0 SatisfyRequirementUsage production and examples/pilot implementation, carried into the SysML 2.1 Beta 2 material according to the issue.
 - **Limit:** this is a grammar issue, not a redefinition of satisfaction semantics. Do not treat the issue report as an adopted correction or silently normalize source text.
-- **Cited by:** [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md).
+- **Cited by:** [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md)., [assurance model 0005](specifications/0005-assurance-model.md)

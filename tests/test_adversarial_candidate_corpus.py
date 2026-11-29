@@ -62,7 +62,7 @@ class AdversarialCandidateCorpusTests(unittest.TestCase):
         self.assertEqual(statuses["AC-016"], "model-only")
         self.assertEqual(statuses["AC-017"], "tested-unit")
         self.assertEqual(statuses["AC-018"], "tested-unit")
-        self.assertEqual(statuses["AC-019"], "planned")
+        self.assertEqual(statuses["AC-019"], "tested-integration")
         self.assertEqual(statuses["AC-020"], "not-demonstrated")
         self.assertEqual(statuses["AC-021"], "planned")
         self.assertEqual(statuses["AC-022"], "planned")

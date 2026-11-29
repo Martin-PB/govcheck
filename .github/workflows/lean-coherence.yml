@@ -62,6 +62,13 @@ jobs:
       - name: Report axioms used by bridge-composition theorems
         working-directory: formal/lean
         run: lake env lean GovCheckCoherence/CompositionAxiomReport.lean
+
+      - name: Compare instance-indexed partial-mapping candidates and audit their axioms
+        working-directory: formal/lean
+        run: |
+          set -o pipefail
+          lake env lean GovCheckCoherence/PartialMappingInstanceCandidatesAxiomReport.lean 2>&1 | tee /tmp/govcheck-partial-mapping-candidates.txt
+          python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-partial-mapping-candidates.txt
  
       - name: Confirm axiom audit rejects adversarial sorry and unapproved axiom
         working-directory: formal/lean

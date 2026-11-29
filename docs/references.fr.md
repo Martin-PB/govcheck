@@ -1758,7 +1758,7 @@
 - **Provenance historique :** « Évaluer l’intégration des dépôts.pdf », page 174 du PDF, section C, nomme explicitement « Microsoft Agent Package Manager » et le décrit comme un outil de distribution/dépendances versionnées pour les instructions agents, skills et serveurs MCP. L'URL du dépôt affichée dans le PDF est tronquée ; le dépôt officiel actuel confirme l'identité.
 - **Utilité pour GovCheck :** informe l'étude d'une éventuelle couche de distribution et de reproductibilité des instructions et déclarations d'outils destinées aux agents.
 - **Limite :** APM gère les dépendances de contexte agent et leur installation/politique ; ce n'est pas l'autorité normative de GovCheck, ne prouve pas la sémantique des instructions et ne contrôle pas toutes les actions de chaque harness.
-- **Cité par :** [dossier d'identification des sources](research/source-identification-issues-64-66-2026-11-29.fr.md)., [Portefeuille de travaux (EN)](work-portfolio/work-items.md)
+- **Cité par :** [dossier d'identification des sources](research/source-identification-issues-64-66-2026-11-29.fr.md)., [Portefeuille de travaux](work-portfolio/work-items.fr.md)
 
 
 <a id="r-247"></a>

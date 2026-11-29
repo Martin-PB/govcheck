@@ -43,6 +43,8 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         self.assertEqual(report["required_status_checks"], [])
         self.assertEqual(report["required_check_liveness"], "not_applicable_no_required_status_checks")
         self.assertEqual(report["effective_govcheck_acceptance_gate"], "not-established")
+        self.assertEqual(report["branch_protection_endpoint"], "not-inspected")
+        self.assertIn("required-status-checks-rule-missing", {item["kind"] for item in report["findings"]})
 
     def test_bypass_actor_is_a_finding(self):
         document = sample_ruleset()
@@ -64,6 +66,34 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         document["rules"][2]["parameters"]["required_approving_review_count"] = 1
         report = AUDIT.audit_ruleset(document)
         self.assertIn("approval-count-mismatch", {item["kind"] for item in report["findings"]})
+
+    def test_ruleset_scope_must_exclude_every_non_default_branch(self):
+        document = sample_ruleset()
+        document["conditions"]["ref_name"]["include"] = ["~DEFAULT_BRANCH", "refs/heads/release"]
+        report = AUDIT.audit_ruleset(document)
+        self.assertFalse(report["default_branch_scoped"])
+        self.assertIn("default-branch-not-explicitly-protected", {item["kind"] for item in report["findings"]})
+
+    def test_duplicate_rules_are_reported(self):
+        document = sample_ruleset()
+        document["rules"].append({"type": "pull_request", "parameters": {"required_approving_review_count": 0}})
+        report = AUDIT.audit_ruleset(document)
+        self.assertIn("duplicate-rule-types", {item["kind"] for item in report["findings"]})
+
+    def test_required_checks_need_strict_freshness(self):
+        document = sample_ruleset()
+        document["rules"][-1]["parameters"]["required_status_checks"] = [
+            {"context": "govcheck-check", "app_id": 15368}
+        ]
+        report = AUDIT.audit_ruleset(document)
+        self.assertIn("required-check-liveness-unverified", {item["kind"] for item in report["findings"]})
+        self.assertIn("required-check-freshness-not-strict", {item["kind"] for item in report["findings"]})
+
+    def test_missing_required_status_check_array_is_malformed(self):
+        document = sample_ruleset()
+        del document["rules"][-1]["parameters"]["required_status_checks"]
+        report = AUDIT.audit_ruleset(document)
+        self.assertIn("required-status-checks-malformed", {item["kind"] for item in report["findings"]})
 
     def test_pull_request_rule_is_required(self):
         document = sample_ruleset()

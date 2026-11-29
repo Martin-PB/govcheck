@@ -38,6 +38,10 @@ def audit_registry(
     except (OSError, json.JSONDecodeError) as exc:
         return [f"cannot read registry/schema: {exc}"]
 
+    if not isinstance(registry, dict):
+        return ["registry must be a JSON object"]
+    if not isinstance(schema, dict):
+        return ["schema must be a JSON object"]
     if registry.get("registryStatus") not in {"research-only; not adopted", "adopted"}:
         errors.append("registryStatus must explicitly state candidate/non-adopted or adopted")
     snapshot = registry.get("catalogueSnapshot")
@@ -76,7 +80,9 @@ def audit_registry(
             errors.append(f"{reference_id} {location}: {error.message}")
         if reference_id not in en_ids or reference_id not in fr_ids:
             errors.append(f"status record references unknown catalogue ID: {reference_id}")
-        provenance = record.get("provenance") or {}
+        provenance = record.get("provenance")
+        if not isinstance(provenance, dict):
+            provenance = {}
         if provenance.get("catalogueRevision") != snapshot:
             errors.append(f"{reference_id} catalogue revision differs from registry snapshot")
         expected_anchor = reference_id.lower()
@@ -84,8 +90,10 @@ def audit_registry(
             errors.append(f"{reference_id} entryAnchor does not match referenceId")
         history = record.get("history")
         status = record.get("status")
-        if isinstance(history, list) and history and history[-1].get("status") != status:
-            errors.append(f"{reference_id} current status differs from latest history item")
+        if isinstance(history, list) and history:
+            latest = history[-1]
+            if not isinstance(latest, dict) or latest.get("status") != status:
+                errors.append(f"{reference_id} current status differs from latest history item")
         if (
             registry.get("registryStatus") != "adopted"
             and status == "normative-for-commitment"

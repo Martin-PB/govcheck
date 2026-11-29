@@ -85,6 +85,20 @@ the mapping subject, but no production parser has yet been proven to preserve
 that binding. Approximate, traceability-only and unsupported candidates are
 non-operative `MappingProposal` values; they do not carry a semantic proof.
 
+## Partial-mapping composition boundary
+
+The imported reproduction
+[`Reproductions.PartialMappingComposition](GovCheckCoherence/Reproductions/PartialMappingComposition.lean)
+constructs two partial bridges with inhabited input domains whose composition
+has an empty domain. The first bridge maps to one existential Bool instance;
+the second partial domain selects a different instance. Lean proves both input
+domains inhabited and the composed domain empty.
+
+This records a limitation of the current type/composition interface. It does
+not adopt a normative non-emptiness requirement or change the operative mapping
+contract. In particular, non-emptiness of each input domain is not a
+composition-preserving property.
+
 ## Verification status
 
 The tightened mapping API was built and axiom-audited successfully with the

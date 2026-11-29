@@ -18,7 +18,7 @@ GovCheck dispose actuellement de plusieurs workflows GitHub Actions, avec des d�
 | Wrappers TLA et autres workflows de modèles | Majoritairement `pull_request` et `push` filtrés par chemins ; workflow TLC réutilisable en `workflow_call` | Model checking par préoccupation | Ne pas exiger directement les wrappers individuels |
 | `govcheck-authenticated-pr-receipt` / `receipt-check` | `pull_request_target` et `issue_comment`, conditionnés par une variable de fonctionnalité | Mécanisme facultatif de reçu authentifié/invalidation ; écrit des checks | À maintenir séparé ; pas un check de base inconditionnel |
 
-GitHub précise qu'un workflow ignoré par filtrage de chemin/branche ou par instruction dans le message de commit laisse son check en attente, ce qui peut bloquer une PR qui exige ce check. Un job ignoré par condition, en revanche, rapporte un succès. Un check requis doit être rapporté pour le SHA de commit le plus récent ; si une merge queue est utilisée, les workflows doivent aussi écouter `merge_group`. Voir R-256 et R-257.
+GitHub précise qu'un workflow ignoré par filtrage de chemin/branche ou par instruction dans le message de commit laisse son check en attente, ce qui peut bloquer une PR qui exige ce check. Un job ignoré par condition, en revanche, rapporte un succès. Un check requis doit être rapporté pour le SHA de commit le plus récent ; si une merge queue est utilisée, les workflows doivent aussi écouter `merge_group`. Voir [R-256](../references.fr.md#r-256) et [R-257](../references.fr.md#r-257).
 
 L'instantané du ruleset `Protection Main` observé le 2026-11-29 est actif et exige une pull request, mais comporte zéro approbation requise, une liste vide de checks requis, une fraîcheur non stricte et aucun acteur de contournement. L'endpoint de protection classique des branches n'est pas lisible par l'intégration actuelle (HTTP 403). Cette architecture ne modifie aucun paramètre de la forge.
 
@@ -46,7 +46,7 @@ Un seul workflow est déclenché pour chaque pull request (et pour les pushes su
 
 ### C. Workflow requis provenant d'une source indépendante ou vérificateur GitHub App
 
-Un plan de contrôle protégé externe fournit le workflow/check requis et vérifie les résultats du candidat. Les rulesets GitHub peuvent épingler l'application GitHub attendue comme source d'un check requis (R-258).
+Un plan de contrôle protégé externe fournit le workflow/check requis et vérifie les résultats du candidat. Les rulesets GitHub peuvent épingler l'application GitHub attendue comme source d'un check requis ([R-258](../references.fr.md#r-258)).
 
 **Avantages :** sépare l'identité et la politique du vérificateur des fichiers de workflow contrôlés par le candidat.  
 **Inconvénients :** administration supplémentaire de l'application/de l'organisation, cycle de vie des identifiants et disponibilité ; peut exiger des capacités hors du plan ou du dépôt actuel ; nécessite toujours un contrat précis sur les preuves.  
@@ -67,10 +67,10 @@ Il s'agit d'une proposition de conception, pas d'une implémentation de workflow
 ### 4.1 Déclenchement et identité du statut
 
 - Déclencher sur chaque `pull_request` ; déclencher sur `push` vers la branche par défaut protégée pour l'observation post-fusion.
-- Si une merge queue est activée, déclencher aussi sur `merge_group` ; sinon le check requis ne sera pas rapporté pour les candidats de la merge queue (R-257).
+- Si une merge queue est activée, déclencher aussi sur `merge_group` ; sinon le check requis ne sera pas rapporté pour les candidats de la merge queue ([R-257](../references.fr.md#r-257)).
 - Ne pas utiliser `paths`, `paths-ignore`, filtres de branche ou instructions de saut de commit au niveau du workflow requis. Les workflows de diagnostic facultatifs peuvent les conserver.
 - Publier un seul nom stable de job final : **`govcheck-required`**. Le nom du job, et pas seulement le nom affiché du workflow, constitue l'identité du check.
-- Configurer la source attendue du check comme étant l'application GitHub Actions uniquement après une exécution récente établissant ce check ; utiliser la sémantique stricte/à jour sauf acceptation explicite du risque de base périmée (R-258).
+- Configurer la source attendue du check comme étant l'application GitHub Actions uniquement après une exécution récente établissant ce check ; utiliser la sémantique stricte/à jour sauf acceptation explicite du risque de base périmée ([R-258](../references.fr.md#r-258)).
 
 ### 4.2 Sélection des préoccupations
 
@@ -96,7 +96,7 @@ Si le diff ne peut pas être calculé, si le classificateur manque, si le mappin
 | `NOT-APPLICABLE` | Le classificateur prouve explicitement que la préoccupation n'a pas été sélectionnée pour ce candidat | Autorisé pour cette seule préoccupation, avec motif et preuve du classificateur |
 | `NOT-RUN` | Une préoccupation sélectionnée ne s'est pas exécutée | UNKNOWN/FAIL agrégé |
 
-La conclusion GitHub `skipped` d'un job ne suffit pas à prouver `NOT-APPLICABLE` : GitHub traite les jobs ignorés comme réussis pour les checks dépendants. L'agrégateur doit comparer chaque job ignoré au manifeste de sélection signé/versionné. Un saut non comptabilisé est UNKNOWN, jamais PASS (R-257).
+La conclusion GitHub `skipped` d'un job ne suffit pas à prouver `NOT-APPLICABLE` : GitHub traite les jobs ignorés comme réussis pour les checks dépendants. L'agrégateur doit comparer chaque job ignoré au manifeste de sélection signé/versionné. Un saut non comptabilisé est UNKNOWN, jamais PASS ([R-257](../references.fr.md#r-257)).
 
 ### 4.4 Job final
 

@@ -18,7 +18,7 @@ GovCheck currently has several GitHub Actions workflows with different triggerin
 | TLA wrappers and other model workflows | Mostly path-filtered `pull_request` and `push`; reusable TLC workflow is `workflow_call` | Concern-specific model checking | Do not require individual wrappers directly |
 | `govcheck-authenticated-pr-receipt` / `receipt-check` | `pull_request_target` and `issue_comment`; feature-variable gated | Optional authenticated receipt/invalidation mechanism; writes check runs | Keep separate; not an unconditional baseline check |
 
-GitHub documents that a workflow skipped by path/branch filtering or commit-message instructions leaves its associated check pending, which can block a PR requiring that check. A conditionally skipped job, by contrast, reports success. A required check must be reported for the latest commit SHA; if a merge queue is used, workflows must also listen for `merge_group`. See R-256 and R-257.
+GitHub documents that a workflow skipped by path/branch filtering or commit-message instructions leaves its associated check pending, which can block a PR requiring that check. A conditionally skipped job, by contrast, reports success. A required check must be reported for the latest commit SHA; if a merge queue is used, workflows must also listen for `merge_group`. See [R-256](../references.md#r-256) and [R-257](../references.md#r-257).
 
 The live `Protection Main` ruleset snapshot inspected on 2026-11-29 is active and requires a pull request, but has zero required approvals, an empty required-status-check list, non-strict freshness and no bypass actors. The classic branch-protection endpoint is not readable by the current integration (HTTP 403). No forge setting is changed by this architecture record.
 
@@ -46,7 +46,7 @@ A single workflow is triggered for every pull request (and pushes to main for ob
 
 ### C. Independently sourced required workflow or GitHub App verifier
 
-A protected external control plane supplies the required workflow/check and verifies the candidate's results. GitHub rulesets can pin the expected source GitHub App for a required status check (R-258).
+A protected external control plane supplies the required workflow/check and verifies the candidate's results. GitHub rulesets can pin the expected source GitHub App for a required status check ([R-258](../references.md#r-258)).
 
 **Advantages:** separates the verifier's identity and policy from candidate-controlled workflow files.  
 **Disadvantages:** additional app/organization administration, credential lifecycle and availability; may require capabilities outside the current repository/plan; still needs a precise evidence contract.  
@@ -67,10 +67,10 @@ The following is a design proposal, not a workflow implementation.
 ### 4.1 Trigger and status identity
 
 - Trigger on every `pull_request`; trigger on `push` to the protected default branch for post-merge observation.
-- If a merge queue is enabled, also trigger on `merge_group`; otherwise the required check will not be reported for merge-queue candidates (R-257).
+- If a merge queue is enabled, also trigger on `merge_group`; otherwise the required check will not be reported for merge-queue candidates ([R-257](../references.md#r-257)).
 - Do not use workflow-level `paths`, `paths-ignore`, branch filters or commit-skip directives on the required workflow. Optional diagnostic workflows may retain them.
 - Publish exactly one stable final job name: **`govcheck-required`**. The job name, not merely the workflow display name, is the status-check identity.
-- Configure the expected status-check source as the GitHub Actions app only after a recent run establishes the check; use strict/up-to-date semantics unless the maintainer explicitly accepts stale-base risk (R-258).
+- Configure the expected status-check source as the GitHub Actions app only after a recent run establishes the check; use strict/up-to-date semantics unless the maintainer explicitly accepts stale-base risk ([R-258](../references.md#r-258)).
 
 ### 4.2 Concern selection
 
@@ -96,7 +96,7 @@ If the diff cannot be computed, the classifier is missing, a path mapping is amb
 | `NOT-APPLICABLE` | Classifier explicitly proves that the concern was not selected for this candidate | Allowed for that concern only, with reason and classifier evidence |
 | `NOT-RUN` | A selected concern did not execute | Aggregate UNKNOWN/FAIL |
 
-A GitHub job's `skipped` conclusion is not sufficient evidence of `NOT-APPLICABLE`: GitHub treats skipped jobs as successful for dependent checks. The aggregator must compare every skipped job with the signed/versioned selection manifest. An unaccounted skip is UNKNOWN, not PASS (R-257).
+A GitHub job's `skipped` conclusion is not sufficient evidence of `NOT-APPLICABLE`: GitHub treats skipped jobs as successful for dependent checks. The aggregator must compare every skipped job with the signed/versioned selection manifest. An unaccounted skip is UNKNOWN, not PASS ([R-257](../references.md#r-257)).
 
 ### 4.4 Final job
 

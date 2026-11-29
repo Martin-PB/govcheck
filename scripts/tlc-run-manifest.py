@@ -175,15 +175,26 @@ def verify_manifest(root: Path, manifest: dict[str, Any]) -> list[str]:
         "tla2tools.sha256",
     }
     report_records = manifest.get("reports")
-    actual_report_paths = {
-        record.get("path") for record in report_records
-        if isinstance(record, dict)
-    } if isinstance(report_records, list) else set()
-    if not isinstance(report_records, list) or actual_report_paths != expected_reports or len(report_records) != len(expected_reports):
+    actual_report_paths: list[str] = []
+    if isinstance(report_records, list):
+        for record in report_records:
+            if not isinstance(record, dict):
+                errors.append("malformed report record")
+                continue
+            relative = record.get("path")
+            if not isinstance(relative, str):
+                errors.append("report record has no string path")
+                continue
+            actual_report_paths.append(relative)
+    if (
+        not isinstance(report_records, list)
+        or set(actual_report_paths) != expected_reports
+        or len(actual_report_paths) != len(expected_reports)
+    ):
         errors.append("report records do not match the required SANY/TLC/tool-checksum set")
-    for record in report_records if isinstance(report_records, list) else []:
+    records_to_verify = report_records if isinstance(report_records, list) else []
+    for record in records_to_verify:
         if not isinstance(record, dict):
-            errors.append("malformed report record")
             continue
         relative = record.get("path")
         if not relative:

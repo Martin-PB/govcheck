@@ -1,0 +1,60 @@
+{
+  "registryId": "govcheck.reference-status-profile-examples",
+  "registryVersion": "0.1.0-candidate",
+  "registryStatus": "research-only; not adopted",
+  "catalogueSnapshot": "7366914aa347f87b1ce817c90f468cfa9688a45c",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "referenceId": "R-24",
+      "status": "decision-informing",
+      "statusRationale": "Informs provenance-related design discussion; does not adopt PROV-O as GovCheck's canonical ontology.",
+      "sourceVersion": "W3C PROV-O Recommendation, 2013",
+      "exampleOnly": true,
+      "recordedAt": "2026-11-29",
+      "provenance": {
+        "catalogueRevision": "7366914aa347f87b1ce817c90f468cfa9688a45c",
+        "cataloguePath": "docs/references.md",
+        "entryAnchor": "r-24",
+        "recordedBy": "repository-maintainer (illustrative)",
+        "eventId": "issue-74-profile-proposal",
+        "eventRevision": "candidate-2026-11-29"
+      },
+      "history": [
+        {
+          "status": "decision-informing",
+          "eventId": "issue-74-profile-proposal",
+          "eventRevision": "candidate-2026-11-29",
+          "recordedAt": "2026-11-29",
+          "rationale": "Illustrative candidate record; no canonical status assignment or adoption."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "referenceId": "R-245",
+      "status": "decision-informing",
+      "statusRationale": "Informs the audit of a source-level grammar ambiguity; issue history is not an adopted semantic correction.",
+      "sourceVersion": "OMG SysML 2.1 RTF issue SYSML21-737",
+      "exampleOnly": true,
+      "recordedAt": "2026-11-29",
+      "provenance": {
+        "catalogueRevision": "7366914aa347f87b1ce817c90f468cfa9688a45c",
+        "cataloguePath": "docs/references.md",
+        "entryAnchor": "r-245",
+        "recordedBy": "repository-maintainer (illustrative)",
+        "eventId": "issue-74-profile-proposal",
+        "eventRevision": "candidate-2026-11-29"
+      },
+      "history": [
+        {
+          "status": "decision-informing",
+          "eventId": "issue-74-profile-proposal",
+          "eventRevision": "candidate-2026-11-29",
+          "recordedAt": "2026-11-29",
+          "rationale": "Illustrative candidate record; no canonical status assignment or adoption."
+        }
+      ]
+    }
+  ]
+}

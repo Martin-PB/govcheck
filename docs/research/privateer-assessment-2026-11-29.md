@@ -4,25 +4,25 @@
 
 ## 1. Identity and current maturity
 
-The target is **Privateer Core (`pvtr`)**, maintained by `privateerproj`, not the separate `privateer-agent` repository and not the GitHub scanner plugin alone.
+The target is **[Privateer Core (`pvtr`)](../references.md#r-250)**, maintained by `privateerproj`, not the separate `privateer-agent` repository and not the GitHub scanner plugin alone.
 
 - Core repository: [privateerproj/pvtr](https://github.com/privateerproj/pvtr).
 - Latest release observed on 2026-11-29: **v0.24.3**, published 2026-11-14; release tag is the reproducible source identity for this snapshot.
 - License: Apache-2.0.
-- The project joined the OpenSSF Sandbox on 2026-10-13. Sandbox participation is a project-development/maturity signal, not a security certification or graduation.
-- Core is a plugin orchestrator. Official documentation states that **all validation logic lives in plugins; Core itself checks nothing**.
+- The project joined the [OpenSSF Sandbox](../references.md#r-254) on 2026-10-13. Sandbox participation is a project-development/maturity signal, not a security certification or graduation.
+- Core is a plugin orchestrator. [Official documentation](../references.md#r-251) states that **all validation logic lives in plugins; Core itself checks nothing**.
 
-## 2. Architecture and outputs
+## 2. Architecture and outputs ([R-251](../references.md#r-251))
 
 Privateer separates five roles:
 
-1. **OSPS Baseline** — external security-control catalog.
-2. **Gemara Layer 2** — machine-readable control catalog/requirements.
+1. **[OSPS Baseline](../references.md#r-252)** — external security-control catalog.
+2. **[Gemara Layer 2](../references.md#r-253)** — machine-readable control catalog/requirements.
 3. **Plugin** — gathers data about a target and runs assessment steps.
 4. **Privateer Core / SDK** — launches plugins, applies configuration/applicability and collects results.
 5. **Gemara Layer 5 EvaluationLog** — structured assessment record; Privateer can also emit report formats such as JSON/SARIF and publish results through external reporting services.
 
-The GitHub repository scanner is the OpenSSF plugin [ossf/pvtr-github-repo-scanner](https://github.com/ossf/pvtr-github-repo-scanner), distinct from Core. Its current README says the bundled `osps-baseline` catalog follows the latest bundled Baseline (2026-08), while pinned catalog versions are available. It reports that maturity-level 1 checks are the most rigorously tested; levels 2 and 3 may be less rigorously tested and some assessments require manual review.
+The GitHub repository scanner is the OpenSSF plugin [ossf/pvtr-github-repo-scanner](../references.md#r-255), distinct from Core. Its current README says the bundled `osps-baseline` catalog follows the latest bundled Baseline (2026-08), while pinned catalog versions are available. It reports that maturity-level 1 checks are the most rigorously tested; levels 2 and 3 may be less rigorously tested and some assessments require manual review.
 
 ## 3. Result semantics — do not collapse into GovCheck status
 

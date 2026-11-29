@@ -11,8 +11,8 @@ L'inventaire compare les refs de branches du dépôt aux enregistrements de pull
 - Refs de branches observées : **38**.
 - Branche par défaut protégée : `main` — à conserver.
 - Branches associées à des PR fusionnées dans `main`, sans PR ouverte utilisant leur tête : **31** — éligibles à un nettoyage approuvé par le propriétaire.
-- Branches utilisées par des PR ouvertes : **4** — à conserver.
-- Branches sans association : **2** — à examiner individuellement ; aucune suppression automatique.
+- Branches utilisées par des PR ouvertes : **5** — à conserver.
+- Branches sans association : **1** — à examiner individuellement ; aucune suppression automatique.
 
 ## Branches candidates après fusion des PR
 

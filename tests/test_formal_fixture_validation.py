@@ -17,12 +17,12 @@ class FormalFixtureValidationTests(unittest.TestCase):
         report = MODULE.audit(ROOT)
         self.assertTrue(report["json_schema_validation_performed"])
         self.assertEqual(report["status"], "valid", report["findings"])
-        self.assertEqual(report["schemas_checked"], 21)
-        self.assertEqual(report["formal_schemas_checked"], 5)
+        self.assertEqual(report["schemas_checked"], 22)
+        self.assertEqual(report["formal_schemas_checked"], 6)
         self.assertEqual(report["package_schemas_checked"], 14)
         self.assertEqual(report["documentation_schemas_checked"], 2)
-        self.assertEqual(report["fixtures_checked"], 22)
-        self.assertEqual(report["fixture_schema_validations"], 25)
+        self.assertEqual(report["fixtures_checked"], 23)
+        self.assertEqual(report["fixture_schema_validations"], 26)
         self.assertEqual(report["package_schemas_fixture_covered"], 14)
         self.assertEqual(report["package_only_schemas_fixture_covered"], 9)
         self.assertEqual(report["documentation_schemas_fixture_covered"], 2)
@@ -71,6 +71,8 @@ class FormalFixtureValidationTests(unittest.TestCase):
              lambda value: value["claimIds"].append(value["claimIds"][0])),
             ("formal/schemas/dependency-edge.schema.json", "dependency-edge.example.json",
              lambda value: value.__setitem__("relation", "unknown-relation")),
+            ("formal/schemas/semantic-mapping-profile.schema.json", "semantic-mapping-profile.example.json",
+             lambda value: value["candidateRelation"].__setitem__("semanticClass", "proof")),
             ("formal/schemas/version-decision.schema.json", "version-decision-blocked.example.json",
              lambda value: value["compatibility"].__setitem__("classification", "unknown-classification")),
             ("formal/schemas/release-manifest.schema.json", "release-manifest.example.json",
@@ -204,6 +206,18 @@ class FormalFixtureValidationTests(unittest.TestCase):
         invalid = copy.deepcopy(fixture)
         invalid["position"] = -1
         self.assertTrue(MODULE.validate_instance(invalid, schema, registry, "invalid-journal-event"))
+
+    def test_candidate_mapping_profile_cannot_claim_adoption_or_drop_source_payload(self):
+        schemas, registry = MODULE.load_schemas(ROOT)
+        schema = schemas["formal/schemas/semantic-mapping-profile.schema.json"]
+        fixture = MODULE._read_json(ROOT / "formal/fixtures/semantic-mapping-profile.example.json")
+        self.assertEqual(MODULE.validate_instance(fixture, schema, registry, "semantic-mapping-profile.example.json"), [])
+        adopted = copy.deepcopy(fixture)
+        adopted["authority"]["adoptionStatus"] = "adopted"
+        self.assertTrue(MODULE.validate_instance(adopted, schema, registry, "adopted-profile"))
+        lossy = copy.deepcopy(fixture)
+        lossy["mapping"]["sourceNativePayloadPreserved"] = False
+        self.assertTrue(MODULE.validate_instance(lossy, schema, registry, "lossy-profile"))
 
     def test_bundle_envelope_is_not_a_unit_dependency_edge(self):
         schemas, registry = MODULE.load_schemas(ROOT)

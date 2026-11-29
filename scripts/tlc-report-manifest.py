@@ -140,6 +140,18 @@ def validate_manifest(repo: Path, manifest_path: Path) -> list[str]:
         manifest.get("workflow", {}).get("callerPath"),
         manifest.get("workflow", {}).get("reusablePath"),
     ]
+    # A report generated from a dirty checkout must not be presented as bound
+    # to the committed tree. Include staged and unstaged changes.
+    try:
+        dirty = subprocess.run(
+            ["git", "diff", "--quiet", "HEAD", "--", *source_paths],
+            cwd=repo, check=False,
+        ).returncode
+    except OSError as exc:
+        errors.append(f"Cannot inspect source working tree: {exc}")
+        dirty = 0
+    if dirty != 0:
+        errors.append("Source working tree is not clean relative to HEAD")
     expected_blobs = [
         manifest.get("model", {}).get("sourceBlob"),
         manifest.get("model", {}).get("configurationBlob"),

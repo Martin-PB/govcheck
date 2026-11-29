@@ -44,7 +44,7 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         self.assertEqual(report["required_check_liveness"], "not_applicable_no_required_status_checks")
         self.assertEqual(report["effective_govcheck_acceptance_gate"], "not-established")
         self.assertEqual(report["branch_protection_endpoint"], "not-inspected")
-        self.assertIn("required-status-checks-rule-missing", {item["kind"] for item in report["findings"]})
+        self.assertIn("required-status-checks-empty", {item["kind"] for item in report["findings"]})
 
     def test_bypass_actor_is_a_finding(self):
         document = sample_ruleset()
@@ -87,7 +87,7 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         ]
         report = AUDIT.audit_ruleset(document)
         self.assertIn("required-check-liveness-unverified", {item["kind"] for item in report["findings"]})
-        self.assertIn("required-check-freshness-not-strict", {item["kind"] for item in report["findings"]})
+        self.assertIn("required-status-check-freshness-not-strict", {item["kind"] for item in report["findings"]})
 
     def test_missing_required_status_check_array_is_malformed(self):
         document = sample_ruleset()

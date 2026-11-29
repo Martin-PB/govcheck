@@ -124,6 +124,8 @@ def audit_ruleset(
     ]
     if malformed_checks:
         findings.append({"kind": "required-status-check-entry-malformed", "count": len(malformed_checks)})
+    if not required_checks:
+        findings.append({"kind": "required-status-checks-empty"})
     if required_checks and required_parameters.get("strict_required_status_checks_policy") is not True:
         findings.append({"kind": "required-status-check-freshness-not-strict"})
     if required_checks:

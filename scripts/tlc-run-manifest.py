@@ -119,6 +119,27 @@ def verify_manifest(root: Path, manifest: dict[str, Any]) -> list[str]:
     if (manifest.get("run") or {}).get("checkoutCommit") != actual_commit:
         errors.append("checkout commit differs from manifest")
     sources = manifest.get("sources") or {}
+    # TLC executes the working tree, while gitBlob identities below refer to
+    # HEAD. Refuse to attest a run if tracked model/workflow sources were
+    # modified after checkout or an untracked TLA module could be imported.
+    source_paths = ["formal/tla", ".github/workflows/tla-model-reusable.yml"]
+    caller_record = sources.get("callerWorkflow")
+    if caller_record and caller_record.get("path"):
+        source_paths.append(caller_record["path"])
+    diff = subprocess.run(
+        ["git", "-C", str(root), "diff", "--quiet", "HEAD", "--", *source_paths],
+        check=False,
+    )
+    if diff.returncode == 1:
+        errors.append("source working tree is not clean relative to HEAD")
+    elif diff.returncode != 0:
+        errors.append("cannot inspect source working tree")
+    try:
+        untracked = git(root, "ls-files", "--others", "--exclude-standard", "--", "formal/tla")
+    except subprocess.CalledProcessError:
+        untracked = "inspection-error"
+    if untracked:
+        errors.append("untracked TLA source exists outside the committed formal/tla tree")
     for key in ("model", "configuration", "reusableWorkflow", "formalTlaTree", "callerWorkflow"):
         record = sources.get(key)
         if key == "callerWorkflow" and record is None:

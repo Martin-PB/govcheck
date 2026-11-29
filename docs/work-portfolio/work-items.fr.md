@@ -102,3 +102,7 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 - **Issue #64 — Agent Package Manager :** identité Microsoft APM confirmée à la page 174 du PDF historique ; entrée informative [R-246](../references.fr.md#r-246) proposée dans la PR #232.
 - **Issue #65 — EPIC :** aucune occurrence dans le texte indexable du PDF ; seule la mention « décision EPIC » dans une réflexion DMN/PEAK antérieure est connue. Expansion et provenance restent inconnues.
 - **Issue #66 — Tarski :** pages 143 et 146 ; le projet ou l'outil visé n'est pas identifié. Aucun homonyme n'est adopté comme référent.
+
+### Avancement — conception de la barrière CI agrégée (#55)
+
+- **[#55 — Architecture de la barrière CI agrégée](../architecture/0041-aggregate-ci-gate-design.fr.md)** : conception EN/FR terminée. Elle compare les checks individuels, le workflow agrégateur inconditionnel, le vérificateur indépendant et la validation locale ; définit la sélection des préoccupations, les résultats PASS/FAIL/UNKNOWN/NOT-APPLICABLE, les risques de jobs ignorés, le déclencheur `merge_group`, la frontière de confiance et les commandes locales. Aucun workflow ni paramètre de ruleset n'a été modifié. Une autorisation explicite distincte reste nécessaire avant implémentation.

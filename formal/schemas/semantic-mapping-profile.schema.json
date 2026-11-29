@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Martin-PB/govcheck/blob/main/formal/schemas/semantic-mapping-profile.schema.json",
+  "title": "GovCheck candidate semantic-mapping profile",
+  "description": "Research-only, non-operative profile for recording a source-native relation and a candidate GovCheck correspondence. This schema deliberately cannot represent an adopted or operative mapping.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "profileRevision",
+    "status",
+    "sourceRelation",
+    "candidateRelation",
+    "mapping",
+    "applicability",
+    "authority",
+    "provenance",
+    "proofObligations",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profileId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*)+$"
+    },
+    "profileRevision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "unsupported",
+        "unknown",
+        "conflict",
+        "stale",
+        "rejected"
+      ]
+    },
+    "sourceRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "version",
+        "element",
+        "relationId",
+        "domainTypes",
+        "rangeTypes",
+        "direction"
+      ],
+      "properties": {
+        "standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domainTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rangeTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "direction": {
+          "enum": [
+            "source-to-target",
+            "target-to-source",
+            "bidirectional",
+            "source-native-unspecified"
+          ]
+        },
+        "sourceCardinality": {
+          "$ref": "#/$defs/cardinality"
+        },
+        "targetCardinality": {
+          "$ref": "#/$defs/cardinality"
+        }
+      }
+    },
+    "candidateRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationId",
+        "semanticClass",
+        "disposition",
+        "rationale"
+      ],
+      "properties": {
+        "relationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*)+$"
+        },
+        "semanticClass": {
+          "enum": [
+            "provenance",
+            "structural",
+            "argumentative",
+            "evidential",
+            "semantic",
+            "normative"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "traceability-only",
+            "candidate-correspondence",
+            "unsupported"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceNativePayloadPreserved",
+        "semanticPreservation",
+        "declaredLosses"
+      ],
+      "properties": {
+        "sourceNativePayloadPreserved": {
+          "const": true
+        },
+        "semanticPreservation": {
+          "enum": [
+            "source-native-only",
+            "preserved",
+            "partial",
+            "unknown"
+          ]
+        },
+        "declaredLosses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "status",
+        "revision"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adoptionStatus",
+        "requiredDecision"
+      ],
+      "properties": {
+        "adoptionStatus": {
+          "const": "not-adopted"
+        },
+        "requiredDecision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceReference",
+        "recordedBy"
+      ],
+      "properties": {
+        "sourceReference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceFragment": {
+          "type": "string"
+        },
+        "sourceDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordedBy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "proofObligations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "cardinality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

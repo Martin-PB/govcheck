@@ -93,3 +93,12 @@ A label match is not a mapping proof. A profile that cannot justify the mapping 
 
 
 Crosswalk sources: [R-4](../references.md#r-04) · [R-24](../references.md#r-24) · [R-34](../references.md#r-34) · [R-73](../references.md#r-73) · [R-95](../references.md#r-95) · [R-102](../references.md#r-102) · [R-119](../references.md#r-119) · [R-234](../references.md#r-234) · [R-235](../references.md#r-235).
+
+
+## 9. Machine-readable candidate profile fixture
+
+The [Draft 2020-12 candidate profile schema](../../formal/schemas/semantic-mapping-profile.schema.json) and its [synthetic PROV-O example](../../formal/fixtures/semantic-mapping-profile.example.json) make the minimum mapping-profile record structurally checkable without promoting it into the package or evaluator.
+
+The schema requires source standard/version/relation identity, endpoint types and direction, a typed candidate relation class, source-native payload preservation, declared losses, applicability, provenance, proof obligations and limitations. It deliberately fixes `authority.adoptionStatus` to `not-adopted` and has no operative status. A schema-valid profile is not proof of semantic equivalence, evidence sufficiency, authority or acceptance.
+
+The example treats PROV-O `wasDerivedFrom` as provenance-only and traceability-only. It explicitly forbids interpreting that relation as semantic derivation, refinement, entailment, proof or authorization. This is a structural candidate fixture, not an adopted mapping or an implementation of issue #210's unresolved operative partial-mapping contract.

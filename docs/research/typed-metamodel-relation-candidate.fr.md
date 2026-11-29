@@ -93,3 +93,12 @@ Une correspondance de label n'est pas une preuve de mapping. Un profil incapable
 
 
 Sources du crosswalk : [R-4](../references.fr.md#r-04) · [R-24](../references.fr.md#r-24) · [R-34](../references.fr.md#r-34) · [R-73](../references.fr.md#r-73) · [R-95](../references.fr.md#r-95) · [R-102](../references.fr.md#r-102) · [R-119](../references.fr.md#r-119) · [R-234](../references.fr.md#r-234) · [R-235](../references.fr.md#r-235).
+
+
+## 9. Profil candidat lisible par machine
+
+Le [schéma candidat Draft 2020-12](../../formal/schemas/semantic-mapping-profile.schema.json) et son [exemple PROV-O synthétique](../../formal/fixtures/semantic-mapping-profile.example.json) rendent vérifiable structurellement le contenu minimal d'un profil de correspondance, sans le promouvoir dans le package ou l'évaluateur.
+
+Le schéma exige l'identité de la norme/version/relation source, les types d'extrémité et la direction, une classe de relation candidate typée, la préservation du payload natif, les pertes déclarées, l'applicabilité, la provenance, les obligations de preuve et les limites. Il fixe volontairement `authority.adoptionStatus` à `not-adopted` et ne comporte aucun statut opérationnel. Un profil valide au regard du schéma ne prouve ni équivalence sémantique, ni suffisance des preuves, ni autorité, ni acceptation.
+
+L'exemple traite `prov:wasDerivedFrom` de PROV-O comme provenance uniquement et comme lien de traçabilité uniquement. Il interdit explicitement d'interpréter cette relation comme dérivation sémantique, raffinement, entailment, preuve ou autorisation. Il s'agit d'une fixture structurelle candidate, non d'une correspondance adoptée ni d'une implémentation du contrat de correspondance partielle opérationnelle encore non arbitré dans l'issue #210.

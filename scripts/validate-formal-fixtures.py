@@ -54,6 +54,8 @@ def _read_json(path: Path) -> Any:
 
 
 def fixture_schema_name(name: str, *, packaged: bool = False) -> str | None:
+    if name == "semantic-mapping-profile.example.json":
+        return "formal/schemas/semantic-mapping-profile.schema.json"
     if name == "reference-status-record.example.json":
         return "docs/schemas/reference-status-record-v1.schema.json"
     if name == "independent-review.example.json":

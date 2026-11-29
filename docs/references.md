@@ -42,6 +42,7 @@
 | Mind-map format panorama source inventory | R-69 |
 | Mind-map and graph interchange formats | R-63 |
 | Agent tool and MCP governance | R-77 |
+| Agent context, dependency and instruction package management | R-246 |
 | Structured compliance models | R-78 |
 | Agent sandboxing and isolation | R-79 |
 | Matrix communication | R-80 |
@@ -1746,3 +1747,13 @@
 - **Use:** records a grammar inconsistency between the SysML 2.0 SatisfyRequirementUsage production and examples/pilot implementation, carried into the SysML 2.1 Beta 2 material according to the issue.
 - **Limit:** this is a grammar issue, not a redefinition of satisfaction semantics. Do not treat the issue report as an adopted correction or silently normalize source text.
 - **Cited by:** [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md).
+
+
+<a id="r-246"></a>
+### R-246 — Microsoft Agent Package Manager (APM)
+- **Type:** Official project repository and documentation; decision-informing source.
+- **Primary sources:** [Microsoft APM repository](https://github.com/microsoft/apm) · [APM documentation](https://microsoft.github.io/apm/).
+- **Historical provenance:** “Évaluer l’intégration des dépôts.pdf”, PDF page 174, section C, explicitly names “Microsoft Agent Package Manager” and describes it as a versioned dependency/distribution tool for agent instructions, skills and MCP servers. The PDF's displayed repository URL is truncated; the current official repository confirms the identity.
+- **Use in GovCheck:** informs the possible distribution and reproducibility layer for agent-facing instructions and tool declarations.
+- **Limit:** APM manages agent-context dependencies and their installation/policy; it is not GovCheck's normative governance authority, does not prove instruction semantics, and does not control every agent harness action.
+- **Cited by:** [historical identity investigation #64](https://github.com/Martin-PB/govcheck/issues/64), [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).

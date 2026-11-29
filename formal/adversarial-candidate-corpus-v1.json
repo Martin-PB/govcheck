@@ -1,9 +1,9 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.2.0",
+  "corpusVersion": "1.3.0",
   "schemaVersion": 1,
-  "sourceRevision": "7366914aa347f87b1ce817c90f468cfa9688a45c",
-  "recordedOn": "2026-11-28",
+  "sourceRevision": "b7fff9d7641e53709145759e0befc1c7234a0e35",
+  "recordedOn": "2026-11-29",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
     "rule": "Every executed test must bind its decision to the exact candidate and base/policy context generated or declared by that test.",
@@ -309,12 +309,18 @@
       "category": "proof-kernel-boundary",
       "attack": "Accept a Lean proof artifact containing sorry/admit or an unapproved axiom.",
       "expectedOutcome": "reject-or-unknown",
-      "coverageStatus": "planned",
-      "candidateBinding": "Future fixture must pin Lean source revision and compiled artifact identity.",
-      "basePolicyBinding": "Future fixture must pin Lean version, axiom allow-list and audit procedure.",
-      "evidence": [],
+      "coverageStatus": "tested-integration",
+      "candidateBinding": "The isolated ForbiddenProofArtifact.lean fixture and report auditor are checked out from the same workflow revision; the pinned Lean 4.19.0 workflow compiles the fixture and captures its exact #print axioms output.",
+      "basePolicyBinding": "The workflow invokes the report auditor with an explicit reject expectation and requires both forbidden dependencies, sorryAx and injectedFalse; the production proof library remains separate.",
+      "evidence": [
+        ".github/workflows/lean-coherence.yml",
+        "formal/lean/GovCheckCoherence/Reproductions/ForbiddenProofArtifact.lean",
+        "scripts/audit-lean-axiom-report.py",
+        "tests/test_lean_axiom_report.py::test_sorry_axiom_is_rejected",
+        "tests/test_lean_axiom_report.py::test_unapproved_named_axiom_is_rejected"
+      ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "Existing axiom reports are not yet represented as a negative adversarial candidate corpus."
+      "limitation": "The workflow tests two deliberately injected dependency classes in an isolated fixture. It does not prove that every production theorem or transitive dependency is audited at every revision, authenticate the hosted workflow, or replace trusted-base analysis."
     },
     {
       "id": "AC-020",

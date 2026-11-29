@@ -42,6 +42,9 @@
 | Mind-map format panorama source inventory | R-69 |
 | Mind-map and graph interchange formats | R-63 |
 | Agent tool and MCP governance | R-77 |
+| Agent context, dependency and instruction package management | R-246 |
+| Tarski-named software examined for disambiguation only | R-247–R-249 |
+| External assessment engines, control catalogs and Gemara logs | R-250–R-255 |
 | Structured compliance models | R-78 |
 | Agent sandboxing and isolation | R-79 |
 | Matrix communication | R-80 |
@@ -1746,3 +1749,90 @@
 - **Use:** records a grammar inconsistency between the SysML 2.0 SatisfyRequirementUsage production and examples/pilot implementation, carried into the SysML 2.1 Beta 2 material according to the issue.
 - **Limit:** this is a grammar issue, not a redefinition of satisfaction semantics. Do not treat the issue report as an adopted correction or silently normalize source text.
 - **Cited by:** [semantic mapping audit](research/semantic-mapping-audit-2026-11-28.md)., [assurance model 0005](specifications/0005-assurance-model.md)
+
+
+<a id="r-246"></a>
+### R-246 — Microsoft Agent Package Manager (APM)
+- **Type:** Official project repository and documentation; decision-informing source.
+- **Primary sources:** [Microsoft APM repository](https://github.com/microsoft/apm) · [APM documentation](https://microsoft.github.io/apm/).
+- **Historical provenance:** “Évaluer l’intégration des dépôts.pdf”, PDF page 174, section C, explicitly names “Microsoft Agent Package Manager” and describes it as a versioned dependency/distribution tool for agent instructions, skills and MCP servers. The PDF's displayed repository URL is truncated; the current official repository confirms the identity.
+- **Use in GovCheck:** informs the possible distribution and reproducibility layer for agent-facing instructions and tool declarations.
+- **Limit:** APM manages agent-context dependencies and their installation/policy; it is not GovCheck's normative governance authority, does not prove instruction semantics, and does not control every agent harness action.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md)., [Work portfolio](work-portfolio/work-items.md)
+
+
+<a id="r-247"></a>
+### R-247 — Tarski AI Planning Modeling Framework
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [aig-upf/tarski](https://github.com/aig-upf/tarski).
+- **Relevant description:** Python framework for specification, modeling and manipulation of AI planning problems, including PDDL/FSTRIPS/RDDL.
+- **Use:** establishes that one Tarski-named project is an AI planning framework.
+- **Limit:** the historical GovCheck discussion does not identify this project; it is not evidence that this was the intended verifier.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+<a id="r-248"></a>
+### R-248 — Tarski's World educational tool
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [spamegg1/tarski](https://github.com/spamegg1/tarski).
+- **Relevant description:** educational tool for the semantics of first-order logic.
+- **Use:** establishes a distinct Tarski-named educational logic tool.
+- **Limit:** the historical GovCheck discussion does not identify this project; it is not a theorem-prover/kernel verification dependency.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+<a id="r-249"></a>
+### R-249 — Tarski semi-algebraic formula system
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [chriswestbrown/tarski](https://github.com/chriswestbrown/tarski).
+- **Relevant description:** system for computing with Tarski formulas and semi-algebraic sets, with dependencies including Saclib and Qepcad.
+- **Use:** establishes another distinct Tarski-named symbolic-computation system.
+- **Limit:** the historical GovCheck discussion does not identify this project; no relevance to GovCheck's verification architecture is inferred.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+<a id="r-250"></a>
+### R-250 — Privateer Core (`pvtr`)
+- **Type:** Official project repository and release record.
+- **Primary source:** [privateerproj/pvtr](https://github.com/privateerproj/pvtr) · [latest release](https://github.com/privateerproj/pvtr/releases/latest).
+- **Snapshot:** v0.24.3, released 2026-11-14; Apache-2.0.
+- **Use:** establishes identity, version and implementation boundary of the assessment orchestrator.
+- **Limit:** Core orchestrates plugins; it does not itself perform control validation. Release identity is not a security certification.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+<a id="r-251"></a>
+### R-251 — Official Privateer documentation
+- **Type:** Official project documentation.
+- **Primary source:** [documentation](https://privateerproj.com/) · [glossary](https://privateerproj.com/getting-started/glossary/) · [plugin guide](https://privateerproj.com/developer-reference/build-a-plugin/).
+- **Use:** documents plugin responsibility, Gemara EvaluationLog output and the six outcomes `Passed`, `Failed`, `NeedsReview`, `NotApplicable`, `NotRun`, `Unknown`.
+- **Limit:** mutable documentation; this is not a normative GovCheck status mapping.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+<a id="r-252"></a>
+### R-252 — OpenSSF OSPS Baseline 2026.08.28
+- **Type:** Published external security-control catalog and release notes.
+- **Primary sources:** [version 2026.08.28](https://baseline.openssf.org/versions/2026-08-28) · [release notes](https://baseline.openssf.org/release_notes.html).
+- **Use:** identifies the control catalog assessed by the Privateer scanner.
+- **Limit:** external-framework mappings are related references, not guaranteed full matches or functional equivalence; OSPS is not a GovCheck commitment by citation alone.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+<a id="r-253"></a>
+### R-253 — Gemara GRC model and schemas
+- **Type:** Official project/model and implementation documentation.
+- **Primary sources:** [Gemara project](https://github.com/gemaraproj/gemara) · [documentation](https://gemara.openssf.org).
+- **Use:** structured model for control catalogs and assessment logs; the scanner reads Layer 2 catalogs and emits Layer 5 EvaluationLogs.
+- **Limit:** a model/schema does not perform an assessment or certify a plugin result; mapping to GovCheck claims requires a separate relation profile.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+<a id="r-254"></a>
+### R-254 — OpenSSF Sandbox announcement for Privateer
+- **Type:** Official project-governance announcement.
+- **Primary source:** [Privateer joins the OpenSSF Sandbox, 2026-10-13](https://openssf.org/blog/2026/10/13/introducing-privateer-ai-assisted-security-compliance-evaluation-framework-joins-the-openssf-sandbox/).
+- **Use:** records the project's OpenSSF Sandbox status as of the announcement.
+- **Limit:** Sandbox participation is not a security audit, production-suitability guarantee or graduation.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+<a id="r-255"></a>
+### R-255 — OpenSSF Privateer GitHub repository scanner
+- **Type:** Official OpenSSF assessment plugin repository.
+- **Primary source:** [ossf/pvtr-github-repo-scanner](https://github.com/ossf/pvtr-github-repo-scanner).
+- **Use:** concrete plugin assessing GitHub repository hygiene against OSPS Baseline; current README documents latest bundled catalog `osps-baseline` (2026-08) and pinned catalog options.
+- **Limit:** plugin-specific implementation and maturity; Level 1 checks are most rigorously tested, while Levels 2/3 may be less rigorously tested and some results require manual review.
+- **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).

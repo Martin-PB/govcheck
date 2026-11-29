@@ -5,8 +5,10 @@
 | Schema | Purpose | Its `schemaVersion` identifies |
 |---|---|---|
 | [release-manifest.schema.json](release-manifest.schema.json) | Binds a repository release to source artifacts and generated evidence | Release-manifest serialization format |
-| [version-decision.schema.json](version-decision.schema.json) | Records an immutable version/compatibility decision event | Version-decision record format |\n| [evidence-record.schema.json](evidence-record.schema.json) | Binds an observation, execution or derivation to claims, exact subjects, method, context and provenance | Evidence-record format |
+| [version-decision.schema.json](version-decision.schema.json) | Records an immutable version/compatibility decision event | Version-decision record format |
+| [evidence-record.schema.json](evidence-record.schema.json) | Binds an observation, execution or derivation to claims, exact subjects, method, context and provenance | Evidence-record format |
 | [dependency-edge.schema.json](dependency-edge.schema.json) | Records a typed relation between exact artifact revisions | Dependency-edge record format |
+| [semantic-mapping-profile.schema.json](semantic-mapping-profile.schema.json) | Records a source-native relation and a non-operative candidate correspondence, preserving limitations and adoption boundary | Candidate semantic-mapping profile format |
 | [version-governance-bundle.schema.json](version-governance-bundle.schema.json) | Groups an exact-revision inventory, decisions and dependency edges for cross-record checks | Validation-bundle envelope format |
 
 These format versions are independent of the contract versions of artifacts described by the records. They are not GovCheck product versions and do not follow the MAJOR/MINOR/PATCH policy automatically.
@@ -32,6 +34,7 @@ The schemas do not impose one global acyclicity rule: cycle constraints, if any,
 
 - [version-decision-blocked.example.json](../fixtures/version-decision-blocked.example.json)
 - [dependency-edge.example.json](../fixtures/dependency-edge.example.json)
+- [semantic-mapping-profile.example.json](../fixtures/semantic-mapping-profile.example.json)
 - [evidence-record-passed.example.json](../fixtures/evidence-record-passed.example.json)
 - [evidence-record-not-run.example.json](../fixtures/evidence-record-not-run.example.json)
 
@@ -60,3 +63,7 @@ The report sets `json_schema_validation_performed` to `true` only after the sche
 JSON Schema validates record shape, required fields, enumerations and syntax. A future evaluator must additionally resolve authority and delegation, verify revision existence/integrity, assess compatibility semantics, compute dependency impact and determine evidence freshness. Unknown authority and undetermined compatibility block authorization.
 
 See [Architecture 0017](../../docs/architecture/0017-artifact-identity-revision-and-versioning.md) and [Architecture 0018](../../docs/architecture/0018-version-governance-and-compatibility-authority.md).
+
+## Candidate semantic-mapping profile
+
+The candidate profile schema is research-only. It requires exact source-standard/version/relation identity, endpoint types and direction, a typed candidate relation class, source-native payload preservation, declared losses, applicability, provenance, proof obligations and limitations. Its schema deliberately fixes `authority.adoptionStatus` to `not-adopted` and excludes an `operative` status. A schema-valid profile is not an operative mapping, proof, assurance claim or authorization. The current synthetic example preserves PROV-O `wasDerivedFrom` as provenance only; it must not be interpreted as semantic derivation, refinement or entailment.

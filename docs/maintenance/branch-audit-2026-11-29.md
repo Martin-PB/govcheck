@@ -11,8 +11,8 @@ The inventory compares the repository's branch refs with GitHub pull-request rec
 - Branch refs observed: **38**.
 - Protected default branch: `main` — retain.
 - Branches associated with merged PRs into `main`, with no open PR using the head: **31** — eligible for owner-approved cleanup.
-- Branches used by open PRs: **4** — retain.
-- Unassociated branches: **2** — inspect individually; no automatic deletion.
+- Branches used by open PRs: **5** — retain.
+- Unassociated branches: **1** — inspect individually; no automatic deletion.
 
 ## Candidate branches after merged PRs
 
@@ -58,6 +58,7 @@ These refs are no longer needed to keep the merged PR's change on `main`; this i
 |---|---:|---|
 | `research/assurance-chain-examples-2026-11-29` | [#229](https://github.com/Martin-PB/govcheck/pull/229) | open PR; retain |
 | `research/reference-status-profile-2026-11-29` | [#230](https://github.com/Martin-PB/govcheck/pull/230) | open PR; retain |
+| `maintenance/branch-audit-2026-11-29` | [#231](https://github.com/Martin-PB/govcheck/pull/231) | open PR; retain |
 | `verification/lean-axiom-injection-fixtures-2026-11-28` | [#228](https://github.com/Martin-PB/govcheck/pull/228) | open PR; retain |
 | `verification/tlc-report-provenance-2026-11-28` | [#227](https://github.com/Martin-PB/govcheck/pull/227) | open PR; retain |
 

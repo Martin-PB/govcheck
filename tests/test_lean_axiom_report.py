@@ -33,6 +33,17 @@ class LeanAxiomReportTests(unittest.TestCase):
         self.assertEqual(result["status"], "rejected")
         self.assertIn("no '#print axioms' declaration report found", result["findings"][0]["reason"])
 
+    def test_malformed_axiom_list_fails_closed(self):
+        report = "'GovCheck.Coherence.partial' depends on axioms: [sorryAx\\n"
+        result = MODULE.audit_report(report)
+        self.assertEqual(result["status"], "rejected")
+        self.assertIn("malformed axiom list", result["findings"][0]["reason"])
+
+    def test_axiom_line_without_declaration_fails_closed(self):
+        result = MODULE.audit_report("depends on axioms: [sorryAx]\\n")
+        self.assertEqual(result["status"], "rejected")
+        self.assertIn("no declaration name", result["findings"][0]["reason"])
+
     def test_parser_handles_multiple_declarations_and_empty_axiom_sets(self):
         report = (
             "'GovCheck.Coherence.clean' depends on axioms: []\n"

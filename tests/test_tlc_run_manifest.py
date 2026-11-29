@@ -122,6 +122,18 @@ class TlcRunManifestTests(unittest.TestCase):
         errors = MODULE.verify_manifest(self.root, self.manifest)
         self.assertTrue(any("untracked TLA source" in error for error in errors))
 
+    def test_rejects_missing_report_digest_record(self):
+        incomplete = json.loads(json.dumps(self.manifest))
+        incomplete["reports"] = incomplete["reports"][:-1]
+        errors = MODULE.verify_manifest(self.root, incomplete)
+        self.assertTrue(any("required SANY/TLC/tool-checksum set" in error for error in errors))
+
+    def test_rejects_manifest_source_path_not_matching_invocation(self):
+        inconsistent = json.loads(json.dumps(self.manifest))
+        inconsistent["sources"]["model"]["path"] = "formal/tla/Other.tla"
+        errors = MODULE.verify_manifest(self.root, inconsistent)
+        self.assertTrue(any("does not match manifest invocation" in error for error in errors))
+
     def test_unsigned_boundary_is_explicit(self):
         self.assertEqual(
             self.manifest["trust"],

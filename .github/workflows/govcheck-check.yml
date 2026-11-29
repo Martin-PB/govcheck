@@ -28,6 +28,11 @@ jobs:
         run: python3 -m pip install --requirement requirements-validation.txt
       - name: Unit tests of the check slice (blocking)
         run: python3 -m unittest discover -s tests -v
+      - name: Validate candidate reference-status examples (non-adopting)
+        run: |
+          python3 scripts/validate-reference-status-profile.py \
+            --root . \
+            --registry docs/research/reference-status-examples-2026-11-29.json
       - name: Audit workflow path-filter symmetry and reusable routing
         run: python3 scripts/audit-ci-workflow-routing.py --root .
       - name: Run govcheck check on the candidate (report-only)

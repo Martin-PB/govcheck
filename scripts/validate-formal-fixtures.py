@@ -23,6 +23,7 @@ SCHEMA_DIRS = (
 FIXTURE_DIRS = (
     Path("formal/fixtures"),
     Path("govcheck/formal/fixtures"),
+    Path("docs/fixtures"),
 )
 PACKAGE_ONLY_FIXTURE_SCHEMAS = {
     "govcheck/formal/schemas/independent-review-v1.schema.json",
@@ -37,6 +38,7 @@ PACKAGE_ONLY_FIXTURE_SCHEMAS = {
 }
 DOCUMENTATION_FIXTURE_SCHEMAS = {
     "docs/schemas/govcheck-assurance-evaluation-v1.schema.json",
+    "docs/schemas/reference-status-record-v1.schema.json",
 }
 
 
@@ -52,6 +54,8 @@ def _read_json(path: Path) -> Any:
 
 
 def fixture_schema_name(name: str, *, packaged: bool = False) -> str | None:
+    if name == "reference-status-record.example.json":
+        return "docs/schemas/reference-status-record-v1.schema.json"
     if name == "independent-review.example.json":
         return "govcheck/formal/schemas/independent-review-v1.schema.json"
     if name == "vcs-provenance.example.json":

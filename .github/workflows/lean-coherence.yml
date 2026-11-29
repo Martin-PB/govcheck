@@ -63,6 +63,10 @@ jobs:
         working-directory: formal/lean
         run: lake env lean GovCheckCoherence/CompositionAxiomReport.lean
 
+      - name: Build instance-indexed partial-mapping candidate module
+        working-directory: formal/lean
+        run: lake build GovCheckCoherence.Reproductions.PartialMappingInstanceCandidates
+
       - name: Compare instance-indexed partial-mapping candidates and audit their axioms
         working-directory: formal/lean
         run: |

@@ -57,6 +57,7 @@
 | Recherches sur le policy-as-code et la gouvernance des agents à l'exécution | R-105 |
 | Sécurité des agents IA et de MCP — recommandations OWASP | R-106 |
 | Emplacement et syntaxe des workflows GitHub Actions | R-107 |
+| Routage, saut et identité des checks requis GitHub Actions | R-256–R-258 |
 | Licences open source et attribution | R-108 |
 | Intention du dépôt, cycle de vie et ingénierie des exigences | R-114–R-118, R-121–R-122 |
 | Modélisation des systèmes et métamodèles de dossiers d'assurance | R-119–R-120 |
@@ -1837,3 +1838,28 @@
 - **Utilité :** plugin évaluant l'hygiène d'un dépôt GitHub selon OSPS Baseline ; README documente le catalogue embarqué `osps-baseline` (2026-08) et les options de catalogue épinglé.
 - **Limite :** maturité propre au plugin ; Level 1 est le plus rigoureusement testé, Levels 2/3 peuvent être moins rigoureusement testés et certains résultats nécessitent une revue humaine.
 - **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+
+<a id="r-256"></a>
+### R-256 — GitHub Actions : ignorer des exécutions de workflow
+- **Type :** Documentation officielle GitHub Actions.
+- **Source primaire :** [Ignorer des exécutions de workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
+- **Utilité :** établit que les workflows ignorés par filtres de chemin/branche ou par instruction dans le message de commit laissent les checks associés en attente, ce qui peut bloquer les pull requests qui les exigent.
+- **Limite :** décrit le comportement de GitHub Actions ; ne prescrit pas la sélection des préoccupations ni la sémantique du résultat agrégé GovCheck.
+- **Cité par :** [Architecture 0041 — barrière CI agrégée](architecture/0041-aggregate-ci-gate-design.fr.md).
+
+<a id="r-257"></a>
+### R-257 — GitHub : dépannage des checks de statut requis
+- **Type :** Documentation officielle GitHub sur les pull requests et les checks de statut.
+- **Source primaire :** [Dépannage des checks de statut requis](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+- **Utilité :** documente les exigences sur le dernier commit, les événements admissibles, `merge_group` pour les merge queues, le succès des jobs ignorés et la nécessité de `always()` pour agréger des jobs dépendants.
+- **Limite :** décrit la sémantique des statuts GitHub ; n'authentifie pas la révision source d'un workflow ni la correction de sa logique de test.
+- **Cité par :** [Architecture 0041 — barrière CI agrégée](architecture/0041-aggregate-ci-gate-design.fr.md).
+
+<a id="r-258"></a>
+### R-258 — Règles disponibles des rulesets GitHub
+- **Type :** Documentation officielle des rulesets de dépôt GitHub.
+- **Source primaire :** [Règles disponibles des rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+- **Utilité :** documente les checks de statut requis, le choix de l'application GitHub source attendue et les sémantiques de fraîcheur stricte ou souple.
+- **Limite :** la disponibilité et la configuration effective d'un ruleset donné doivent être inspectées séparément ; la documentation n'établit pas les paramètres actuels de ce dépôt.
+- **Cité par :** [Architecture 0041 — barrière CI agrégée](architecture/0041-aggregate-ci-gate-design.fr.md).

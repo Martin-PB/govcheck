@@ -67,4 +67,4 @@ Une citation n'est pas une transition de statut. La suppression d'une citation n
 - Définir les événements autorisés de transition et la réconciliation de l'historique avec le journal canonique.
 - Préserver la distinction entre provenance source, adoption GovCheck, implémentation et assurance.
 
-Tant que ces étapes ne sont pas terminées, le catalogue actuel reste la bibliographie source ; ce profil candidat n'est pas une règle d'application.
+Le validateur est désormais exécuté dans le workflow GovCheck report-only sur le sous-ensemble d'exemples uniquement ; les dérives de schéma/instantané font échouer ce job CI. Il n'applique pas une politique de statut des références. Tant que le registre complet et les événements de transition autorisés n'existent pas, le catalogue actuel reste la bibliographie source ; ce profil candidat n'est pas une règle d'application.

@@ -14,6 +14,12 @@ SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 EXAMPLES = json.loads(EXAMPLES_PATH.read_text(encoding="utf-8"))
 VALIDATOR = jsonschema.Draft202012Validator(SCHEMA, format_checker=jsonschema.FormatChecker())
 
+VALIDATOR_SCRIPT = ROOT / "scripts/validate-reference-status-profile.py"
+VALIDATOR_SPEC = importlib.util.spec_from_file_location("reference_status_validator", VALIDATOR_SCRIPT)
+STATUS_MODULE = importlib.util.module_from_spec(VALIDATOR_SPEC)
+assert VALIDATOR_SPEC.loader is not None
+VALIDATOR_SPEC.loader.exec_module(STATUS_MODULE)
+
 
 def base_record(status):
     return {
@@ -50,6 +56,50 @@ class ReferenceStatusProfileTests(unittest.TestCase):
             with self.subTest(reference=record["referenceId"]):
                 VALIDATOR.validate(record)
                 self.assertEqual(record["history"][-1]["status"], record["status"])
+
+    def test_registry_validator_accepts_candidate_example_subset(self):
+        errors = STATUS_MODULE.audit_registry(ROOT, EXAMPLES_PATH, SCHEMA_PATH)
+        self.assertEqual(errors, [])
+
+    def test_registry_validator_rejects_duplicate_ids_and_stale_history(self):
+        duplicate = copy.deepcopy(EXAMPLES)
+        duplicate["records"].append(copy.deepcopy(duplicate["records"][0]))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "registry.json"
+            path.write_text(json.dumps(duplicate), encoding="utf-8")
+            errors = STATUS_MODULE.audit_registry(ROOT, path, SCHEMA_PATH)
+        self.assertTrue(any("duplicate status record" in error for error in errors))
+
+        stale = copy.deepcopy(EXAMPLES)
+        stale["records"][0]["history"][-1]["status"] = "candidate"
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "registry.json"
+            path.write_text(json.dumps(stale), encoding="utf-8")
+            errors = STATUS_MODULE.audit_registry(ROOT, path, SCHEMA_PATH)
+        self.assertTrue(any("latest history item" in error for error in errors))
+
+    def test_candidate_registry_cannot_mark_a_record_normative(self):
+        candidate = copy.deepcopy(EXAMPLES)
+        record = candidate["records"][0]
+        record["exampleOnly"] = False
+        record["status"] = "normative-for-commitment"
+        record["commitment"] = {
+            "decisionId": "decision:example",
+            "commitmentId": "commitment:example",
+            "scope": "synthetic",
+            "sourceRevision": "revision",
+            "effectiveEvent": "event:adopted",
+        }
+        record["history"][-1]["status"] = record["status"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "registry.json"
+            path.write_text(json.dumps(candidate), encoding="utf-8")
+            errors = STATUS_MODULE.audit_registry(ROOT, path, SCHEMA_PATH)
+        self.assertTrue(any("cannot be normative" in error for error in errors))
+
+    def test_complete_mode_rejects_partial_example_registry(self):
+        errors = STATUS_MODULE.audit_registry(ROOT, EXAMPLES_PATH, SCHEMA_PATH, require_complete=True)
+        self.assertTrue(any("registry coverage mismatch" in error for error in errors))
 
     def test_example_reference_ids_exist_in_both_catalogues(self):
         en = (ROOT / "docs/references.md").read_text(encoding="utf-8")

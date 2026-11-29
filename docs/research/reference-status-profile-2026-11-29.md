@@ -67,4 +67,4 @@ A citation is not a status transition. Removing a citation does not justify dele
 - Define authorized status-transition events and how status history is reconciled with the canonical journal.
 - Preserve the distinction between source provenance, GovCheck adoption, implementation and assurance.
 
-Until these steps are completed, the current catalogue remains the source bibliography; this candidate profile is not an enforcement rule.
+The validator now runs in the report-only GovCheck workflow against the example-only subset, so schema and snapshot drift fail that CI job. It does not enforce reference status policy. Until the full registry and authorized transition events exist, the current catalogue remains the source bibliography; this candidate profile is not an enforcement rule.

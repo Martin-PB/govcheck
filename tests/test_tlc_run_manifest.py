@@ -110,6 +110,18 @@ class TlcRunManifestTests(unittest.TestCase):
         errors = MODULE.verify_manifest(self.root, malicious)
         self.assertTrue(any("escapes repository" in error for error in errors))
 
+    def test_rejects_uncommitted_model_edit(self):
+        model = self.root / "formal/tla/Example.tla"
+        model.write_text("---- MODULE Example ----\\n\\* edited after checkout\\n====\\n", encoding="utf-8")
+        errors = MODULE.verify_manifest(self.root, self.manifest)
+        self.assertTrue(any("working tree is not clean" in error for error in errors))
+
+    def test_rejects_untracked_tla_module(self):
+        extra = self.root / "formal/tla/Untracked.tla"
+        extra.write_text("---- MODULE Untracked ----\\n====\\n", encoding="utf-8")
+        errors = MODULE.verify_manifest(self.root, self.manifest)
+        self.assertTrue(any("untracked TLA source" in error for error in errors))
+
     def test_unsigned_boundary_is_explicit(self):
         self.assertEqual(
             self.manifest["trust"],

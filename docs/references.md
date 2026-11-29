@@ -57,6 +57,7 @@
 | Policy-as-code and runtime agent-governance research | R-105 |
 | OWASP guidance for AI-agent and MCP security | R-106 |
 | GitHub Actions workflow location and syntax | R-107 |
+| GitHub Actions required-check routing, skipping and source identity | R-256–R-258 |
 | Open-source licensing and attribution | R-108 |
 | Repository intent, lifecycle and requirements engineering | R-114–R-118, R-121–R-122 |
 | System modeling and assurance-case metamodels | R-119–R-120 |
@@ -1836,3 +1837,28 @@
 - **Use:** concrete plugin assessing GitHub repository hygiene against OSPS Baseline; current README documents latest bundled catalog `osps-baseline` (2026-08) and pinned catalog options.
 - **Limit:** plugin-specific implementation and maturity; Level 1 checks are most rigorously tested, while Levels 2/3 may be less rigorously tested and some results require manual review.
 - **Cited by:** [Privateer assessment study](research/privateer-assessment-2026-11-29.md).
+
+
+<a id="r-256"></a>
+### R-256 — GitHub Actions: skipping workflow runs
+- **Type:** Official GitHub Actions documentation.
+- **Primary source:** [Skipping workflow runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
+- **Use:** establishes that workflow runs skipped by path/branch filters or commit-message instructions leave associated checks pending, potentially blocking pull requests that require them.
+- **Limit:** describes GitHub Actions behavior; it does not prescribe GovCheck's concern-selection or aggregate-result semantics.
+- **Cited by:** [Architecture 0041 — aggregate CI gate](architecture/0041-aggregate-ci-gate-design.md).
+
+<a id="r-257"></a>
+### R-257 — GitHub: troubleshooting required status checks
+- **Type:** Official GitHub pull-request and status-check documentation.
+- **Primary source:** [Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+- **Use:** documents latest-commit requirements, eligible workflow events, `merge_group` for merge queues, skipped-job success behavior, and the need for `always()` when aggregating dependent jobs.
+- **Limit:** describes GitHub status semantics; it does not authenticate a workflow's source revision or prove the correctness of its test logic.
+- **Cited by:** [Architecture 0041 — aggregate CI gate](architecture/0041-aggregate-ci-gate-design.md).
+
+<a id="r-258"></a>
+### R-258 — GitHub repository ruleset available rules
+- **Type:** Official GitHub repository-ruleset documentation.
+- **Primary source:** [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+- **Use:** documents required status checks, expected GitHub App source selection and strict versus loose freshness semantics.
+- **Limit:** the availability and effective configuration of a particular repository ruleset must be inspected separately; documentation does not establish this repository's current settings.
+- **Cited by:** [Architecture 0041 — aggregate CI gate](architecture/0041-aggregate-ci-gate-design.md).

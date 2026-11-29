@@ -37,6 +37,7 @@
 | Représentation des connaissances et interopérabilité | R-51–R-61, R-83–R-86, R-234–R-235 |
 | Correspondances sémantiques, sémantique des standards et ambiguïtés de conformité | R-243–R-245 |
 | Dépôts et études d'intégration | R-62 |
+| Moteurs d'évaluation externes, catalogues de contrôles et logs Gemara | R-250–R-255 |
 | Protocoles d'intégration et conventions documentaires | R-67 |
 | Dépôts adjacents de l'écosystème GovCheck | R-68 |
 | Sources du panorama des formats de cartes mentales | R-69 |
@@ -1747,3 +1748,52 @@
 - **Utilité :** relève une incohérence grammaticale entre la production SatisfyRequirementUsage de SysML 2.0 et les exemples/l'implémentation pilote, reprise dans les éléments SysML 2.1 Beta 2 selon l'issue.
 - **Limite :** il s'agit d'une question de grammaire, pas d'une redéfinition de la sémantique de satisfaction. Ne pas traiter le rapport d'issue comme une correction adoptée ni normaliser silencieusement le texte source.
 - **Cité par :** [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md).
+
+<a id="r-250"></a>
+### R-250 — Privateer Core (`pvtr`)
+- **Type :** Dépôt officiel du projet et enregistrement de release.
+- **Source primaire :** [privateerproj/pvtr](https://github.com/privateerproj/pvtr) · [dernière release](https://github.com/privateerproj/pvtr/releases/latest).
+- **Instantané :** v0.24.3, publiée le 2026-11-14 ; Apache-2.0.
+- **Utilité :** établit l'identité, la version et la frontière d'implémentation de l'orchestrateur d'évaluation.
+- **Limite :** Core orchestre les plugins ; il n'effectue pas lui-même la validation. L'identité de release n'est pas une certification de sécurité.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+<a id="r-251"></a>
+### R-251 — Documentation officielle Privateer
+- **Type :** Documentation officielle du projet.
+- **Source primaire :** [documentation](https://privateerproj.com/) · [glossaire](https://privateerproj.com/getting-started/glossary/) · [guide des plugins](https://privateerproj.com/developer-reference/build-a-plugin/).
+- **Utilité :** documente la responsabilité des plugins, la sortie Gemara EvaluationLog et les six résultats `Passed`, `Failed`, `NeedsReview`, `NotApplicable`, `NotRun`, `Unknown`.
+- **Limite :** documentation mutable ; pas un mapping normatif des statuts GovCheck.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+<a id="r-252"></a>
+### R-252 — OpenSSF OSPS Baseline 2026.08.28
+- **Type :** Catalogue publié de contrôles de sécurité externes et notes de release.
+- **Sources primaires :** [version 2026.08.28](https://baseline.openssf.org/versions/2026-08-28) · [notes de release](https://baseline.openssf.org/release_notes.html).
+- **Utilité :** identifie le catalogue évalué par le scanner Privateer.
+- **Limite :** les mappings externes sont des références, pas des correspondances garanties ni des équivalences fonctionnelles ; OSPS n'est pas un engagement GovCheck du seul fait d'une citation.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+<a id="r-253"></a>
+### R-253 — Modèle GRC et schémas Gemara
+- **Type :** Projet/modèle officiel et documentation d'implémentation.
+- **Sources primaires :** [projet Gemara](https://github.com/gemaraproj/gemara) · [documentation](https://gemara.openssf.org).
+- **Utilité :** modèle structuré des catalogues et logs ; le scanner lit Layer 2 et produit des EvaluationLogs Layer 5.
+- **Limite :** un modèle/schéma n'effectue pas l'évaluation ni ne certifie un résultat plugin ; un mapping GovCheck nécessite un profil séparé.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+<a id="r-254"></a>
+### R-254 — Annonce OpenSSF Sandbox pour Privateer
+- **Type :** Annonce officielle de gouvernance de projet.
+- **Source primaire :** [Privateer rejoint l'OpenSSF Sandbox, 2026-10-13](https://openssf.org/blog/2026/10/13/introducing-privateer-ai-assisted-security-compliance-evaluation-framework-joins-the-openssf-sandbox/).
+- **Utilité :** consigne le statut OpenSSF Sandbox à la date de l'annonce.
+- **Limite :** Sandbox n'est ni audit de sécurité, ni garantie de production, ni graduation.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).
+
+<a id="r-255"></a>
+### R-255 — Scanner de dépôt GitHub Privateer OpenSSF
+- **Type :** Dépôt officiel de plugin d'évaluation OpenSSF.
+- **Source primaire :** [ossf/pvtr-github-repo-scanner](https://github.com/ossf/pvtr-github-repo-scanner).
+- **Utilité :** plugin évaluant l'hygiène d'un dépôt GitHub selon OSPS Baseline ; README documente le catalogue embarqué `osps-baseline` (2026-08) et les options de catalogue épinglé.
+- **Limite :** maturité propre au plugin ; Level 1 est le plus rigoureusement testé, Levels 2/3 peuvent être moins rigoureusement testés et certains résultats nécessitent une revue humaine.
+- **Cité par :** [étude d'intégration Privateer](research/privateer-assessment-2026-11-29.fr.md).

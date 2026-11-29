@@ -154,7 +154,37 @@ def verify_manifest(root: Path, manifest: dict[str, Any]) -> list[str]:
             continue
         if record.get("gitBlob") != actual_blob:
             errors.append(f"source blob differs from manifest: {key}")
-    for record in manifest.get("reports") or []:
+    invocation = manifest.get("invocation") or {}
+    model_name = invocation.get("model")
+    config_name = invocation.get("configuration")
+    expected_sources = {
+        "model": f"formal/tla/{model_name}.tla" if isinstance(model_name, str) else None,
+        "configuration": f"formal/tla/{config_name}" if isinstance(config_name, str) else None,
+        "reusableWorkflow": ".github/workflows/tla-model-reusable.yml",
+        "formalTlaTree": "formal/tla",
+    }
+    for key, expected_path in expected_sources.items():
+        record = sources.get(key) or {}
+        if expected_path is None or record.get("path") != expected_path:
+            errors.append(f"source path does not match manifest invocation: {key}")
+
+    expected_reports = {
+        f"sany-{model_name}.txt" if isinstance(model_name, str) else None,
+        f"tlc-{model_name}-{Path(config_name).stem}.txt"
+        if isinstance(model_name, str) and isinstance(config_name, str) else None,
+        "tla2tools.sha256",
+    }
+    report_records = manifest.get("reports")
+    actual_report_paths = {
+        record.get("path") for record in report_records
+        if isinstance(record, dict)
+    } if isinstance(report_records, list) else set()
+    if not isinstance(report_records, list) or actual_report_paths != expected_reports or len(report_records) != len(expected_reports):
+        errors.append("report records do not match the required SANY/TLC/tool-checksum set")
+    for record in report_records if isinstance(report_records, list) else []:
+        if not isinstance(record, dict):
+            errors.append("malformed report record")
+            continue
         relative = record.get("path")
         if not relative:
             errors.append("report record has no path")

@@ -106,8 +106,8 @@ class ReferenceStatusProfileTests(unittest.TestCase):
     def test_example_reference_ids_exist_in_both_catalogues(self):
         en = (ROOT / "docs/references.md").read_text(encoding="utf-8")
         fr = (ROOT / "docs/references.fr.md").read_text(encoding="utf-8")
-        en_ids = set(re.findall(r'<a id="r-(\\d{2,3})"></a>', en))
-        fr_ids = set(re.findall(r'<a id="r-(\\d{2,3})"></a>', fr))
+        en_ids = set(re.findall(r'<a id="r-([0-9]{2,3})"></a>', en))
+        fr_ids = set(re.findall(r'<a id="r-([0-9]{2,3})"></a>', fr))
         self.assertEqual(en_ids, fr_ids)
         for record in EXAMPLES["records"]:
             number = record["referenceId"].split("-", 1)[1]

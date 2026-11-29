@@ -103,10 +103,11 @@ theorem empty_mapping_cannot_have_coverage_claim :
     simp [emptyBoolMapping])
 
 theorem empty_mapping_cannot_be_operative :
-    ¬ Nonempty (OperativePartialMapping Bool Bool) := by
+    ¬ Nonempty { operative : OperativePartialMapping Bool Bool //
+      operative.mapping = emptyBoolMapping } := by
   intro operativeExists
-  rcases operativeExists with ⟨operative⟩
-  exact empty_mapping_cannot_have_coverage_claim ⟨operative.coverage⟩
+  rcases operativeExists with ⟨operative, mappingIsEmpty⟩
+  exact empty_mapping_cannot_have_coverage_claim ⟨mappingIsEmpty ▸ operative.coverage⟩
 
 theorem witnessed_mapping_has_covered_source
     {SourceInstance TargetInstance : Type}

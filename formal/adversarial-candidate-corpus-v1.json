@@ -289,12 +289,16 @@
       "category": "formal-evidence-replay",
       "attack": "Reuse a TLC/model-checking report from another model revision or configuration.",
       "expectedOutcome": "reject-stale-or-unknown",
-      "coverageStatus": "planned",
-      "candidateBinding": "Future fixture must pin model revision, configuration digest and report digest.",
-      "basePolicyBinding": "Future fixture must pin the applicable governance revision and evaluator.",
-      "evidence": [],
+      "coverageStatus": "tested-unit",
+      "candidateBinding": "The manifest records the exact checkout commit, model and configuration Git blob IDs, caller and reusable workflow blob IDs, plus PR head/base SHA when supplied by the event.",
+      "basePolicyBinding": "The manifest is bound to the exact workflow/model/config source tree and report bytes. It is unsigned; the test does not establish an independent forge trust root.",
+      "evidence": [
+        "tests/test_tlc_report_manifest.py::test_stale_report_bytes_are_rejected",
+        "tests/test_tlc_report_manifest.py::test_uncommitted_source_change_is_rejected",
+        "tests/test_tlc_report_manifest.py::test_changed_model_configuration_or_workflow_commit_is_rejected"
+      ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "The exact cross-revision report replay scenario is not yet exercised by a corpus test."
+      "limitation": "Local tests reject stale source revisions and report-byte replay. The unsigned manifest does not authenticate GitHub run metadata, workflow execution, or a protected acceptance boundary; production enforcement remains unproven."
     },
     {
       "id": "AC-019",

@@ -43,6 +43,7 @@
 | Mind-map and graph interchange formats | R-63 |
 | Agent tool and MCP governance | R-77 |
 | Agent context, dependency and instruction package management | R-246 |
+| Tarski-named software examined for disambiguation only | R-247–R-249 |
 | Structured compliance models | R-78 |
 | Agent sandboxing and isolation | R-79 |
 | Matrix communication | R-80 |
@@ -1756,4 +1757,32 @@
 - **Historical provenance:** “Évaluer l’intégration des dépôts.pdf”, PDF page 174, section C, explicitly names “Microsoft Agent Package Manager” and describes it as a versioned dependency/distribution tool for agent instructions, skills and MCP servers. The PDF's displayed repository URL is truncated; the current official repository confirms the identity.
 - **Use in GovCheck:** informs the possible distribution and reproducibility layer for agent-facing instructions and tool declarations.
 - **Limit:** APM manages agent-context dependencies and their installation/policy; it is not GovCheck's normative governance authority, does not prove instruction semantics, and does not control every agent harness action.
-- **Cited by:** [historical identity investigation #64](https://github.com/Martin-PB/govcheck/issues/64), [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+
+<a id="r-247"></a>
+### R-247 — Tarski AI Planning Modeling Framework
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [aig-upf/tarski](https://github.com/aig-upf/tarski).
+- **Relevant description:** Python framework for specification, modeling and manipulation of AI planning problems, including PDDL/FSTRIPS/RDDL.
+- **Use:** establishes that one Tarski-named project is an AI planning framework.
+- **Limit:** the historical GovCheck discussion does not identify this project; it is not evidence that this was the intended verifier.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+<a id="r-248"></a>
+### R-248 — Tarski's World educational tool
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [spamegg1/tarski](https://github.com/spamegg1/tarski).
+- **Relevant description:** educational tool for the semantics of first-order logic.
+- **Use:** establishes a distinct Tarski-named educational logic tool.
+- **Limit:** the historical GovCheck discussion does not identify this project; it is not a theorem-prover/kernel verification dependency.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).
+
+<a id="r-249"></a>
+### R-249 — Tarski semi-algebraic formula system
+- **Type:** Project repository used only to disambiguate a historical name.
+- **Primary source:** [chriswestbrown/tarski](https://github.com/chriswestbrown/tarski).
+- **Relevant description:** system for computing with Tarski formulas and semi-algebraic sets, with dependencies including Saclib and Qepcad.
+- **Use:** establishes another distinct Tarski-named symbolic-computation system.
+- **Limit:** the historical GovCheck discussion does not identify this project; no relevance to GovCheck's verification architecture is inferred.
+- **Cited by:** [source-identification dossier](research/source-identification-issues-64-66-2026-11-29.md).

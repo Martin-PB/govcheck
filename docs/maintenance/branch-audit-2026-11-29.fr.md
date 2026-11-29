@@ -72,6 +72,9 @@ Les quatre PR attendent toujours une revue ; la protection de branche reste en v
 
 La branche non associée `verification/tlc-report-replay-binding-2026-11-29` a été créée pendant le travail actuel pour une implémentation AC-018 en doublon, puis abandonnée au profit de la PR existante [#227](https://github.com/Martin-PB/govcheck/pull/227). Elle n'a pas de PR et n'est pas fusionnée dans main. Je recommande de supprimer cette branche redondante après confirmation du propriétaire ; je ne l'ai pas supprimée.
 
+
+**Mise à jour de l'instantané :** les PR [#232](https://github.com/Martin-PB/govcheck/pull/232) et [#233](https://github.com/Martin-PB/govcheck/pull/233) ont été ouvertes après cet inventaire. Le nombre actuel de branches de PR ouvertes est désormais **7** ; l'inventaire du 2026-11-29 ci-dessus reste un instantané historique. Ne procéder à aucune suppression sans un inventaire récent.
+
 ## Disposition
 
 - Aucune suppression de branche n'a été exécutée.

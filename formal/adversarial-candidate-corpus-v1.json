@@ -1,9 +1,9 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.1.0",
+  "corpusVersion": "1.1.1",
   "schemaVersion": 1,
-  "sourceRevision": "d25e417f41eb67619cc6a9df285cdb89b317dd70",
-  "recordedOn": "2026-11-28",
+  "sourceRevision": "07362dd11b0ab0222d2bad852ea7d020e7685883",
+  "recordedOn": "2026-11-29",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
     "rule": "Every executed test must bind its decision to the exact candidate and base/policy context generated or declared by that test.",

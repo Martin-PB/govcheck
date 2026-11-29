@@ -96,3 +96,9 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 - **[#118 — Adaptateur natif de portefeuille pour les forges](https://github.com/Martin-PB/govcheck/issues/118)** : première tranche GitHub REST v3 terminée par les PR #119–#121 fusionnées. Adaptateur stdlib-only, tests hors ligne, identifiants de registre canoniques, lecture des checks/protections, writes explicites et capacité de bootstrap. GitLab/Gitea/Forgejo et synchronisation bidirectionnelle restent hors périmètre de cette tranche.
 
 - **[#158 — Vérificateur DSSE détaché](https://github.com/Martin-PB/govcheck/issues/158)** : PR #159 fusionnée. Fournisseur Ed25519/OpenSSL facultatif, politique de confiance et clés/binaires épinglés, validité/révocation, liaisons candidat/politique, parsing DSSE canonique strict et tests synthétiques positifs/négatifs. L'intégration à l'évaluateur/barrière et les opérations de confiance restent à faire ; aucune revue indépendante réelle n'est revendiquée.
+
+### Avancement — provenance historique (issues #64–#66)
+
+- **Issue #64 — Agent Package Manager :** identité Microsoft APM confirmée à la page 174 du PDF historique ; entrée informative [R-246](../references.fr.md#r-246) proposée dans la PR #232.
+- **Issue #65 — EPIC :** aucune occurrence dans le texte indexable du PDF ; seule la mention « décision EPIC » dans une réflexion DMN/PEAK antérieure est connue. Expansion et provenance restent inconnues.
+- **Issue #66 — Tarski :** pages 143 et 146 ; le projet ou l'outil visé n'est pas identifié. Aucun homonyme n'est adopté comme référent.

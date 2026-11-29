@@ -68,7 +68,6 @@ All four PRs are still awaiting review; branch protection remains in force.
 
 | Branch | Head SHA | Finding |
 |---|---|---|
-| `maintenance/branch-audit-2026-11-29` | `7366914aa347f87b1ce817c90f468cfa9688a45c` | no open or merged PR reference found; owner review required |
 | `verification/tlc-report-replay-binding-2026-11-29` | `97e1761cb230e9bbef3517ca4af5e6a6e9ddf156` | no open or merged PR reference found; owner review required |
 
 The unassociated branch `verification/tlc-report-replay-binding-2026-11-29` was created during the current work session for a duplicate AC-018 implementation, then abandoned in favor of the existing [PR #227](https://github.com/Martin-PB/govcheck/pull/227). It has no PR and is not merged into main. I recommend deleting this redundant branch after owner confirmation; I have not deleted it.

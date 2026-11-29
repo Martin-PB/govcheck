@@ -13,6 +13,18 @@ from typing import Any
 def parse_axiom_report(report: str) -> list[dict[str, Any]]:
     declarations: list[dict[str, Any]] = []
     for line in report.splitlines():
+        no_axiom_suffix = " does not depend on any axioms"
+        if line.endswith(no_axiom_suffix):
+            declaration = line[:-len(no_axiom_suffix)].strip().strip("'\\\"")
+            if not declaration:
+                declarations.append({
+                    "declaration": "",
+                    "axioms": [],
+                    "parseError": "axiom report line has no declaration name",
+                })
+            else:
+                declarations.append({"declaration": declaration, "axioms": []})
+            continue
         if "depends on axioms:" not in line:
             continue
         prefix, suffix = line.split("depends on axioms:", 1)

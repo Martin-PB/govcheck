@@ -1,0 +1,10 @@
+import GovCheckCoherence.Reproductions.PartialMappingInstanceCandidates
+
+open GovCheck.Coherence.Reproductions
+
+#print axioms bool_domain_distinguishes_instances
+#print axioms empty_domain_cannot_have_coverage_claim
+#print axioms empty_mapping_cannot_have_coverage_claim
+#print axioms empty_mapping_cannot_be_operative
+#print axioms witnessed_mapping_has_covered_source
+#print axioms operative_mapping_has_covered_source

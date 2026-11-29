@@ -36,6 +36,9 @@ L'anglais est la langue par défaut. Chaque document d'architecture possède une
 - [0037 — Frontière d'acceptation du dépôt et adaptateurs d'enforcement](0037-acceptance-boundary-and-enforcement-adapters.fr.md) · [English](0037-acceptance-boundary-and-enforcement-adapters.md)
 - [0038 — Profil d'implémentation du journal canonique local](0038-local-canonical-journal-implementation.fr.md) · [English](0038-local-canonical-journal-implementation.md)
 - [0039 — Vérification DSSE détachée et politique de confiance épinglée](0039-detached-dsse-trust-policy.fr.md) · [English](0039-detached-dsse-trust-policy.md)
+- [0039 — Source des checks requis GitHub](0039-github-required-check-source.fr.md) · [English](0039-github-required-check-source.md)
+- [0040 — Autorisation CI hébergée par périmètre](0040-scoped-hosted-ci-authorization.fr.md) · [English](0040-scoped-hosted-ci-authorization.md)
+- [0041 — Barrière CI agrégée et vérification par préoccupation](0041-aggregate-ci-gate-design.fr.md) · [English](0041-aggregate-ci-gate-design.md)
 
 L'architecture 0028 définit le cycle de vie du portefeuille et la frontière avec les gestionnaires d'issues. L'architecture 0030 ajoute le registre dans le dépôt, l'identité stable des éléments, les événements logiques préservés, la liaison aux révisions natives du VCS, les règles de migration et les limites explicites du mécanisme initial d'historisation/récupération. Aucun de ces documents ne prétend qu'un moteur de registre, un journal inviolable, une synchronisation automatique ou un service d'application est implémenté.
 

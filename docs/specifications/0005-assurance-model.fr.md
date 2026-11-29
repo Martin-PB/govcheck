@@ -99,11 +99,11 @@ Le résumé **« L'implémentation est formellement vérifiée puisque les tests
 
 ### Exemple C — la provenance n'est pas une dérivation sémantique
 
-Une assertion PROV-O `wasDerivedFrom` de `artifact-B@b2` vers `artifact-A@a5` enregistre une filiation de provenance. Elle n'établit pas que l'exigence B découle logiquement de A, que B raffine A ou que B est vraie. Une affirmation GovCheck de dérivation sémantique `derives` exige son propre profil de relation, sa règle/justification et une obligation de preuve/évidence. Préserver séparément le lien de provenance natif (R-24, R-102).
+Une assertion PROV-O `wasDerivedFrom` de `artifact-B@b2` vers `artifact-A@a5` enregistre une filiation de provenance. Elle n'établit pas que l'exigence B découle logiquement de A, que B raffine A ou que B est vraie. Une affirmation GovCheck de dérivation sémantique `derives` exige son propre profil de relation, sa règle/justification et une obligation de preuve/évidence. Préserver séparément le lien de provenance natif ([R-24](../references.fr.md#r-24), [R-102](../references.fr.md#r-102)).
 
 ### Exemple D — un verdict de vérification n'est pas une décision
 
-Un résultat de vérification SysML `Inconclusive` ou `Error` ne doit pas être normalisé en `Pass` ou `Fail`. Le verdict source, la méthode, le sujet/configuration et le contexte restent intacts ; toute conversion GovCheck est un mapping spécifié séparément. Un verdict `Pass` n'autorise pas non plus la publication : l'acceptation est une décision liée à l'autorité (voir R-245 pour une question grammaticale de source, pas une correction sémantique adoptée).
+Un résultat de vérification SysML `Inconclusive` ou `Error` ne doit pas être normalisé en `Pass` ou `Fail`. Le verdict source, la méthode, le sujet/configuration et le contexte restent intacts ; toute conversion GovCheck est un mapping spécifié séparément. Un verdict `Pass` n'autorise pas non plus la publication : l'acceptation est une décision liée à l'autorité (voir [R-245](../references.fr.md#r-245) pour une question grammaticale de source, pas une correction sémantique adoptée).
 
 Ces exemples complètent [l'Architecture 0021](../architecture/0021-assurance-claims-and-freshness.fr.md) et la [Spécification 0008](0008-interoperable-assurance-attestations.fr.md). Un rapport ne peut résumer une chaîne que s'il préserve chaque hypothèse importante, sujet/révision, méthode, résultat, état de fraîcheur et lien non résolu.
 

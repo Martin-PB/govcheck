@@ -1,5 +1,10 @@
 import GovCheckCoherence.Composition
+import GovCheckCoherence.Reproductions.PartialMappingComposition
 
 #print axioms GovCheck.Coherence.compose_equivalent_iff_both_equivalent
 #print axioms GovCheck.Coherence.compose_partial_first_remains_partial
 #print axioms GovCheck.Coherence.compose_partial_second_remains_partial
+
+#print axioms GovCheck.Coherence.Reproductions.proposition_domain_is_proof_irrelevant
+#print axioms GovCheck.Coherence.Reproductions.inhabited_proposition_domain_covers_all_proofs
+#print axioms GovCheck.Coherence.Reproductions.composed_proposition_domain_is_inhabited

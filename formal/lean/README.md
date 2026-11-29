@@ -85,6 +85,24 @@ the mapping subject, but no production parser has yet been proven to preserve
 that binding. Approximate, traceability-only and unsupported candidates are
 non-operative `MappingProposal` values; they do not carry a semantic proof.
 
+## Partial-mapping domain representation boundary
+
+The imported reproduction
+[`Reproductions.PartialMappingComposition](GovCheckCoherence/Reproductions/PartialMappingComposition.lean)
+records a limitation more fundamental than an empty-domain constructor:
+`SemanticBridge` indexes source and target by propositions (`Prop`), and
+`domain : source → Prop` therefore ranges over proof terms of a proposition.
+By proof irrelevance, any such domain predicate has the same value for every
+proof of an inhabited proposition. The current encoding cannot express
+arbitrary subsets of distinct source instances.
+
+The reproduction proves this proof-irrelevance property and shows that, under
+this encoding, inhabited first and second domains yield an inhabited composed
+domain. This does not resolve the intended contract for instance-level
+partial mappings. A future design must decide whether to use Type-valued
+source-instance carriers, a dependent witness, or a separately typed coverage
+claim. No normative mapping rule is adopted here.
+
 ## Verification status
 
 The tightened mapping API was built and axiom-audited successfully with the

@@ -49,6 +49,25 @@ Il ne s'agit pas encore d'une preuve complète de cohérence du métamodèle. En
 
 Le terme de preuve est vérifié par le noyau Lean épinglé, mais les champs `premises`, `assumptions`, `kernelIdentity` et `kernelVersion` sont des métadonnées de provenance qui ne sont pas encore reliées mécaniquement à la fermeture complète des dépendances du terme de preuve. Les identifiants de Claims sont associés à des propositions Lean dans le sujet de la correspondance, mais aucun analyseur de production n'a encore été démontré comme préservant cette liaison. Les candidats approximatifs, limités à la traçabilité ou non pris en charge sont des valeurs non opérationnelles de type `MappingProposal` ; ils ne portent aucune preuve sémantique.
 
+## Limite de représentation du domaine des mappings partiels
+
+La reproduction importée
+[`Reproductions.PartialMappingComposition](GovCheckCoherence/Reproductions/PartialMappingComposition.lean)
+consigne une limite plus fondamentale que le simple constructeur à domaine
+vide : `SemanticBridge` indexe source et cible par des propositions (`Prop`),
+et `domain : source → Prop` porte donc sur les termes de preuve d'une
+proposition. Par irrélevance des preuves, un tel prédicat de domaine prend
+la même valeur pour toutes les preuves d'une proposition habitée. L'encodage
+actuel ne peut pas exprimer des sous-ensembles arbitraires d'instances source
+distinctes.
+
+La reproduction démontre cette propriété et montre que, dans cet encodage,
+des domaines d'entrée habités donnent un domaine composé habité. Cela ne
+résout pas le contrat visé pour les mappings partiels au niveau des instances.
+Une conception future doit décider entre des porteurs d'instances de type
+`Type`, un témoin dépendant ou une obligation de couverture typée séparément.
+Aucune règle normative de mapping n'est adoptée ici.
+
 ## Statut de vérification
 
 L'API de correspondance renforcée a été compilée et auditée quant à ses axiomes avec la chaîne Lean 4.19.0 épinglée dans [l'exécution de workflow 43437994055](https://github.com/Martin-PB/govcheck/actions/runs/43437994055), sur la révision source formelle `6580daaeef6c506b0a2da30c790cac43481a15f3`. Le workflow a compilé `GovCheckCoherence`, audité 36 déclarations sous `GovCheckCoherence.Proofs` (toutes dans la liste d'autorisation configurée `propext`, `Classical.choice`, `Quot.sound`) et le rapport explicite `#print axioms` n'a trouvé aucun axiome pour les déclarations de théorèmes répertoriées. Le catalogue des artefacts consigne cette révision exacte vérifiée et cette exécution de workflow.

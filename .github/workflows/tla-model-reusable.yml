@@ -49,7 +49,32 @@ jobs:
           set -o pipefail
           CONFIG_FILE="${CONFIG:-${MODEL}.cfg}"
           java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers 4 -config "formal/tla/${CONFIG_FILE}" "formal/tla/${MODEL}.tla" 2>&1 | tee "tlc-${MODEL}-${CONFIG_FILE%.cfg}.txt"
-      - name: Upload model-checking report
+      - name: Generate source- and byte-bound report manifest
+        if: always()
+        env:
+          MODEL: ${{ inputs.model }}
+          CONFIG: ${{ inputs.config }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          CHECKOUT_SHA: ${{ github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          python scripts/tlc-report-manifest.py create \
+            --repo . --report-dir . \
+            --model "$MODEL" --config "$CONFIG" \
+            --workflow-ref "$WORKFLOW_REF" --workflow-sha "$WORKFLOW_SHA" \
+            --run-id "$RUN_ID" --run-attempt "$RUN_ATTEMPT" \
+            --event-name "$EVENT_NAME" --checkout-sha "$CHECKOUT_SHA" \
+            --head-sha "$PR_HEAD_SHA" --base-sha "$PR_BASE_SHA" \
+            --output tlc-report-manifest.json
+      - name: Validate report manifest against checked-out sources and bytes
+        if: always()
+        run: python scripts/tlc-report-manifest.py validate --repo . --manifest tlc-report-manifest.json
+      - name: Upload model-checking report and binding manifest
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -58,3 +83,4 @@ jobs:
             sany-${{ inputs.model }}.txt
             tlc-${{ inputs.model }}-*.txt
             tla2tools.sha256
+            tlc-report-manifest.json

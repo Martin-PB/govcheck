@@ -55,13 +55,21 @@ def audit_ruleset(
     conditions = document.get("conditions")
     ref_condition = conditions.get("ref_name") if isinstance(conditions, dict) else None
     includes = ref_condition.get("include", []) if isinstance(ref_condition, dict) else []
-    default_branch_scoped = "~DEFAULT_BRANCH" in includes
+    excludes = ref_condition.get("exclude", []) if isinstance(ref_condition, dict) else []
+    default_branch_scoped = includes == ["~DEFAULT_BRANCH"] and excludes == []
     if not default_branch_scoped:
         findings.append({
             "kind": "default-branch-not-explicitly-protected",
             "include": includes,
         })
 
+    raw_rules = document.get("rules")
+    if not isinstance(raw_rules, list):
+        raise RulesetAuditError("ruleset rules must be an array")
+    rule_types = [rule.get("type") for rule in raw_rules if isinstance(rule, dict)]
+    duplicate_types = sorted({kind for kind in rule_types if rule_types.count(kind) > 1})
+    if duplicate_types:
+        findings.append({"kind": "duplicate-rule-types", "types": duplicate_types})
     rules = _rule_map(document)
     if "deletion" not in rules:
         findings.append({"kind": "branch-deletion-not-blocked"})
@@ -94,11 +102,32 @@ def audit_ruleset(
         })
 
     required_rule = rules.get("required_status_checks")
-    required_parameters = required_rule.get("parameters", {}) if isinstance(required_rule, dict) else {}
-    required_checks = required_parameters.get("required_status_checks", [])
+    if not isinstance(required_rule, dict):
+        findings.append({"kind": "required-status-checks-rule-missing"})
+        required_parameters = {}
+        required_checks = []
+    else:
+        required_parameters = required_rule.get("parameters")
+        if not isinstance(required_parameters, dict) or "required_status_checks" not in required_parameters:
+            findings.append({"kind": "required-status-checks-malformed"})
+            required_checks = []
+        else:
+            required_checks = required_parameters["required_status_checks"]
     if not isinstance(required_checks, list):
         findings.append({"kind": "required-status-checks-malformed"})
         required_checks = []
+    malformed_checks = [
+        item for item in required_checks
+        if not isinstance(item, dict)
+        or not isinstance(item.get("context"), str)
+        or not item.get("context")
+    ]
+    if malformed_checks:
+        findings.append({"kind": "required-status-check-entry-malformed", "count": len(malformed_checks)})
+    if not required_checks:
+        findings.append({"kind": "required-status-checks-empty"})
+    if required_checks and required_parameters.get("strict_required_status_checks_policy") is not True:
+        findings.append({"kind": "required-status-check-freshness-not-strict"})
     if required_checks:
         findings.append({
             "kind": "required-check-liveness-unverified",
@@ -127,6 +156,7 @@ def audit_ruleset(
             "not_applicable_no_required_status_checks"
             if not required_checks else "unverified_requires_trusted_source_and_path_mapping"
         ),
+        "branch_protection_endpoint": "not-inspected",
         "bypass_actors": bypass_actors,
         "current_user_can_bypass": document.get("current_user_can_bypass"),
         "deletion_blocked": "deletion" in rules,
@@ -138,7 +168,11 @@ def audit_ruleset(
         "limitations": [
             "Read-only API audit; no ruleset, secret, app, or key is changed.",
             "A ruleset snapshot does not prove a trusted status source or a real protected-ref rejection.",
-            "No required status checks are currently configured in the inspected ruleset.",
+            "Classic branch-protection settings are not inspected by this ruleset-only command.",
+            *(
+                ["No required status checks are configured in the inspected ruleset."]
+                if not required_checks else []
+            ),
         ],
     }
 

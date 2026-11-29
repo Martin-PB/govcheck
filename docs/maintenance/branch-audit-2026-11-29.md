@@ -72,6 +72,9 @@ All four PRs are still awaiting review; branch protection remains in force.
 
 The unassociated branch `verification/tlc-report-replay-binding-2026-11-29` was created during the current work session for a duplicate AC-018 implementation, then abandoned in favor of the existing [PR #227](https://github.com/Martin-PB/govcheck/pull/227). It has no PR and is not merged into main. I recommend deleting this redundant branch after owner confirmation; I have not deleted it.
 
+
+**Snapshot update:** PRs [#232](https://github.com/Martin-PB/govcheck/pull/232) and [#233](https://github.com/Martin-PB/govcheck/pull/233) were opened after this inventory. The current open-PR branch count is now **7**; the 2026-11-29 inventory above remains a historical snapshot. Do not execute any deletion without a fresh inventory.
+
 ## Disposition
 
 - No branch deletion was executed.

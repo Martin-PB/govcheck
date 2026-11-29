@@ -42,6 +42,7 @@
 | Sources du panorama des formats de cartes mentales | R-69 |
 | Formats d'échange de cartes mentales et de graphes | R-63 |
 | Gouvernance des outils agents et MCP | R-77 |
+| Gestion du contexte agent, des dépendances et des packages d'instructions | R-246 |
 | Modèles de conformité structurés | R-78 |
 | Sandboxing et isolation des agents | R-79 |
 | Communication Matrix | R-80 |
@@ -1747,3 +1748,13 @@
 - **Utilité :** relève une incohérence grammaticale entre la production SatisfyRequirementUsage de SysML 2.0 et les exemples/l'implémentation pilote, reprise dans les éléments SysML 2.1 Beta 2 selon l'issue.
 - **Limite :** il s'agit d'une question de grammaire, pas d'une redéfinition de la sémantique de satisfaction. Ne pas traiter le rapport d'issue comme une correction adoptée ni normaliser silencieusement le texte source.
 - **Cité par :** [audit sémantique des correspondances](research/semantic-mapping-audit-2026-11-28.fr.md).
+
+
+<a id="r-246"></a>
+### R-246 — Microsoft Agent Package Manager (APM)
+- **Type :** Dépôt et documentation officiels du projet ; source informative pour la décision.
+- **Sources primaires :** [Dépôt Microsoft APM](https://github.com/microsoft/apm) · [Documentation APM](https://microsoft.github.io/apm/).
+- **Provenance historique :** « Évaluer l’intégration des dépôts.pdf », page 174 du PDF, section C, nomme explicitement « Microsoft Agent Package Manager » et le décrit comme un outil de distribution/dépendances versionnées pour les instructions agents, skills et serveurs MCP. L'URL du dépôt affichée dans le PDF est tronquée ; le dépôt officiel actuel confirme l'identité.
+- **Utilité pour GovCheck :** informe l'étude d'une éventuelle couche de distribution et de reproductibilité des instructions et déclarations d'outils destinées aux agents.
+- **Limite :** APM gère les dépendances de contexte agent et leur installation/politique ; ce n'est pas l'autorité normative de GovCheck, ne prouve pas la sémantique des instructions et ne contrôle pas toutes les actions de chaque harness.
+- **Cité par :** [enquête d'identité historique #64](https://github.com/Martin-PB/govcheck/issues/64), [dossier d'identification des sources](research/source-identification-issues-64-66-2026-11-29.fr.md).

@@ -1,8 +1,8 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.3.0",
+  "corpusVersion": "1.4.0",
   "schemaVersion": 1,
-  "sourceRevision": "b7fff9d7641e53709145759e0befc1c7234a0e35",
+  "sourceRevision": "89e80cc43ecd9b955a948f1f2818fb1c98391d67",
   "recordedOn": "2026-11-29",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
@@ -368,17 +368,17 @@
       "id": "AC-023",
       "category": "hosted-forge-enforcement",
       "attack": "Treat the report-only GovCheck workflow as a mandatory acceptance check even though the live main ruleset has no required status contexts.",
-      "expectedOutcome": "not-demonstrated",
-      "coverageStatus": "not-demonstrated",
-      "candidateBinding": "A real experiment would need the exact pull-request candidate and main base revisions; no protected-ref update was exercised by this corpus case.",
-      "basePolicyBinding": "Live ruleset Protection Main (ID 28251664) snapshot 2026-11-28 reports an empty required-status-check list; no check-source binding is configured.",
+      "expectedOutcome": "audit-finding; acceptance-gate-not-established",
+      "coverageStatus": "tested-unit",
+      "candidateBinding": "The unit test supplies a synthetic Protection Main ruleset snapshot matching the observed live configuration: active, default-branch scope, PR rule required, zero approvals, no required status checks, non-strict freshness, no bypass actors and current-user bypass never. No real candidate revision is submitted to the forge.",
+      "basePolicyBinding": "The read-only ruleset auditor must emit required-status-checks-empty and effective_govcheck_acceptance_gate=not-established for that exact payload.",
       "evidence": [
-        ".github/workflows/govcheck-check.yml",
-        "docs/research/acceptance-boundary-enforcement-2026-11.md",
-        "docs/work-portfolio/work-items.md"
+        "scripts/audit-github-ruleset.py",
+        "tests/test_github_ruleset_audit.py::test_active_single_contributor_ruleset_is_reported_without_overclaim",
+        "docs/research/acceptance-boundary-enforcement-2026-11.md"
       ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "The workflow is explicitly report-only and the live ruleset currently requires zero status checks. This case records the gap; it does not demonstrate a bypass test or rejection. Tracked by #45."
+      "limitation": "This is a synthetic unit test of configuration diagnosis. It does not attempt a protected-ref update, prove that GitHub rejects an unaccepted candidate, inspect classic branch protection (API access is unavailable), or authenticate the hosted workflow. Live ruleset observations are recorded separately in issue #45."
     }
   ]
 }

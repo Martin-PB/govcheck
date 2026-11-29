@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "profileId": "govcheck.provenance.was-derived-from",
+  "profileRevision": "candidate-2026-11-29",
+  "status": "candidate",
+  "sourceRelation": {
+    "standard": "W3C PROV-O",
+    "version": "2013-04-30",
+    "element": "prov:Entity",
+    "relationId": "prov:wasDerivedFrom",
+    "domainTypes": [
+      "prov:Entity"
+    ],
+    "rangeTypes": [
+      "prov:Entity"
+    ],
+    "direction": "source-to-target",
+    "sourceCardinality": {
+      "minimum": 0,
+      "maximum": null
+    },
+    "targetCardinality": {
+      "minimum": 0,
+      "maximum": null
+    }
+  },
+  "candidateRelation": {
+    "relationId": "govcheck.provenance.was-derived-from",
+    "semanticClass": "provenance",
+    "disposition": "traceability-only",
+    "rationale": "Preserve source-native PROV-O lineage without interpreting it as requirement derivation, semantic refinement, logical entailment or proof."
+  },
+  "mapping": {
+    "sourceNativePayloadPreserved": true,
+    "semanticPreservation": "source-native-only",
+    "declaredLosses": []
+  },
+  "applicability": {
+    "scope": "Synthetic source-preservation example only; not consumable by the evaluator.",
+    "status": "candidate",
+    "revision": "source-native PROV-O version 2013-04-30; candidate profile revision candidate-2026-11-29"
+  },
+  "authority": {
+    "adoptionStatus": "not-adopted",
+    "requiredDecision": "Separate authorized adoption and a relation-specific mapping profile are required before any evaluator may consume this correspondence."
+  },
+  "provenance": {
+    "sourceReference": "https://www.w3.org/TR/prov-o/",
+    "sourceFragment": "#wasDerivedFrom",
+    "recordedBy": "synthetic-fixture-generator"
+  },
+  "proofObligations": [
+    "Do not infer semantic derivation, refinement, satisfaction, entailment or truth from this provenance relation.",
+    "Do not use this relation as evidence, proof, assurance or authorization."
+  ],
+  "limitations": [
+    "Synthetic example only; it is not a GovCheck adoption decision or an imported production record.",
+    "No source digest or proof of the source-to-GovCheck semantic correspondence is asserted."
+  ]
+}

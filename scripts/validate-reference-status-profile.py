@@ -10,7 +10,7 @@ from typing import Any
 
 import jsonschema
 
-ANCHOR_RE = re.compile(r'<a id="r-(\\d{2,3})"></a>')
+ANCHOR_RE = re.compile(r'<a id="r-([0-9]{2,3})"></a>')
 
 
 def read_json(path: Path) -> Any:

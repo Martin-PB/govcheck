@@ -1,8 +1,10 @@
 """Validate the candidate reference-status profile without adopting it."""
 import copy
+import importlib.util
 import json
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 import jsonschema

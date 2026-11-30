@@ -15,6 +15,7 @@ from urllib.parse import quote
 PROJECTION_ID = "govcheck.semantic-mapping-profile-rdf/1"
 GC = "urn:govcheck:vocab:semantic-mapping-profile#"
 BASE = "urn:govcheck:semantic-mapping-profile:"
+VOCABULARY_PATH = Path(__file__).resolve().parent / "formal/ontologies/semantic-mapping-profile-v1.ttl"
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -43,18 +44,9 @@ def render_profile(profile: dict) -> str:
         raise ValueError("source-native payload preservation must be explicit")
     profile_uri = BASE + quote(profile["profileId"], safe=".-_")
     source_uri, candidate_uri = profile_uri + "/source", profile_uri + "/candidate"
+    vocabulary = VOCABULARY_PATH.read_text(encoding="utf-8").strip()
     lines = [
-        "@prefix gc: <urn:govcheck:vocab:semantic-mapping-profile#> .",
-        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-        "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
-        "",
-        "# These RDFS declarations type the projection's metadata nodes only.",
-        "# They make no claim about the semantics of the referenced source relation.",
-        "gc:profileId rdfs:domain gc:SemanticMappingProfile ; rdfs:range xsd:string .",
-        "gc:sourceRelationId rdfs:domain gc:SourceRelation ; rdfs:range xsd:string .",
-        "gc:candidateRelationId rdfs:domain gc:CandidateRelation ; rdfs:range xsd:string .",
-        "gc:sourceRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:SourceRelation .",
-        "gc:candidateRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:CandidateRelation .",
+        vocabulary,
         "",
         f"{iri(profile_uri)} gc:schemaVersion {literal(profile.get('schemaVersion', 1))}^^xsd:integer ;",
         f"    gc:profileId {literal(profile['profileId'])} ;",
@@ -124,6 +116,8 @@ def project_file(source: Path, destination: Path) -> dict:
         "source_sha256": sha256(source),
         "output": str(destination),
         "output_sha256": sha256(destination),
+        "vocabulary": str(VOCABULARY_PATH),
+        "vocabulary_sha256": sha256(VOCABULARY_PATH),
         "profile_id": profile["profileId"],
         "profile_revision": profile["profileRevision"],
         "status": profile["status"],

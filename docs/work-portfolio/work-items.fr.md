@@ -126,3 +126,8 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 ### Avancement — audit des branches (#76)
 
 - Snapshot 2026-11-30 : 56 refs observées (branche de travail d'audit exclue), 55 classifiées, 0 PR ouverte. 49 têtes de PR fusionnées sont seulement des candidates à revue : une fusion squash ne prouve pas l'absence de commits uniques. Trois branches de PR fermées non fusionnées sont conservées ; deux branches sans association sont documentées, dont le replay TLC (+8/-87) à préserver. L'auditeur stdlib-only `scripts/audit-branch-inventory.py` et ses tests n'effectuent aucune suppression. Voir [inventaire EN](../maintenance/branch-audit-2026-11-30.md) / [FR](../maintenance/branch-audit-2026-11-30.fr.md). Approbation propriétaire requise avant tout nettoyage.
+
+
+### Avancement — enveloppe d'exécution candidate (#218 / AC-022)
+
+- Ajout d'un schéma JSON proposé, d'un fixture P0 sans exécution et d'un auditeur sémantique qui ne lance jamais de code. Les tests couvrent secrets, egress, montages/sockets hôte, budgets, consentement, downgrade et worker éphémère. AC-022 est désormais `tested-unit` pour l'enveloppe seulement ; aucune charge hostile ni backend n'a été exécuté, le déploiement reste non démontré. Architecture 0043 et issue #218 restent ouvertes pour les décisions et tests plateforme.

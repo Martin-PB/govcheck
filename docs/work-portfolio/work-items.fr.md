@@ -111,3 +111,8 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 ### Avancement — justification d'assurance typée (#69)
 
 - Architecture 0042 EN/FR et profil machine-vérifiable proposés : schéma du graphe, fixture mixte synthétique, auditeur sémantique et tests adversariaux. Les tests distinguent model checking, tests d'implémentation, conformité et décision d'acceptation ; ils bloquent les liens de méthode incompatible et les sujets/révisions divergents. Le profil reste non normatif ; l'intégration au modèle TLA+ et l'arbitrage du contrat restent ouverts.
+
+
+### Avancement — corpus adversarial v1.6.0 (#72)
+
+- **AC-019 / AC-024 — rapports d'axiomes Lean :** l'auditeur vérifie maintenant que chaque directive `#print axioms` des rapports sélectionnés a exactement une entrée dans la sortie capturée ; il rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Le workflow audite le rapport principal, les rapports de composition, de risque, le mapping indexé par instance et le fixture hostile. Le corpus précise que la complétude est relative aux directives explicites, pas à l'inventaire automatique de tous les modules importés.

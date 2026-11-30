@@ -24,6 +24,10 @@ class SemanticMappingRdfTests(unittest.TestCase):
         self.assertNotIn("owl:equivalentProperty", rdf)
 
     def test_projection_refuses_adopted_or_unpreserved_profiles(self):
+        unsupported = json.loads(json.dumps(self.profile))
+        unsupported["schemaVersion"] = 2
+        with self.assertRaisesRegex(ValueError, "schema version"):
+            render_profile(unsupported)
         adopted = json.loads(json.dumps(self.profile))
         adopted["authority"]["adoptionStatus"] = "adopted"
         with self.assertRaisesRegex(ValueError, "non-adopted"):

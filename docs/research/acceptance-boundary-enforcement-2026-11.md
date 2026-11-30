@@ -227,7 +227,7 @@ The `sign` command builds and signs a decision from those exact bytes:
 ```sh
 python3 -m govcheck.acceptance_decision sign \
   --report govcheck-report.json \
-  --repository-uri https://github.com/Martin-PB/govcheck \
+  --repository-uri "$GOVCHECK_REPOSITORY_URI" \
   --repository-id 1447286150 \
   --decision-id decision-<unique-id> \
   --result accept_with_risk \

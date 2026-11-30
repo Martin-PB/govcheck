@@ -64,7 +64,7 @@ class AdapterTests(unittest.TestCase):
                 return CompletedProcess(cmd, 0, "reasoned", "")
             return CompletedProcess(cmd, 1, '{"ok":false}', "")
         mocked.side_effect = fake
-        result = evaluate(self.source, engine="fake", checker="fake")
+        result = self.evaluate_with_pinned_test_binaries()
         self.assertEqual(result["result"], "fail")
         self.assertEqual(result["certificate"]["status"], "certificate_refused")
     def test_engine_digest_mismatch_is_unknown(self):

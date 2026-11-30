@@ -24,7 +24,7 @@ class AdapterTests(unittest.TestCase):
             if cmd[-2:] == ["batch", "-"]:
                 cert = Path(kw["stdin"].split('--certificate "', 1)[1].split('"', 1)[0])
                 cert.mkdir(parents=True)
-                (cert / "scope.tsv").write_text("oo-scope/1\\ncomplete\\tfalse\\n", encoding="utf-8")
+                (cert / "scope.tsv").write_text("oo-scope/1\ncomplete\tfalse\n", encoding="utf-8")
                 (cert / "asserted.tsv").write_text("<s> <p> <o> .\\n", encoding="utf-8")
                 (cert / "derivations.tsv").write_text("rdfs9\\t<s>\\t<p>\\t<o> .\\n", encoding="utf-8")
                 return CompletedProcess(cmd, 0, "ok", "")
@@ -69,13 +69,13 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(result["certificate"]["status"], "certificate_refused")
     def test_scope_parser_rejects_duplicate_and_unscoped_records(self):
         scope_file = Path(self.tmp.name) / "scope.tsv"
-        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\ncomplete\\tfalse\\ngraph\\t*\\n", encoding="utf-8")
+        scope_file.write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\ncomplete\tfalse\ngraph\t*\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "repeats"):
             parse_scope(scope_file)
-        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\n", encoding="utf-8")
+        scope_file.write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "graph"):
             parse_scope(scope_file)
-        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\ndefault_graph\\ttrue\\n", encoding="utf-8")
+        scope_file.write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\ndefault_graph\ttrue\n", encoding="utf-8")
         self.assertEqual(parse_scope(scope_file)[0]["default_graph"], "true")
 
     def test_engine_digest_mismatch_is_unknown(self):

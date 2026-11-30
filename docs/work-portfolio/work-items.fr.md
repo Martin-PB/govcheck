@@ -106,3 +106,8 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 ### Avancement — conception de la barrière CI agrégée (#55)
 
 - **[#55 — Architecture de la barrière CI agrégée](../architecture/0041-aggregate-ci-gate-design.fr.md)** : conception EN/FR terminée. Elle compare les checks individuels, le workflow agrégateur inconditionnel, le vérificateur indépendant et la validation locale ; définit la sélection des préoccupations, les résultats PASS/FAIL/UNKNOWN/NOT-APPLICABLE, les risques de jobs ignorés, le déclencheur `merge_group`, la frontière de confiance et les commandes locales. Aucun workflow ni paramètre de ruleset n'a été modifié. Une autorisation explicite distincte reste nécessaire avant implémentation.
+
+
+### Avancement — justification d'assurance typée (#69)
+
+- Architecture 0042 EN/FR et profil machine-vérifiable proposés : schéma du graphe, fixture mixte synthétique, auditeur sémantique et tests adversariaux. Les tests distinguent model checking, tests d'implémentation, conformité et décision d'acceptation ; ils bloquent les liens de méthode incompatible et les sujets/révisions divergents. Le profil reste non normatif ; l'intégration au modèle TLA+ et l'arbitrage du contrat restent ouverts.

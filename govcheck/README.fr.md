@@ -122,3 +122,21 @@ CLI pour un record produit par un adaptateur de confiance : `python -m govcheck.
 
 
 Export optionnel de reçu authentifié : `python -m govcheck.journal_attestation` signe un événement/reçu vérifié sélectionné comme Statement in-toto DSSE à l'aide d'un exécutable OpenSSL épinglé et d'une clé Ed25519 gérée à l'extérieur. L'enveloppe est vérifiée avec la trust-policy épinglée avant écriture. GovCheck ne génère ni ne gère les clés.
+
+## Moteur de raisonnement RDF/OWL facultatif
+
+Le module `govcheck.open_ontologies` appelle localement Open Ontologies 2.1.0 sur un document RDF/OWL explicite :
+
+    python3 -m govcheck.open_ontologies chemin/vers/ontologie.ttl --profile owl-rl --out evaluation.json
+
+Les exécutables du moteur et de `oo-cert` sont épinglés par les empreintes SHA-256 de la release amont v2.1.0. Configurer `OPEN_ONTOLOGIES` et `OO_CERT` pour indiquer leurs chemins ; une empreinte absente ou différente produit `unknown`. La CI d'intégration télécharge les binaires amont, vérifie leurs empreintes, exécute une dérivation réelle et vérifie l'acceptation ainsi que le refus d'un certificat falsifié.
+
+Un résultat `pass` signifie uniquement que le vérificateur indépendant a accepté les dérivations dans la portée déclarée. Il ne valide ni la vérité des triplets assertés, ni l'autorité des correspondances sémantiques, ni une décision de gouvernance. Voir [Architecture 0040](../docs/architecture/0040-open-ontologies-reasoning-adapter.fr.md).
+
+### Projection RDF des profils de correspondance candidats
+
+`govcheck.semantic_mapping_rdf` sérialise les métadonnées des profils explicitement non adoptés dans un vocabulaire RDF GovCheck :
+
+    python3 -m govcheck.semantic_mapping_rdf formal/fixtures/semantic-mapping-profile.example.json --out profil.ttl --manifest projection.json
+
+La projection préserve les identifiants sources et candidats, les versions, les types d'extrémité, l'applicabilité, l'autorité, la provenance, les obligations de preuve et les limites. Les QName sources restent des littéraux ; aucune équivalence OWL ni correspondance opératoire n'est affirmée. Le manifeste lie les empreintes du JSON source et du RDF généré. Cette projection est un transport de métadonnées, pas une adoption du métamodèle.

@@ -170,3 +170,10 @@ The current correction narrows what the Lean prototype can represent as an *oper
 ## Addendum — 2026-11-28
 
 A bilingual, non-normative candidate relation matrix now records typed domains/ranges, relation families, temporal/provenance/authority qualifiers, method-specific verification, and relation-specific cycle constraints: [typed metamodel relation candidate](typed-metamodel-relation-candidate.md). It preserves the graph model and does not adopt external ontology labels or update the canonical metamodel; adoption remains with decision issue #41.
+
+
+## Addendum — 2026-11-30: abstract inter-model contract
+
+The [lifecycle–assurance–authority inter-model contract](intermodel-assurance-authority-contract-2026-11-30.md) and TLA+ model `GovCheckIntermodelContract` define a first executable interface. TLC checks exact-subject binding, separation between assurance outcome and authorization, authority identity/revision, invalidation after subject or authority changes, revocation, absence of implicit application and append-only history.
+
+**Critical limit:** this is an abstract contract, not an `INSTANCE` composition or refinement proof of the existing models. The subject is an opaque identifier for the full lifecycle tuple; assurance is an abstract root status. Correspondence with concrete modules, adapters and VCS identities remains to be demonstrated. No canonical relation or normative rule is adopted.

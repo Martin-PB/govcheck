@@ -72,6 +72,7 @@ Init ==
   /\ history = <<GenesisRecord>>
 
 Evaluate(status) ==
+  /\ Len(history) < HistoryLimit
   /\ phase # "Applied"
   /\ status \in AssuranceStatuses
   /\ assuranceStatus' = status
@@ -88,6 +89,7 @@ Evaluate(status) ==
   /\ UNCHANGED <<currentSubject, currentAuthority, currentAuthorityRevision>>
 
 Authorize(actor) ==
+  /\ Len(history) < HistoryLimit
   /\ phase = "Reviewable"
   /\ assuranceStatus = "Supported"
   /\ assuranceSubject = currentSubject
@@ -107,6 +109,7 @@ Authorize(actor) ==
                  assuranceStatus, assuranceSubject>>
 
 Accept ==
+  /\ Len(history) < HistoryLimit
   /\ phase = "Authorized"
   /\ decisionStatus = "Authorized"
   /\ decisionSubject = currentSubject
@@ -125,6 +128,7 @@ Accept ==
              decisionAuthorityRevision, assuranceStatus))
 
 Apply ==
+  /\ Len(history) < HistoryLimit
   /\ phase = "Accepted"
   /\ acceptedSubject = currentSubject
   /\ decisionStatus = "Authorized"
@@ -142,6 +146,7 @@ Apply ==
              decisionAuthorityRevision, assuranceStatus))
 
 ChangeSubject(newSubject) ==
+  /\ Len(history) < HistoryLimit
   /\ phase # "Applied"
   /\ newSubject \in Subjects
   /\ newSubject # currentSubject
@@ -161,6 +166,7 @@ ChangeSubject(newSubject) ==
   /\ UNCHANGED <<currentAuthority, currentAuthorityRevision>>
 
 ChangeAuthority(newAuthority, newRevision) ==
+  /\ Len(history) < HistoryLimit
   /\ phase # "Applied"
   /\ newAuthority \in Authorities
   /\ newRevision \in AuthorityRevisions
@@ -186,6 +192,7 @@ ChangeAuthority(newAuthority, newRevision) ==
   /\ UNCHANGED <<currentSubject, assuranceStatus, assuranceSubject>>
 
 RevokeDecision ==
+  /\ Len(history) < HistoryLimit
   /\ decisionStatus = "Authorized"
   /\ phase \in {"Authorized", "Accepted"}
   /\ decisionStatus' = "Revoked"

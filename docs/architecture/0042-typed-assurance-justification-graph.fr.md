@@ -66,7 +66,7 @@ python3 scripts/validate-formal-fixtures.py --root .
 python3 scripts/audit-assurance-justification.py formal/fixtures/assurance-justification-graph.example.json --pretty
 python3 -m unittest discover -s tests -p 'test_assurance_justification.py' -v
 python3 -m unittest discover -s tests -p 'test_formal_fixture_validation.py' -v
-cd formal/tla && java -cp tla2tools.jar tlc2.TLC -config GovCheckAssurance.cfg tlc2.TLC -config GovCheckAssurance.cfg GovCheckAssurance
+cd formal/tla && java -cp tla2tools.jar tlc2.TLC -config GovCheckAssurance.cfg GovCheckAssurance
 ```
 
 Le validateur de schéma vérifie la structure Draft 2020-12. L'auditeur sémantique vérifie les liens typés et l'identité exacte du sujet. Ces outils sont complémentaires et aucun ne prouve l'adéquation sémantique de la portée, la vérité des éléments probants, l'autorité, la fraîcheur, la complétude du graphe ou l'acceptation.

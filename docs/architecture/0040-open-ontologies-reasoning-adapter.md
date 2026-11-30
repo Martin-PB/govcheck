@@ -1,6 +1,6 @@
 # Architecture 0040 — Open Ontologies reasoning-engine adapter
 
-**Status:** implementation proposal; adapter and contract are submitted for review.\n\n**External reference:** [R-259](../references.md#r-259) in the reference catalogue. This record does not adopt Open Ontologies as GovCheck's normative metamodel, policy authority, or mandatory dependency.
+**Status:** implemented as an optional adapter. The v2.1.0 Linux engine/checker path is exercised by live CI with release-digest verification and both valid and forged certificate cases.\n\n**External reference:** [R-259](../references.md#r-259) in the reference catalogue. This record does not adopt Open Ontologies as GovCheck's normative metamodel, policy authority, or mandatory dependency.
 
 ## 1. Decision boundary
 
@@ -43,6 +43,6 @@ Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. The o
 
 - Define and justify a GovCheck-to-RDF mapping without collapsing SACM source identity or normative authority.
 - Bind graph digest, scope and certificate to the exact lifecycle subject and governance context.
-- Verify the checker binary against a separately pinned release/build provenance.
+- Review upstream release provenance and the trust placed in the upstream binary publication pipeline.
 - Add negative fixtures for malformed RDF, wrong-profile semantics, scope substitution and certificate/input mismatch.
 - Decide separately whether the adapter belongs in the reusable package and which projects opt in.

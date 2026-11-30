@@ -23,6 +23,7 @@ def sample_ruleset():
                 "required_approving_review_count": 0,
                 "require_code_owner_review": False,
                 "require_last_push_approval": False,
+                "require_extra_approval_for_unattributed_changes": True,
             }},
             {"type": "required_status_checks", "parameters": {
                 "strict_required_status_checks_policy": False,

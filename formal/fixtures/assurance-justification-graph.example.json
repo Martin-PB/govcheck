@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "graphId": "fixture:assurance-chain:001",
+  "repository": {
+    "uri": "https://example.invalid/govcheck",
+    "candidateRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "claims": [
+    {
+      "claimId": "claim:model:001",
+      "kind": "model-property",
+      "proposition": "The bounded model preserves invariant I.",
+      "subject": {
+        "artifactId": "govcheck.lifecycle-model",
+        "revision": "model-rev-7"
+      },
+      "scope": "TLC configuration with historyLimit=12.",
+      "admissibleMethods": [
+        "model-checking"
+      ],
+      "requiredEvidenceIds": [
+        "evidence:tlc:001"
+      ],
+      "assumptions": [
+        {
+          "assumptionId": "assumption:bounds:001",
+          "statement": "The configured bound is sufficient for the stated scenario.",
+          "source": "Synthetic case definition",
+          "owner": "fixture-author",
+          "scope": "Bounded model only",
+          "validity": "For this fixture",
+          "falsificationCondition": "A relevant counterexample exists outside or within the stated bound."
+        }
+      ],
+      "limitations": [
+        "Bounded model result does not establish implementation behavior."
+      ]
+    },
+    {
+      "claimId": "claim:implementation:001",
+      "kind": "implementation-property",
+      "proposition": "The implementation satisfies the tested behavior.",
+      "subject": {
+        "artifactId": "govcheck.lifecycle-implementation",
+        "revision": "implementation-rev-9"
+      },
+      "scope": "One synthetic unit-test case.",
+      "admissibleMethods": [
+        "empirical-execution"
+      ],
+      "requiredEvidenceIds": [
+        "evidence:test:001"
+      ],
+      "assumptions": [],
+      "limitations": [
+        "One test case does not establish universal behavior."
+      ]
+    },
+    {
+      "claimId": "claim:conformance:001",
+      "kind": "conformance",
+      "proposition": "The implementation conforms to the model property for the declared scope.",
+      "subject": {
+        "artifactId": "govcheck.lifecycle-implementation",
+        "revision": "implementation-rev-9"
+      },
+      "scope": "Explicit refinement relation not supplied in this illustrative graph.",
+      "admissibleMethods": [
+        "implementation-conformance"
+      ],
+      "requiredEvidenceIds": [],
+      "assumptions": [],
+      "limitations": [
+        "No conformance evidence is supplied; this claim remains unknown."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "evidence:tlc:001",
+      "methodClass": "model-checking",
+      "subject": {
+        "artifactId": "govcheck.lifecycle-model",
+        "revision": "model-rev-7"
+      },
+      "scope": "TLC finite state exploration.",
+      "result": "supports",
+      "assumptions": [
+        {
+          "assumptionId": "assumption:tlc:config",
+          "statement": "The model and configuration are the stated revisions.",
+          "source": "Synthetic case",
+          "owner": "fixture-author",
+          "scope": "This run",
+          "validity": "Fixture only",
+          "falsificationCondition": "Source/config digest mismatch."
+        }
+      ],
+      "limitations": [
+        "Bounded exploration is not an unbounded theorem."
+      ],
+      "tool": {
+        "name": "TLC",
+        "version": "synthetic"
+      },
+      "provenance": {
+        "producer": "synthetic-fixture",
+        "recordedAt": "2026-11-30T00:00:00Z"
+      }
+    },
+    {
+      "evidenceId": "evidence:test:001",
+      "methodClass": "empirical-execution",
+      "subject": {
+        "artifactId": "govcheck.lifecycle-implementation",
+        "revision": "implementation-rev-9"
+      },
+      "scope": "Unit test for the stated behavior.",
+      "result": "supports",
+      "assumptions": [],
+      "limitations": [
+        "Executed test only; no universal guarantee."
+      ],
+      "tool": {
+        "name": "synthetic-test-runner",
+        "version": "0.0.0"
+      },
+      "provenance": {
+        "producer": "synthetic-fixture",
+        "recordedAt": "2026-11-30T00:00:01Z"
+      }
+    }
+  ],
+  "links": [
+    {
+      "relation": "supports",
+      "evidenceId": "evidence:tlc:001",
+      "claimId": "claim:model:001",
+      "rationale": "The TLC run addresses the exact bounded model revision and scope."
+    },
+    {
+      "relation": "supports",
+      "evidenceId": "evidence:test:001",
+      "claimId": "claim:implementation:001",
+      "rationale": "The test addresses the exact implementation revision and one behavior."
+    }
+  ]
+}

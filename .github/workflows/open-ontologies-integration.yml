@@ -5,6 +5,7 @@ on:
     paths:
       - "govcheck/open_ontologies.py"
       - "govcheck/semantic_mapping_rdf.py"
+      - "govcheck/formal/ontologies/semantic-mapping-profile-v1.ttl"
       - "formal/fixtures/semantic-mapping-profile.example.json"
       - "tests/test_semantic_mapping_rdf.py"
       - "tests/fixtures/open-ontologies/**"
@@ -15,6 +16,7 @@ on:
     paths:
       - "govcheck/open_ontologies.py"
       - "govcheck/semantic_mapping_rdf.py"
+      - "govcheck/formal/ontologies/semantic-mapping-profile-v1.ttl"
       - "formal/fixtures/semantic-mapping-profile.example.json"
       - "tests/test_semantic_mapping_rdf.py"
       - "tests/fixtures/open-ontologies/**"

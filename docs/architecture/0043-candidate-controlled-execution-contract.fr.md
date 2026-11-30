@@ -153,3 +153,10 @@ L'issue #218 reste ouverte pour ces décisions et pour l'implémentation/tests n
 - [R-265 — seccomp Docker](../references.fr.md#r-265)
 - [R-266 — runners GitHub Actions compromis](../references.fr.md#r-266)
 - [R-267 — usage sécurisé de pull_request_target](../references.fr.md#r-267)
+
+
+## 11. Enveloppe machine-vérifiable — tranche proposée
+
+Le schéma [`candidate-execution-request.schema.json`](../../formal/schemas/candidate-execution-request.schema.json) et le fixture P0 [`candidate-execution-request.example.json`](../../formal/fixtures/candidate-execution-request.example.json) rendent l'enveloppe d'exécution vérifiable par JSON Schema. L'auditeur [`audit-candidate-execution-request.py`](../../scripts/audit-candidate-execution-request.py) vérifie la cohérence du profil demandé/effectif (pas de downgrade silencieux), l'absence de secrets, la politique réseau, l'entrée candidat en lecture seule, l'absence de montages/sockets hôte, les budgets positifs, le consentement explicite et l'image/worker éphémère pour P2/P3.
+
+L'auditeur indique toujours `executionPerformed=false` et `executionAuthorizedByAuditor=false`. Les tests synthétiques rejettent notamment secrets, wildcard réseau, worker P2 non éphémère, budget manquant, montage hôte, commande P0 et profil rétrogradé. Cela teste le **contrat d'enveloppe**, pas un sandbox ni un runner réel. AC-022 passe à `tested-unit` ; le déploiement reste `not-demonstrated` et l'issue #218 reste ouverte.

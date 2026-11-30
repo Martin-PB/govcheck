@@ -2,7 +2,7 @@ import tempfile, unittest
 from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
-from govcheck.open_ontologies import evaluate
+from govcheck.open_ontologies import evaluate, parse_scope
 
 class AdapterTests(unittest.TestCase):
     def setUp(self):
@@ -67,6 +67,15 @@ class AdapterTests(unittest.TestCase):
         result = self.evaluate_with_pinned_test_binaries()
         self.assertEqual(result["result"], "fail")
         self.assertEqual(result["certificate"]["status"], "certificate_refused")
+    def test_scope_parser_rejects_duplicate_and_unscoped_records(self):
+        scope_file = Path(self.tmp.name) / "scope.tsv"
+        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\ncomplete\\tfalse\\ngraph\\t*\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "repeats"):
+            parse_scope(scope_file)
+        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "graph"):
+            parse_scope(scope_file)
+
     def test_engine_digest_mismatch_is_unknown(self):
         with patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake"), patch(
             "govcheck.open_ontologies.binary_digest", side_effect=["b" * 64, "a" * 64]):

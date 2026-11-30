@@ -19,7 +19,12 @@ def sha256(path: Path) -> str:
 
 def binary_digest(command: str):
     resolved = shutil.which(command)
-    return sha256(Path(resolved)) if resolved else None
+    if not resolved:
+        return None
+    try:
+        return sha256(Path(resolved))
+    except OSError:
+        return None
 
 def parse_scope(path: Path) -> dict[str, str]:
     scope = {}

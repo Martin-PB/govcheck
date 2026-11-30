@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
                 "--engine", str(ENGINE), "--checker", str(CHECKER),
                 "--profile", "rdfs", "--out", str(report_path)])
     if proc.returncode != 0:
-        raise SystemExit(f"adapter failed ({proc.returncode}):\\n{proc.stdout}\\n{proc.stderr}")
+        raise SystemExit(f"adapter failed ({proc.returncode}):\n{proc.stdout}\n{proc.stderr}")
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["result"] == "pass", report
     assert report["certificate"]["status"] == "certificate_accepted", report
@@ -34,11 +34,11 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
     # a forged rule label. This exercises the refusal path of the real binary.
     cert = Path(td) / "direct-certificate"
     store = Path(td) / "store"
-    command = f'load "{FIXTURE}"\\nreason --profile rdfs --certificate "{cert}"\\n'
+    command = f'load "{FIXTURE}"\nreason --profile rdfs --certificate "{cert}"\n'
     engine_run = run([str(ENGINE), "--no-connect", "--data-dir", str(store), "batch", "-"],
                      input_text=command)
     if engine_run.returncode != 0:
-        raise SystemExit(f"engine batch failed:\\n{engine_run.stdout}\\n{engine_run.stderr}")
+        raise SystemExit(f"engine batch failed:\n{engine_run.stdout}\n{engine_run.stderr}")
     asserted, derivations = cert / "asserted.tsv", cert / "derivations.tsv"
     if not asserted.is_file() or not derivations.is_file():
         raise SystemExit("engine did not emit certificate files")
@@ -48,11 +48,11 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
     lines = derivations.read_text(encoding="utf-8").splitlines()
     if not lines:
         raise SystemExit("expected at least one derivation")
-    fields = lines[0].split("\\t")
+    fields = lines[0].split("\t")
     fields[0] = "govcheck-forged-rule"
-    lines[0] = "\\t".join(fields)
+    lines[0] = "\t".join(fields)
     forged = Path(td) / "forged.tsv"
-    forged.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    forged.write_text("\n".join(lines) + "\n", encoding="utf-8")
     refused = run([str(CHECKER), str(asserted), str(forged)])
     if refused.returncode != 1:
         raise SystemExit(f"checker did not refuse forged derivation: exit={refused.returncode}; {refused.stdout} {refused.stderr}")

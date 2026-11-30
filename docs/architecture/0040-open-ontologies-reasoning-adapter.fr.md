@@ -1,6 +1,6 @@
 # Architecture 0040 — Adaptateur du moteur de raisonnement Open Ontologies
 
-**Statut :** proposition d'implémentation ; l'adaptateur et son contrat sont soumis à examen.\n\n**Référence externe :** R-259 dans le [catalogue des références](../references.fr.md). Ce document n'adopte pas Open Ontologies comme métamodèle normatif, autorité de politique ou dépendance obligatoire de GovCheck.
+**Statut :** proposition d'implémentation ; l'adaptateur et son contrat sont soumis à examen.\n\n**Référence externe :** [R-259](../references.fr.md#r-259) dans le catalogue des références. Ce document n'adopte pas Open Ontologies comme métamodèle normatif, autorité de politique ou dépendance obligatoire de GovCheck.
 
 ## 1. Frontière de décision
 

@@ -11,6 +11,11 @@ class AdapterTests(unittest.TestCase):
         self.source.write_text("@prefix ex: <https://example.test/> .\n", encoding="utf-8")
     def tearDown(self):
         self.tmp.cleanup()
+    def evaluate_with_pinned_test_binaries(self):
+        with patch("govcheck.open_ontologies.binary_digest", return_value="a" * 64):
+            return evaluate(self.source, engine="fake", checker="fake",
+                            expected_engine_sha256="a" * 64,
+                            expected_checker_sha256="a" * 64)
     @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")
     @patch("govcheck.open_ontologies.run")
     def test_incomplete_scope_is_unknown(self, mocked, _which):
@@ -25,7 +30,7 @@ class AdapterTests(unittest.TestCase):
                 return CompletedProcess(cmd, 0, "ok", "")
             return CompletedProcess(cmd, 0, '{"ok":true}', "")
         mocked.side_effect = fake
-        result = evaluate(self.source, engine="fake", checker="fake")
+        result = self.evaluate_with_pinned_test_binaries()
         self.assertEqual(result["result"], "unknown")
         self.assertIn("scope", result["error"])
     @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")
@@ -62,13 +67,14 @@ class AdapterTests(unittest.TestCase):
         result = evaluate(self.source, engine="fake", checker="fake")
         self.assertEqual(result["result"], "fail")
         self.assertEqual(result["certificate"]["status"], "certificate_refused")
-    def test_version_mismatch_is_unknown(self):
+    def test_engine_digest_mismatch_is_unknown(self):
         with patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake"), patch(
-            "govcheck.open_ontologies.run",
-            return_value=CompletedProcess([], 0, "open-ontologies 9.9.9", "")):
-            result = evaluate(self.source, engine="fake", checker="fake")
+            "govcheck.open_ontologies.binary_digest", side_effect=["b" * 64, "a" * 64]):
+            result = evaluate(self.source, engine="fake", checker="fake",
+                              expected_engine_sha256="a" * 64,
+                              expected_checker_sha256="a" * 64)
         self.assertEqual(result["result"], "unknown")
-        self.assertIn("mismatched", result["error"])
+        self.assertIn("digest", result["error"])
 
     def test_packaged_example_fixture_validates(self):
         import json

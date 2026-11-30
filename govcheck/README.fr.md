@@ -123,7 +123,7 @@ CLI pour un record produit par un adaptateur de confiance : `python -m govcheck.
 
 Export optionnel de reçu authentifié : `python -m govcheck.journal_attestation` signe un événement/reçu vérifié sélectionné comme Statement in-toto DSSE à l'aide d'un exécutable OpenSSL épinglé et d'une clé Ed25519 gérée à l'extérieur. L'enveloppe est vérifiée avec la trust-policy épinglée avant écriture. GovCheck ne génère ni ne gère les clés.
 
-## Moteur de raisonnement RDF/OWL facultatif
+## Moteur de raisonnement RDF/OWL facultatif\n\nLe module `govcheck.open_ontologies` fournit l'adaptateur local facultatif ; `govcheck.semantic_mapping_rdf` produit une projection descriptive des profils candidats, sans activer de correspondance normative.
 
 Le module `govcheck.open_ontologies` appelle localement Open Ontologies 2.1.0 sur un document RDF/OWL explicite :
 

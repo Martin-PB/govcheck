@@ -41,7 +41,7 @@ class AdapterTests(unittest.TestCase):
             if cmd[-2:] == ["batch", "-"]:
                 cert = Path(kw["stdin"].split('--certificate "', 1)[1].split('"', 1)[0])
                 cert.mkdir(parents=True)
-                (cert / "scope.tsv").write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\n", encoding="utf-8")
+                (cert / "scope.tsv").write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\ngraph\t*\n", encoding="utf-8")
                 (cert / "asserted.tsv").write_text("<s> <p> <o> .\n", encoding="utf-8")
                 (cert / "derivations.tsv").write_text("rdfs9\t<s>\t<p>\t<o> .\n", encoding="utf-8")
                 return CompletedProcess(cmd, 0, "reasoned", "")
@@ -58,7 +58,7 @@ class AdapterTests(unittest.TestCase):
             if cmd[-2:] == ["batch", "-"]:
                 cert = Path(kw["stdin"].split('--certificate "', 1)[1].split('"', 1)[0])
                 cert.mkdir(parents=True)
-                (cert / "scope.tsv").write_text("oo-scope/1\ncomplete\ttrue\n", encoding="utf-8")
+                (cert / "scope.tsv").write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\ngraph\t*\n", encoding="utf-8")
                 (cert / "asserted.tsv").write_text("<s> <p> <o> .\n", encoding="utf-8")
                 (cert / "derivations.tsv").write_text("forged\t<s>\t<p>\t<o> .\n", encoding="utf-8")
                 return CompletedProcess(cmd, 0, "reasoned", "")

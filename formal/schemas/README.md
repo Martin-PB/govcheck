@@ -10,7 +10,8 @@
 | [dependency-edge.schema.json](dependency-edge.schema.json) | Records a typed relation between exact artifact revisions | Dependency-edge record format |
 | [semantic-mapping-profile.schema.json](semantic-mapping-profile.schema.json) | Records a source-native relation and a non-operative candidate correspondence, preserving limitations and adoption boundary | Candidate semantic-mapping profile format |
 | [version-governance-bundle.schema.json](version-governance-bundle.schema.json) | Groups an exact-revision inventory, decisions and dependency edges for cross-record checks | Validation-bundle envelope format |
-| [assurance-justification-graph.schema.json](assurance-justification-graph.schema.json) | Records typed claims, method-bound evidence and explicit evidence-to-claim links | Assurance-justification graph format
+| [assurance-justification-graph.schema.json](assurance-justification-graph.schema.json) | Records typed claims, method-bound evidence and explicit evidence-to-claim links | Assurance-justification graph format |
+| [candidate-execution-request.schema.json](candidate-execution-request.schema.json) | Records a proposed execution envelope with candidate/policy identity, profile, no-secret policy, network/filesystem boundary and budgets | Candidate-execution request format
 
 These format versions are independent of the contract versions of artifacts described by the records. They are not GovCheck product versions and do not follow the MAJOR/MINOR/PATCH policy automatically.
 
@@ -39,6 +40,7 @@ The schemas do not impose one global acyclicity rule: cycle constraints, if any,
 - [evidence-record-passed.example.json](../fixtures/evidence-record-passed.example.json)
 - [evidence-record-not-run.example.json](../fixtures/evidence-record-not-run.example.json)
 - [assurance-justification-graph.example.json](../fixtures/assurance-justification-graph.example.json)
+- [candidate-execution-request.example.json](../fixtures/candidate-execution-request.example.json)
 
 The examples deliberately use reserved `example.invalid` references and synthetic revision IDs. They are schema illustrations, not GovCheck history or evidence.
 
@@ -76,3 +78,10 @@ The candidate profile schema is research-only. It requires exact source-standard
 The [assurance-justification graph schema](assurance-justification-graph.schema.json) preserves claim kind, exact artifact revision, admissible method classes, required evidence IDs, assumptions with owner/scope/validity/falsification condition, and explicit evidence-to-claim links with rationale. The schema checks record shape; the separate [semantic audit](../../scripts/audit-assurance-justification.py) checks link references, method/claim compatibility, exact subject revision, outcome/relation agreement and required evidence coverage.
 
 The profile deliberately does not infer a transitive proof, semantic scope adequacy, truth, freshness, authority or acceptance. Empirical execution can support only the scoped implementation-property claim in this profile; model checking supports a model-property claim; implementation conformance requires its own method class; acceptance is a separate claim/method. The synthetic example includes a model-checking claim, a unit-test claim and an unresolved conformance claim to demonstrate that a chain can remain mixed and incomplete.
+
+
+## Candidate execution request (proposed profile)
+
+The [candidate-execution request schema](candidate-execution-request.schema.json) and [P0 fixture](../fixtures/candidate-execution-request.example.json) describe a request envelope only. The P0 example explicitly contains no command, worker, execution authorization or writable scratch. The [semantic request auditor](../../scripts/audit-candidate-execution-request.py) checks profile equality (no silent downgrade), no secret exposure, network mode/allowlist, read-only candidate input, no host mounts/runtime sockets, explicit positive budgets, operator consent and ephemeral worker/image binding for P2/P3.
+
+The auditor always reports `executionPerformed=false` and `executionAuthorizedByAuditor=false`. A valid envelope does not prove that a backend enforces the declared profile, verify the authority or freshness of an authorization, or establish acceptance. This profile is proposed and does not enable execution.

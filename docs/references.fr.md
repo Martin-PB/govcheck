@@ -26,7 +26,7 @@
 | Sémantique des métamodèles UML/XMI et des spécifications de valeurs | R-197, R-220 |
 | Suivi OMG et historique des sources | R-218 |
 | Protocoles de mémoire de dépôt natifs aux agents | R-219 |
-| Sémantique et conformité OWL 2 | R-203 |
+| Sémantique OWL 2, métamodèles et moteurs externes de raisonnement | R-203, R-205, R-259 |
 | Feuille de route de formalisation et bibliothèque de preuve CSLib | R-123, R-205 |
 | Confiance dans les arguments d'assurance et preuves probabilistes | R-207–R-209, R-214 |
 | Exigences floues et méthodes d'incertitude | R-210–R-211 |
@@ -1904,3 +1904,12 @@
 - **Utilité :** explique que le workflow privilégié utilise celui de la branche par défaut du dépôt de base et avertit de ne pas extraire/exécuter du code contrôlé par la pull request dans ce contexte.
 - **Limite :** le comportement sûr dépend encore de la conception du workflow, des permissions du jeton, du traitement des artefacts et du code exécuté ; le nom de l'événement seul n'est pas une garantie de sécurité.
 - **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+
+<a id="r-259"></a>
+### R-259 — Moteur de raisonnement Open Ontologies
+- **Cité par :** [Architecture 0040](architecture/0040-open-ontologies-reasoning-adapter.fr.md).
+- **Sources primaires :** [Dépôt source Open Ontologies](https://github.com/fabio-rovai/open-ontologies) · [Instructions CLI et certificats](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md) · [Licence MIT](https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE).
+- **Concepts pertinents :** raisonnement RDF/RDFS/OWL, SHACL, SPARQL, certificats de dérivation et vérificateur Lean exécutable indépendamment.
+- **Usage dans GovCheck :** moteur local facultatif derrière un adaptateur étroit ; le vérificateur de certificats peut fournir une preuve que les dérivations matérialisées suivent des triplets assertés selon les règles encodées choisies.
+- **Limite :** ni l'acceptation du certificat ni la sortie du moteur ne valident les faits assertés, n'autorisent la sémantique de l'ontologie, n'établissent une complétude OWL totale ou ne prennent une décision de gouvernance GovCheck. L'adaptateur ne convertit pas encore les artefacts sources GovCheck/SACM en RDF.

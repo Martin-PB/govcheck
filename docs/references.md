@@ -26,7 +26,7 @@
 | UML/XMI metamodel and value-specification semantics | R-197, R-220 |
 | OMG issue tracking and source history | R-218 |
 | Agent-native repository memory protocols | R-219 |
-| OWL 2 semantics and conformance | R-203 |
+| OWL 2 semantics, metamodels and external reasoning engines | R-203, R-205, R-259 |
 | CSLib formalization and proof library roadmap | R-123, R-205 |
 | Assurance argument confidence and probabilistic evidence | R-207–R-209, R-214 |
 | Fuzzy requirements and uncertainty methods | R-210–R-211 |
@@ -1903,3 +1903,12 @@
 - **Use:** explains that the privileged workflow uses the base repository's default-branch workflow and warns against checking out or executing pull-request-controlled code in that context.
 - **Limit:** safe behavior still depends on workflow design, token permissions, artifact handling and the code actually executed; the event name alone is not a security guarantee.
 - **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+
+<a id="r-259"></a>
+### R-259 — Open Ontologies reasoning engine
+- **Cited by:** [Architecture 0040](architecture/0040-open-ontologies-reasoning-adapter.md).
+- **Primary sources:** [Open Ontologies source repository](https://github.com/fabio-rovai/open-ontologies) · [CLI and certificate instructions](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md) · [MIT licence](https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE).
+- **Relevant concepts:** RDF/RDFS/OWL reasoning, SHACL, SPARQL, derivation certificates and an independently runnable Lean checker.
+- **Use in GovCheck:** optional local reasoning engine behind a narrow adapter; the certificate checker can provide evidence that materialised derivations follow from asserted triples under the selected encoded rules.
+- **Limit:** neither certificate acceptance nor engine output validates asserted facts, authorizes ontology semantics, establishes full OWL completeness, or makes a GovCheck governance decision. The adapter does not yet map GovCheck/SACM source artefacts into RDF.

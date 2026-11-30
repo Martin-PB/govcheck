@@ -57,3 +57,5 @@ Les documents d'architecture sont des propositions/mémoires de conception, sauf
 ## Réconciliation de l'intention
 
 L'[analyse d'impact de l'intention](../intent-impact-analysis.fr.md) ([English](../intent-impact-analysis.md)) met en correspondance l'orientation produit élargie avec les architectures/spécifications existantes et identifie l'audit complémentaire. Il s'agit d'une analyse de travail, pas d'un acte d'adoption.
+
+- [0040 — Adaptateur du moteur de raisonnement Open Ontologies](0040-open-ontologies-reasoning-adapter.fr.md) · [English](0040-open-ontologies-reasoning-adapter.md)

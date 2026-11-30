@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1",
+  "title": "GovCheck Open Ontologies reasoning evaluation",
+  "type": "object",
+  "required": ["schema", "engine", "checker", "input", "profile", "method", "result", "certificate", "scope", "assumptions", "limitations"],
+  "properties": {
+    "schema": {"const": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1"},
+    "engine": {"type": "object", "required": ["id", "expected_version", "binary", "binary_sha256"], "properties": {
+      "id": {"type": "string", "format": "uri"}, "expected_version": {"type": "string"},
+      "binary": {"type": "string"}, "binary_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+      "version_output": {"type": "string"}, "exit_code": {"type": "integer"}, "stdout": {"type": "string"}, "stderr": {"type": "string"}
+    }, "additionalProperties": true},
+    "checker": {"type": "object", "required": ["id", "binary", "binary_sha256"], "properties": {
+      "id": {"type": "string"}, "binary": {"type": "string"},
+      "binary_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+      "exit_code": {"type": "integer"}, "stdout": {"type": "string"}, "stderr": {"type": "string"},
+      "result": {"type": ["object", "null"]}
+    }, "additionalProperties": true},
+    "input": {"type": "object", "required": ["path", "sha256"], "properties": {
+      "path": {"type": "string"}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+    }, "additionalProperties": false},
+    "profile": {"enum": ["rdfs", "owl-rl", "owl-rl-ext"]},
+    "method": {"const": "analysis"},
+    "result": {"enum": ["pass", "fail", "unknown"]},
+    "certificate": {"type": "object", "required": ["status"], "properties": {
+      "status": {"enum": ["not_run", "produced", "not_accepted_scope_incomplete", "certificate_accepted", "certificate_refused", "certificate_unreadable_or_checker_error"]},
+      "asserted_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "derivations_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "asserted_count": {"type": "integer", "minimum": 0}, "derivation_count": {"type": "integer", "minimum": 0}
+    }, "additionalProperties": true},
+    "scope": {"type": "object", "required": ["status"], "properties": {
+      "status": {"enum": ["unknown", "complete", "incomplete_or_unstated"]},
+      "selector": {"type": ["string", "null"]}, "graphs": {"type": "array", "items": {"type": "string"}}
+    }, "additionalProperties": true},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "error": {"type": "string"}
+  },
+  "additionalProperties": false
+}

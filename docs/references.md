@@ -26,7 +26,7 @@
 | UML/XMI metamodel and value-specification semantics | R-197, R-220 |
 | OMG issue tracking and source history | R-218 |
 | Agent-native repository memory protocols | R-219 |
-| OWL 2 semantics and conformance | R-203 |
+| OWL 2 semantics, metamodels and external reasoning engines | R-203–R-206, R-259 |
 | CSLib formalization and proof library roadmap | R-123, R-205 |
 | Assurance argument confidence and probabilistic evidence | R-207–R-209, R-214 |
 | Fuzzy requirements and uncertainty methods | R-210–R-211 |

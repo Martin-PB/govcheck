@@ -34,7 +34,7 @@ jobs:
           cd "$RUNNER_TEMP/open-ontologies"
           curl --fail --location --retry 3 --output open-ontologies https://github.com/fabio-rovai/open-ontologies/releases/download/v2.1.0/open-ontologies-x86_64-unknown-linux-gnu
           curl --fail --location --retry 3 --output oo-cert https://github.com/fabio-rovai/open-ontologies/releases/download/v2.1.0/oo-cert-x86_64-unknown-linux-gnu
-          echo "ead03c7148a66ea0fe01cbdaa289d47361c2a4d54619a60f805a72a2c57e81bb6  open-ontologies" | sha256sum --check
+          echo "ead03c7148a66ea0fe01cbdaa289d47361c2a4d54619a60f805a72a2c57e81bb  open-ontologies" | sha256sum --check
           echo "68223b4db193783a52bd2810a66ce2ad3a3780f963a5ef84753564c051e3e532  oo-cert" | sha256sum --check
           chmod 0755 open-ontologies oo-cert
           echo "OPEN_ONTOLOGIES=$PWD/open-ontologies" >> "$GITHUB_ENV"

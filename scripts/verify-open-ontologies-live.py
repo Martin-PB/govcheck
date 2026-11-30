@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
     assert projection_data["semantic_claim"].startswith("metadata-only"), projection_data
 
     # Independently reproduce a certificate and prove that the checker refuses
-    # a forged rule label. This exercises the refusal path of the real binary.
+    # a false but well-formed conclusion while keeping the valid rule label. This exercises the refusal path of the real binary.
     cert = Path(td) / "direct-certificate"
     store = Path(td) / "store"
     command = f'load "{FIXTURE}"\nreason --profile rdfs --certificate "{cert}"\n'

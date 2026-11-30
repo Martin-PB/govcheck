@@ -1,6 +1,6 @@
 # Architecture 0040 — Open Ontologies reasoning-engine adapter
 
-**Status:** implementation proposal; adapter and contract are submitted for review.\n\n**External reference:** R-259 in the [reference catalogue](../references.md). This record does not adopt Open Ontologies as GovCheck's normative metamodel, policy authority, or mandatory dependency.
+**Status:** implementation proposal; adapter and contract are submitted for review.\n\n**External reference:** [R-259](../references.md#r-259) in the reference catalogue. This record does not adopt Open Ontologies as GovCheck's normative metamodel, policy authority, or mandatory dependency.
 
 ## 1. Decision boundary
 

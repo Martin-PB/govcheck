@@ -139,4 +139,4 @@ Un résultat `pass` signifie uniquement que le vérificateur indépendant a acce
 
     python3 -m govcheck.semantic_mapping_rdf formal/fixtures/semantic-mapping-profile.example.json --out profil.ttl --manifest projection.json
 
-La projection préserve les identifiants sources et candidats, les versions, les types d'extrémité, l'applicabilité, l'autorité, la provenance, les obligations de preuve et les limites. Les QName sources restent des littéraux ; aucune équivalence OWL ni correspondance opératoire n'est affirmée. Le manifeste lie les empreintes du JSON source et du RDF généré. Cette projection est un transport de métadonnées, pas une adoption du métamodèle.
+La projection préserve les identifiants sources et candidats, les versions, les types et cardinalités des extrémités, l'applicabilité, l'autorité, la provenance, les obligations de preuve et les limites. Les QName sources restent des littéraux ; aucune équivalence OWL ni correspondance opératoire n'est affirmée. Le manifeste lie les empreintes du JSON source et du RDF généré. Cette projection est un transport de métadonnées, pas une adoption du métamodèle.

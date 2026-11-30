@@ -73,6 +73,8 @@ java -cp tla2tools.jar tlc2.TLC -config GovCheckIntermodelContract.cfg GovCheckI
 
 The CI workflow downloads the official upstream TLA+ Tools v1.7.4 release from GitHub, verifies both the upstream SHA-1 and GovCheck-pinned SHA-256, then runs SANY/TLC. See [R-268](../references.md#r-268). The configuration uses two subjects, two authorities, two authority revisions, the assurance status vocabulary above and a history bound of six.
 
+**Recorded result:** [CI run #46431211773](https://github.com/Martin-PB/govcheck/actions/runs/46431211773), on candidate commit `eaf7bc19e829a087374c6a15deeec04e977eee24`: download and both checksums succeeded, SANY passed, and TLC completed with no error after generating **414,917 states**, **414,917 distinct**, and **0 remaining**. This is model-checking evidence bounded by this configuration, not a refinement proof.
+
 ## 6. Deliberate limits
 
 - This is an **abstract interface contract**, not an `INSTANCE` composition or refinement proof of `GovCheckLifecycle`, `GovCheckAssurance`, `GovCheckAuthority` or `GovCheckGovernanceApplicability`.

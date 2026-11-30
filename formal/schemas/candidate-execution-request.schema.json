@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Martin-PB/govcheck/blob/main/formal/schemas/candidate-execution-request.schema.json",
+  "title": "GovCheck candidate execution request (proposed profile)",
+  "description": "Declarative envelope only. Validation does not execute code or authorize a deployment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "candidate",
+    "policy",
+    "requestedProfile",
+    "effectiveProfile",
+    "operatorConsent",
+    "secretExposure",
+    "network",
+    "filesystem",
+    "budgets",
+    "command",
+    "worker",
+    "authorization"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repositoryUri",
+        "revision",
+        "treeDigest"
+      ],
+      "properties": {
+        "repositoryUri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "treeDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "requestedProfile": {
+      "enum": [
+        "P0-no-execution",
+        "P1-local-restricted",
+        "P2-disposable-worker",
+        "P3-high-risk-vm"
+      ]
+    },
+    "effectiveProfile": {
+      "enum": [
+        "P0-no-execution",
+        "P1-local-restricted",
+        "P2-disposable-worker",
+        "P3-high-risk-vm"
+      ]
+    },
+    "operatorConsent": {
+      "type": "boolean"
+    },
+    "secretExposure": {
+      "const": "none"
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "allowedDestinations"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "disabled",
+            "proxy-allowlist"
+          ]
+        },
+        "allowedDestinations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proxyDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "filesystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateSnapshotReadOnly",
+        "hostMounts",
+        "runtimeSockets",
+        "writableScratch"
+      ],
+      "properties": {
+        "candidateSnapshotReadOnly": {
+          "const": true
+        },
+        "hostMounts": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "runtimeSockets": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "writableScratch": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sizeLimitBytes"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sizeLimitBytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wallTimeSeconds",
+        "cpuMillis",
+        "memoryBytes",
+        "processes",
+        "fileDescriptors",
+        "diskBytes",
+        "outputBytes"
+      ],
+      "properties": {
+        "wallTimeSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cpuMillis": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memoryBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "processes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fileDescriptors": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "diskBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outputBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "command": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "executable",
+        "argv",
+        "workingDirectory"
+      ],
+      "properties": {
+        "executable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "argv": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workingDirectory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executableDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "worker": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "backendId",
+        "backendVersion",
+        "ephemeral"
+      ],
+      "properties": {
+        "backendId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backendVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ephemeral": {
+          "type": "boolean"
+        },
+        "imageDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "authorization": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "authorizationId",
+        "authorityId",
+        "decisionId",
+        "scope",
+        "expiresAt"
+      ],
+      "properties": {
+        "authorizationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decisionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

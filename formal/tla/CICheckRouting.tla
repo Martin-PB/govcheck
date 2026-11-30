@@ -6,12 +6,12 @@ Categories ==
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
-   "SharedTLCWorkflow", "UnrelatedArchitecture", "OrdinaryDocumentation"}
+   "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
 ModelSpecific ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
-   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics"}
+   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics", "AdapterSource", "AdapterConfig"}
 
 VARIABLE changed
 vars == <<changed>>
@@ -26,16 +26,19 @@ AssuranceInputs ==
   {"AssuranceSource", "AssuranceConfig", "AssuranceSemantics", "AssuranceWorkflow"}
 AuthorityInputs ==
   {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics", "AuthorityWorkflow"}
+AdapterInputs ==
+  {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 
 RunLifecycle == changed \cap (LifecycleInputs \cup {"SharedTLCWorkflow"}) # {}
 RunAssurance == changed \cap (AssuranceInputs \cup {"SharedTLCWorkflow"}) # {}
 RunAuthority == changed \cap (AuthorityInputs \cup {"SharedTLCWorkflow"}) # {}
+RunAdapter == changed \cap (AdapterInputs \cup {"SharedTLCWorkflow"}) # {}
 
 TypeOK == changed \subseteq Categories
 
 NoUnrelatedDocumentationTriggersTLC ==
   changed \subseteq {"UnrelatedArchitecture", "OrdinaryDocumentation"}
-  => ~RunLifecycle /\ ~RunAssurance /\ ~RunAuthority
+  => ~RunLifecycle /\ ~RunAssurance /\ ~RunAuthority /\ ~RunAdapter
 
 LifecycleIsolation ==
   changed \subseteq LifecycleInputs /\ changed # {}
@@ -43,15 +46,15 @@ LifecycleIsolation ==
 
 AssuranceIsolation ==
   changed \subseteq AssuranceInputs /\ changed # {}
-  => RunAssurance /\ ~RunLifecycle /\ ~RunAuthority
+  => RunAssurance /\ ~RunLifecycle /\ ~RunAuthority /\ ~RunAdapter
 
 AuthorityIsolation ==
   changed \subseteq AuthorityInputs /\ changed # {}
-  => RunAuthority /\ ~RunLifecycle /\ ~RunAssurance
+  => RunAuthority /\ ~RunLifecycle /\ ~RunAssurance /\ ~RunAdapter
 
 SharedRunnerInvalidatesAll ==
   "SharedTLCWorkflow" \in changed
-  => RunLifecycle /\ RunAssurance /\ RunAuthority
+  => RunLifecycle /\ RunAssurance /\ RunAuthority /\ RunAdapter
 
 LifecycleCoverage ==
   changed \cap LifecycleInputs # {} => RunLifecycle
@@ -59,6 +62,8 @@ AssuranceCoverage ==
   changed \cap AssuranceInputs # {} => RunAssurance
 AuthorityCoverage ==
   changed \cap AuthorityInputs # {} => RunAuthority
+AdapterCoverage ==
+  changed \cap AdapterInputs # {} => RunAdapter
 
 THEOREM Spec => []TypeOK
 THEOREM Spec => []NoUnrelatedDocumentationTriggersTLC
@@ -69,5 +74,6 @@ THEOREM Spec => []SharedRunnerInvalidatesAll
 THEOREM Spec => []LifecycleCoverage
 THEOREM Spec => []AssuranceCoverage
 THEOREM Spec => []AuthorityCoverage
+THEOREM Spec => []AdapterCoverage
 
 =============================================================================

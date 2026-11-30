@@ -23,6 +23,15 @@ class AdversarialCandidateCorpusTests(unittest.TestCase):
         self.assertRegex(self.data["sourceRevision"], SHA_RE)
         self.assertTrue(self.data["bindingPolicy"]["rule"])
 
+    def test_bilingual_dossiers_match_manifest_version_and_source_revision(self):
+        for path in (
+            ROOT / "docs" / "research" / "adversarial-candidate-corpus-v1.md",
+            ROOT / "docs" / "research" / "adversarial-candidate-corpus-v1.fr.md",
+        ):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(self.data["corpusVersion"], text, str(path))
+            self.assertIn(self.data["sourceRevision"], text, str(path))
+
     def test_case_ids_are_unique_and_every_case_declares_expected_semantics(self):
         cases = self.data["cases"]
         ids = [case["id"] for case in cases]

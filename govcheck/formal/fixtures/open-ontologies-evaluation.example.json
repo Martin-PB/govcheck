@@ -1,0 +1,13 @@
+{
+  "schema": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1",
+  "engine": {"id": "https://github.com/fabio-rovai/open-ontologies", "expected_version": "2.1.0", "binary": "/usr/local/bin/open-ontologies", "binary_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "version_output": "open-ontologies 2.1.0"},
+  "checker": {"id": "open-ontologies/oo-cert", "binary": "/usr/local/bin/oo-cert", "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "exit_code": 0, "result": {"ok": true, "theorem": "OOCert.certificate_sound"}},
+  "input": {"path": "fixtures/example.ttl", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+  "profile": "owl-rl",
+  "method": "analysis",
+  "result": "pass",
+  "certificate": {"status": "certificate_accepted", "asserted_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "derivations_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "asserted_count": 10, "derivation_count": 4},
+  "scope": {"status": "complete", "selector": "whole-store", "graphs": ["*"]},
+  "assumptions": ["Synthetic fixture only."],
+  "limitations": ["A certificate does not validate asserted facts or authorize ontology semantics."]
+}

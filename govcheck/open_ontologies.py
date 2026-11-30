@@ -39,7 +39,7 @@ def run(command, *, stdin=None):
     return subprocess.run(command, input=stdin, text=True, capture_output=True,
                           check=False, timeout=600)
 
-def evaluate(source: Path, *, engine: str, checker: str, profile: str,
+def evaluate(source: Path, *, engine: str, checker: str, profile: str = "owl-rl",
              expected_version: str = ENGINE_VERSION) -> dict:
     source = source.resolve()
     report = {

@@ -17,7 +17,7 @@ class SemanticMappingRdfTests(unittest.TestCase):
         self.assertIn('"govcheck.provenance.was-derived-from"', rdf)
         self.assertIn('"traceability-only"', rdf)
         self.assertIn('"prov:Entity"', rdf)
-        self.assertIn("gc:SemanticMappingProfile", rdf)
+        self.assertIn("gc:SemanticMappingProfile", rdf)\n        self.assertIn("gc:sourceCardinalityMinimum", rdf)\n        self.assertIn("gc:sourceCardinalityMaximumUnbounded", rdf)
         self.assertNotIn("owl:sameAs", rdf)
         self.assertNotIn("owl:equivalentProperty", rdf)
 

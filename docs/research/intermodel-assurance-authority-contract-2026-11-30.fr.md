@@ -71,7 +71,7 @@ java -cp tla2tools.jar tla2sany.SANY GovCheckIntermodelContract.tla
 java -cp tla2tools.jar tlc2.TLC -config GovCheckIntermodelContract.cfg GovCheckIntermodelContract.tla
 ```
 
-Le workflow CI télécharge la release amont officielle TLA+ Tools v1.7.4 depuis GitHub, vérifie le SHA-1 amont et le SHA-256 épinglé par GovCheck, puis exécute SANY/TLC. Voir [R-268](../references.fr.md#r-268). La configuration utilise deux sujets, deux autorités, deux révisions d'autorité, le vocabulaire de statuts d'assurance ci-dessus et une limite d'historique de huit.
+Le workflow CI télécharge la release amont officielle TLA+ Tools v1.7.4 depuis GitHub, vérifie le SHA-1 amont et le SHA-256 épinglé par GovCheck, puis exécute SANY/TLC. Voir [R-268](../references.fr.md#r-268). La configuration utilise deux sujets, deux autorités, deux révisions d'autorité, le vocabulaire de statuts d'assurance ci-dessus et une limite d'historique de six.
 
 ## 6. Limites délibérées
 

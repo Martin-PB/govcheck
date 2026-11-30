@@ -33,6 +33,8 @@ def render_profile(profile: dict) -> str:
     missing = sorted(required - profile.keys())
     if missing:
         raise ValueError(f"semantic mapping profile is missing fields: {', '.join(missing)}")
+    if profile.get("schemaVersion") != 1:
+        raise ValueError("unsupported semantic mapping profile schema version")
     if profile["status"] not in {"candidate", "unsupported", "unknown", "conflict", "stale", "rejected"}:
         raise ValueError("profile status is not a non-operative candidate status")
     if profile["authority"].get("adoptionStatus") != "not-adopted":

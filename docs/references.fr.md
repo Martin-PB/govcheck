@@ -1904,3 +1904,12 @@
 - **Utilité :** explique que le workflow privilégié utilise celui de la branche par défaut du dépôt de base et avertit de ne pas extraire/exécuter du code contrôlé par la pull request dans ce contexte.
 - **Limite :** le comportement sûr dépend encore de la conception du workflow, des permissions du jeton, du traitement des artefacts et du code exécuté ; le nom de l'événement seul n'est pas une garantie de sécurité.
 - **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+
+<a id="r-268"></a>
+### R-268 — Release amont TLA+ Tools v1.7.4
+- **Type :** Release officielle amont et inventaire de checksum.
+- **Source primaire :** [TLA+ Tools v1.7.4 — release Xenophanes](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4).
+- **Utilité :** épingle la release officielle de `tla2tools.jar` utilisée par SANY et TLC. La page de release publie la valeur SHA-1 amont ; GovCheck épingle et vérifie en plus le SHA-256 exact du JAR dans son workflow réutilisable.
+- **Limite :** identifie uniquement l'artefact outil. Ne prouve pas la correction d'un modèle, n'authentifie pas une exécution de workflow et ne transforme pas le model checking TLC en preuve de théorème.
+- **Cité par :** [Contrat intermodèles assurance/autorité](research/intermodel-assurance-authority-contract-2026-11-30.fr.md).

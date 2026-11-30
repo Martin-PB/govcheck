@@ -12,7 +12,7 @@
 | Continuous monitoring and runtime assurance | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, SACM evolution and implementation audits | R-71, R-73, R-128, R-197–R-199 |
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
-| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268 |
+| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -68,8 +68,7 @@
 | Canonical journal ordering, durable recovery and idempotent retry | R-194–R-196 |
 | Software-engineering ontology networks and ontology-definition metamodels | R-200–R-201 |
 | Repository acceptance boundaries, protected refs and server-side enforcement | R-221–R-226 |
-
-| Cross-model refinement mappings and simulation | R-269 |
+ 
 
 ## Full reference entries
 

@@ -124,3 +124,12 @@ CLI for a trusted adapter-produced record: `python -m govcheck.pijul_journal --p
 
 
 Optional authenticated receipt export: `python -m govcheck.journal_attestation` signs a selected verified journal event/receipt as a DSSE in-toto Statement using an operator-pinned OpenSSL executable and externally managed Ed25519 key. The envelope is self-verified against the pinned trust policy before writing. GovCheck does not generate or manage keys.
+
+
+## Optional RDF/OWL reasoning adapter
+
+GovCheck can invoke Open Ontologies through the optional local adapter:
+
+    python3 -m govcheck.open_ontologies path/to/ontology.ttl --profile owl-rl --out evaluation.json
+
+The adapter requires the Open Ontologies 2.1.0 CLI and a separately installed Lean certificate checker (configure with OPEN_ONTOLOGIES and OO_CERT). It emits pass only when the engine reports a complete certificate scope and the independent checker accepts the derivation. Missing tools, version mismatch, incomplete scope and malformed results remain unknown (exit 2); explicit checker refusal is fail (exit 1). A pass is evidence of derivability under the selected rule profile only; it is not ontology validation, semantic justification, or governance authorization. See [Architecture 0040](../docs/architecture/0040-open-ontologies-reasoning-adapter.md).

@@ -170,3 +170,10 @@ La correction actuelle restreint ce que le prototype Lean peut représenter comm
 ## Addendum — 2026-11-28
 
 Une matrice candidate bilingue et non normative des relations consigne les domaines/cibles typés, familles de relations, qualificatifs temporels/de provenance/d'autorité, vérification qualifiée par méthode et contraintes de cycles propres aux relations : [matrice candidate de relations typées](typed-metamodel-relation-candidate.fr.md). Elle conserve le modèle en graphe et n'adopte pas les labels d'ontologies externes ni ne modifie le métamodèle canonique ; l'adoption reste sous l'autorité de l'issue décisionnelle #41.
+
+
+## Addendum — 2026-11-30 : contrat intermodèles abstrait
+
+Le dossier [contrat intermodèles cycle de vie–assurance–autorité](intermodel-assurance-authority-contract-2026-11-30.fr.md) et le modèle TLA+ `GovCheckIntermodelContract` définissent une première interface exécutable. TLC vérifie la liaison au sujet exact, la séparation entre résultat d'assurance et autorisation, l'identité/révision de l'autorité, l'invalidation après changement de sujet ou d'autorité, la révocation, l'absence d'application implicite et l'historique append-only.
+
+**Limite essentielle :** il s'agit d'un contrat abstrait, pas d'une composition `INSTANCE` ni d'une preuve de raffinement des modèles existants. Le sujet est un identifiant opaque représentant le tuple complet du cycle de vie ; l'assurance est un statut racine abstrait. La correspondance avec les modules concrets, les adaptateurs et les identités VCS reste à démontrer. Aucune relation canonique ni règle normative n'est adoptée.

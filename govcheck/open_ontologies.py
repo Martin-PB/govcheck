@@ -53,8 +53,8 @@ def parse_scope(path: Path) -> tuple[dict[str, str], list[str], list[tuple[str, 
         scope[key] = value
     if "complete" not in scope or "selector" not in scope:
         raise ValueError("scope.tsv omits required complete/selector fields")
-    if not graphs:
-        raise ValueError("scope.tsv does not identify any graph read")
+    if scope.get("default_graph", "").lower() != "true" and not graphs:
+        raise ValueError("scope.tsv identifies neither the default graph nor a named graph read")
     return scope, graphs, excluded
 
 def run(command, *, stdin=None):

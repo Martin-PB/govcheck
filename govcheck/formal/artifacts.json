@@ -163,7 +163,10 @@
       "kind": "rdf-vocabulary",
       "title": "GovCheck descriptive RDF vocabulary for candidate semantic-mapping profiles",
       "source": "formal/ontologies/semantic-mapping-profile-v1.ttl",
-      "documentation": "formal/schemas/README.md",
+      "documentation": {
+        "en": "formal/ontologies/README.md",
+        "fr": "formal/ontologies/README.fr.md"
+      },
       "status": "implemented-descriptive-vocabulary; non-operative",
       "limitations": [
         "types projection metadata nodes only",

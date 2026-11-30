@@ -1,8 +1,8 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.7.0",
+  "corpusVersion": "1.8.0",
   "schemaVersion": 1,
-  "sourceRevision": "1694ee70aa20709b6398403134b9fe9601ee286b",
+  "sourceRevision": "9a519db4a65bea115994435898ea70296984900a",
   "recordedOn": "2026-11-30",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
@@ -377,7 +377,9 @@
         "tests/test_candidate_execution_request.py::test_wildcard_network_allowlist_is_rejected",
         "tests/test_candidate_execution_request.py::test_unbounded_or_missing_resource_budget_is_rejected",
         "tests/test_candidate_execution_request.py::test_p0_cannot_include_a_command_or_scratch",
-        "tests/test_candidate_execution_request.py::test_p1_requires_explicit_consent_and_no_network"
+        "tests/test_candidate_execution_request.py::test_p1_requires_explicit_consent_and_no_network",
+        "tests/test_candidate_execution_request.py::test_malformed_profile_types_fail_closed_without_crashing",
+        "tests/test_candidate_execution_request.py::test_boolean_scratch_limit_is_not_accepted_as_positive_integer"
       ],
       "deploymentStatus": "not-demonstrated",
       "limitation": "Unit tests verify only the declarative envelope and fail-closed semantics. They do not execute hostile code, test a real sandbox/backend, prove secrets or network are inaccessible, authenticate the authorization record, or establish a deployed execution boundary."

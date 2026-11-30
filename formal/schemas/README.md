@@ -10,6 +10,7 @@
 | [dependency-edge.schema.json](dependency-edge.schema.json) | Records a typed relation between exact artifact revisions | Dependency-edge record format |
 | [semantic-mapping-profile.schema.json](semantic-mapping-profile.schema.json) | Records a source-native relation and a non-operative candidate correspondence, preserving limitations and adoption boundary | Candidate semantic-mapping profile format |
 | [version-governance-bundle.schema.json](version-governance-bundle.schema.json) | Groups an exact-revision inventory, decisions and dependency edges for cross-record checks | Validation-bundle envelope format |
+| [assurance-justification-graph.schema.json](assurance-justification-graph.schema.json) | Records typed claims, method-bound evidence and explicit evidence-to-claim links | Assurance-justification graph format
 
 These format versions are independent of the contract versions of artifacts described by the records. They are not GovCheck product versions and do not follow the MAJOR/MINOR/PATCH policy automatically.
 
@@ -37,6 +38,7 @@ The schemas do not impose one global acyclicity rule: cycle constraints, if any,
 - [semantic-mapping-profile.example.json](../fixtures/semantic-mapping-profile.example.json)
 - [evidence-record-passed.example.json](../fixtures/evidence-record-passed.example.json)
 - [evidence-record-not-run.example.json](../fixtures/evidence-record-not-run.example.json)
+- [assurance-justification-graph.example.json](../fixtures/assurance-justification-graph.example.json)
 
 The examples deliberately use reserved `example.invalid` references and synthetic revision IDs. They are schema illustrations, not GovCheck history or evidence.
 
@@ -67,3 +69,10 @@ See [Architecture 0017](../../docs/architecture/0017-artifact-identity-revision-
 ## Candidate semantic-mapping profile
 
 The candidate profile schema is research-only. It requires exact source-standard/version/relation identity, endpoint types and direction, a typed candidate relation class, source-native payload preservation, declared losses, applicability, provenance, proof obligations and limitations. Its schema deliberately fixes `authority.adoptionStatus` to `not-adopted` and excludes an `operative` status. A schema-valid profile is not an operative mapping, proof, assurance claim or authorization. The current synthetic example preserves PROV-O `wasDerivedFrom` as provenance only; it must not be interpreted as semantic derivation, refinement or entailment.
+
+
+## Typed assurance justification graph (proposed profile)
+
+The [assurance-justification graph schema](assurance-justification-graph.schema.json) preserves claim kind, exact artifact revision, admissible method classes, required evidence IDs, assumptions with owner/scope/validity/falsification condition, and explicit evidence-to-claim links with rationale. The schema checks record shape; the separate [semantic audit](../../scripts/audit-assurance-justification.py) checks link references, method/claim compatibility, exact subject revision, outcome/relation agreement and required evidence coverage.
+
+The profile deliberately does not infer a transitive proof, semantic scope adequacy, truth, freshness, authority or acceptance. Empirical execution can support only the scoped implementation-property claim in this profile; model checking supports a model-property claim; implementation conformance requires its own method class; acceptance is a separate claim/method. The synthetic example includes a model-checking claim, a unit-test claim and an unresolved conformance claim to demonstrate that a chain can remain mixed and incomplete.

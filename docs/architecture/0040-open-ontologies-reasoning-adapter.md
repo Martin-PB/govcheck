@@ -39,7 +39,19 @@ Install the upstream open-ontologies 2.1.0 binary and build/install the matching
 
 Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. The ordinary unit tests mock both executables. A separate path-filtered GitHub Actions workflow downloads the v2.1.0 Linux assets, verifies their published SHA-256 digests, runs a real RDFS derivation through the adapter, and checks both acceptance and deliberate certificate forgery refusal.
 
-## 6. Next obligations
+## 6. Candidate semantic-mapping profile projection
+
+`govcheck/semantic_mapping_rdf.py` provides a deliberately narrow bridge for the current research-stage semantic-mapping profile format. It serializes profile metadata into a GovCheck-owned RDF vocabulary while preserving source relation identifiers, source versions, endpoint type names, candidate relation identifiers, applicability, authority status, provenance, proof obligations and limitations. Source QNames remain literals: the projection does not expand them into external IRIs, assert `owl:sameAs`/`owl:equivalentProperty`, or activate a candidate correspondence.
+
+The projection refuses profiles not explicitly marked `not-adopted` or not explicitly preserving the source-native payload. It emits a manifest binding the JSON source digest to the generated RDF digest. The RDFS domain/range declarations classify only the projection's metadata nodes (`SemanticMappingProfile`, `SourceRelation`, `CandidateRelation`). They do not assert anything about the truth or semantics of the source relation.
+
+Reproduce the projection:
+
+    python3 -m govcheck.semantic_mapping_rdf formal/fixtures/semantic-mapping-profile.example.json --out profile.ttl --manifest projection.json
+
+The live integration workflow now runs this GovCheck-generated RDF through Open Ontologies and checks the resulting certificate. This demonstrates that a real GovCheck research artefact can enter the engine without silently promoting its candidate semantics.
+
+## 7. Next obligations
 
 - Define and justify a GovCheck-to-RDF mapping without collapsing SACM source identity or normative authority.
 - Bind graph digest, scope and certificate to the exact lifecycle subject and governance context.

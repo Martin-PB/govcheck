@@ -55,7 +55,7 @@ def render_profile(profile: dict) -> str:
         "gc:candidateRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:CandidateRelation .",
         "",
         f"{iri(profile_uri)} gc:schemaVersion {literal(profile.get('schemaVersion', 1))}^^xsd:integer ;",
-        f"{iri(profile_uri)} gc:profileId {literal(profile['profileId'])} ;",
+        f"    gc:profileId {literal(profile['profileId'])} ;",
         f"    gc:profileRevision {literal(profile['profileRevision'])} ;",
         f"    gc:status {literal(profile['status'])} ;",
         f"    gc:sourceRelation {iri(source_uri)} ;",

@@ -66,6 +66,7 @@ python3 scripts/validate-formal-fixtures.py --root .
 python3 scripts/audit-assurance-justification.py formal/fixtures/assurance-justification-graph.example.json --pretty
 python3 -m unittest discover -s tests -p 'test_assurance_justification.py' -v
 python3 -m unittest discover -s tests -p 'test_formal_fixture_validation.py' -v
+cd formal/tla && java -cp tla2tools.jar tlc2.TLC -config GovCheckAssurance.cfg GovCheckAssurance
 ```
 
 Le validateur de schéma vérifie la structure Draft 2020-12. L'auditeur sémantique vérifie les liens typés et l'identité exacte du sujet. Ces outils sont complémentaires et aucun ne prouve l'adéquation sémantique de la portée, la vérité des éléments probants, l'autorité, la fraîcheur, la complétude du graphe ou l'acceptation.
@@ -73,7 +74,7 @@ Le validateur de schéma vérifie la structure Draft 2020-12. L'auditeur sémant
 ## 6. Limites délibérées et prochaine décision
 
 - La décomposition revendication-revendication, l'acyclicité du graphe, la fermeture transitive des preuves et la fraîcheur/invalidation restent dans l'architecture 0021/TLA+ ; le nouvel auditeur ne les recalcule pas indépendamment.
-- Le modèle TLA+ d'assurance actuel calcule le statut/la fraîcheur mais n'encode pas la table d'admissibilité méthode/type de ce profil. Une future raffinement devra relier le résultat de l'auditeur au modèle TLA+ au lieu de le dupliquer ou de diverger silencieusement.
+- Le modèle TLA+ d'assurance vérifie désormais la même correspondance d'admissibilité méthode/type pour son fixture concret à deux revendications. Il vérifie les rattachements directs des preuves, et non chaque ancêtre de la fermeture transitive : un test unitaire peut soutenir une sous-revendication d'implémentation sans être réinterprété comme preuve de la revendication de modèle parente. L'invariant est volontairement statique ; il n'ingère pas encore des graphes JSON arbitraires et ne prouve pas l'équivalence extensionnelle de l'auditeur Python et du modèle TLA+.
 - L'admissibilité des méthodes est un profil proposé. Elle ne décide pas si chaque dépôt doit l'utiliser ni si un mainteneur peut définir d'autres classes de méthodes.
 - Le schéma existant d'évaluation d'assurance du package n'est pas remplacé ni durci silencieusement.
 - La spécification 0005 et ce profil restent proposés. Aucune politique d'acceptation, régime d'autorité ou enforcement du dépôt n'est adopté par ce document.

@@ -57,6 +57,39 @@ ClaimDependencies ==
 ClaimProducer == [c \in Claims |-> ProducerActor]
 ClaimReviewer == [c \in Claims |-> ReviewerActor]
 
+\* Static method/claim typing for the concrete two-claim assurance fixture.
+\* Check direct attachments, not every ancestor in the argument closure: a
+\* test of an implementation subclaim must not become evidence for its parent.
+ClaimKind ==
+  [c \in Claims |->
+     IF c = RootClaim THEN "model-property" ELSE "implementation-property"]
+
+EvidenceMethod ==
+  [e \in Evidence |->
+     IF e = RootEvidence THEN "model-checking" ELSE "empirical-execution"]
+
+MethodClaimKinds(method) ==
+  CASE method = "empirical-execution" -> {"implementation-property"}
+    [] method = "model-checking" -> {"model-property"}
+    [] method = "program-verification" ->
+         {"model-property", "formal-theorem", "implementation-property"}
+    [] method = "theorem-proving" ->
+         {"model-property", "formal-theorem", "implementation-property"}
+    [] method = "implementation-conformance" -> {"conformance"}
+    [] method = "normative-fidelity" -> {"normative-fidelity"}
+    [] method = "acceptance" -> {"acceptance-decision"}
+    [] OTHER -> {}
+
+MethodClaimAdmissibility ==
+  /\ \A e \in Evidence :
+       EvidenceMethod[e] \in
+         {"empirical-execution", "model-checking", "program-verification",
+          "theorem-proving", "implementation-conformance",
+          "normative-fidelity", "acceptance"}
+  /\ \A c \in Claims :
+       \A e \in ClaimEvidence[c] :
+         ClaimKind[c] \in MethodClaimKinds(EvidenceMethod[e])
+
 EvidenceDependencies ==
   [e \in Evidence |->
      IF e = RootEvidence

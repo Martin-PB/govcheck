@@ -66,6 +66,7 @@ python3 scripts/validate-formal-fixtures.py --root .
 python3 scripts/audit-assurance-justification.py formal/fixtures/assurance-justification-graph.example.json --pretty
 python3 -m unittest discover -s tests -p 'test_assurance_justification.py' -v
 python3 -m unittest discover -s tests -p 'test_formal_fixture_validation.py' -v
+cd formal/tla && java -cp tla2tools.jar tlc2.TLC -config GovCheckAssurance.cfg GovCheckAssurance
 ```
 
 The schema validator checks Draft 2020-12 structure. The semantic auditor checks typed links and exact subject identity. These tools are complementary and neither proves semantic scope adequacy, evidence truth, authority, freshness, graph completeness, or acceptance.
@@ -73,7 +74,7 @@ The schema validator checks Draft 2020-12 structure. The semantic auditor checks
 ## 6. Deliberate limits and next decision
 
 - Claim-to-claim decomposition, graph acyclicity, transitive evidence closure and freshness/invalidation remain in Architecture 0021/TLA+; this new auditor does not independently recompute them.
-- The current TLA+ assurance model computes status/freshness but does not encode the method-class admissibility table in this profile. A future refinement should connect the graph auditor's result to the TLA+ model rather than duplicate or silently diverge from it.
+- The TLA+ assurance model now checks the same method-to-claim admissibility mapping for its concrete two-claim fixture. It checks direct evidence attachments, not every ancestor in the transitive closure: a unit test may support an implementation subclaim without being reinterpreted as evidence for its parent model claim. The invariant is deliberately static and does not yet ingest arbitrary JSON graphs or prove that the Python auditor and TLA+ model are extensionally equivalent.
 - Method admissibility is a proposed profile. It does not settle whether every repository must use it or whether a maintainer may define additional method classes.
 - The package's existing assurance-evaluation schema is not replaced or silently tightened.
 - Specification 0005 and this profile remain proposed. No acceptance policy, authority regime, or repository enforcement is adopted by this record.

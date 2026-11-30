@@ -30,6 +30,30 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
     assert report["certificate"]["derivation_count"] >= 1, report
     assert report["checker"]["result"]["theorem"] == "OOCert.certificate_sound", report
 
+    # Project an actual GovCheck candidate mapping-profile record to RDF.
+    # This is deliberately metadata-only: no source QName is expanded and no
+    # candidate correspondence is promoted to an operative semantic edge.
+    profile_source = ROOT / "formal/fixtures/semantic-mapping-profile.example.json"
+    profile_ttl = Path(td) / "candidate-profile.ttl"
+    projection_manifest = Path(td) / "candidate-profile-projection.json"
+    projection = run([sys.executable, "-m", "govcheck.semantic_mapping_rdf",
+                      str(profile_source), "--out", str(profile_ttl),
+                      "--manifest", str(projection_manifest)])
+    if projection.returncode != 0:
+        raise SystemExit(f"GovCheck profile RDF projection failed:\\n{projection.stdout}\\n{projection.stderr}")
+    projection_data = json.loads(projection_manifest.read_text(encoding="utf-8"))
+    projected = run([sys.executable, "-m", "govcheck.open_ontologies", str(profile_ttl),
+                     "--engine", str(ENGINE), "--checker", str(CHECKER),
+                     "--profile", "rdfs", "--out", str(Path(td) / "profile-evaluation.json")])
+    if projected.returncode != 0:
+        raise SystemExit(f"GovCheck profile reasoning failed ({projected.returncode}):\\n{projected.stdout}\\n{projected.stderr}")
+    profile_report = json.loads((Path(td) / "profile-evaluation.json").read_text(encoding="utf-8"))
+    assert profile_report["result"] == "pass", profile_report
+    assert profile_report["certificate"]["derivation_count"] >= 1, profile_report
+    assert projection_data["status"] == "candidate", projection_data
+    assert projection_data["adoption_status"] == "not-adopted", projection_data
+    assert projection_data["semantic_claim"].startswith("metadata-only"), projection_data
+
     # Independently reproduce a certificate and prove that the checker refuses
     # a forged rule label. This exercises the refusal path of the real binary.
     cert = Path(td) / "direct-certificate"

@@ -82,6 +82,7 @@ def audit_ruleset(
     if not pr_required:
         findings.append({"kind": "pull-request-not-required"})
     approval_count = pr_parameters.get("required_approving_review_count")
+    extra_unattributed_approval = pr_parameters.get("require_extra_approval_for_unattributed_changes")
     if approval_count != expected_approvals:
         findings.append({
             "kind": "approval-count-mismatch",
@@ -151,6 +152,7 @@ def audit_ruleset(
         "default_branch_scoped": default_branch_scoped,
         "pull_request_required": pr_required,
         "required_approving_review_count": approval_count,
+        "require_extra_approval_for_unattributed_changes": extra_unattributed_approval,
         "required_status_checks": required_checks,
         "required_check_liveness": (
             "not_applicable_no_required_status_checks"
@@ -169,6 +171,7 @@ def audit_ruleset(
             "Read-only API audit; no ruleset, secret, app, or key is changed.",
             "A ruleset snapshot does not prove a trusted status source or a real protected-ref rejection.",
             "Classic branch-protection settings are not inspected by this ruleset-only command.",
+            "The extra-approval-for-unattributed-changes rule is distinct from the general required_approving_review_count and does not establish a general approval count.",
             *(
                 ["No required status checks are configured in the inspected ruleset."]
                 if not required_checks else []

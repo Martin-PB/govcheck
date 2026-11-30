@@ -6,7 +6,7 @@ Categories ==
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
-   "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "AdapterWorkflow", "UnrelatedArchitecture", "OrdinaryDocumentation"}
+   "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
 ModelSpecific ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
@@ -27,7 +27,7 @@ AssuranceInputs ==
 AuthorityInputs ==
   {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics", "AuthorityWorkflow"}
 AdapterInputs ==
-  {"AdapterSource", "AdapterConfig", "AdapterWorkflow"}
+  {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 
 RunLifecycle == changed \cap (LifecycleInputs \cup {"SharedTLCWorkflow"}) # {}
 RunAssurance == changed \cap (AssuranceInputs \cup {"SharedTLCWorkflow"}) # {}
@@ -38,23 +38,23 @@ TypeOK == changed \subseteq Categories
 
 NoUnrelatedDocumentationTriggersTLC ==
   changed \subseteq {"UnrelatedArchitecture", "OrdinaryDocumentation"}
-  => ~RunLifecycle /\ ~RunAssurance /\ ~RunAuthority
+  => ~RunLifecycle /\ ~RunAssurance /\ ~RunAuthority /\ ~RunAdapter
 
 LifecycleIsolation ==
   changed \subseteq LifecycleInputs /\ changed # {}
-  => RunLifecycle /\ ~RunAssurance /\ ~RunAuthority
+  => RunLifecycle /\ ~RunAssurance /\ ~RunAuthority /\ ~RunAdapter
 
 AssuranceIsolation ==
   changed \subseteq AssuranceInputs /\ changed # {}
-  => RunAssurance /\ ~RunLifecycle /\ ~RunAuthority
+  => RunAssurance /\ ~RunLifecycle /\ ~RunAuthority /\ ~RunAdapter
 
 AuthorityIsolation ==
   changed \subseteq AuthorityInputs /\ changed # {}
-  => RunAuthority /\ ~RunLifecycle /\ ~RunAssurance
+  => RunAuthority /\ ~RunLifecycle /\ ~RunAssurance /\ ~RunAdapter
 
 SharedRunnerInvalidatesAll ==
   "SharedTLCWorkflow" \in changed
-  => RunLifecycle /\ RunAssurance /\ RunAuthority
+  => RunLifecycle /\ RunAssurance /\ RunAuthority /\ RunAdapter
 
 LifecycleCoverage ==
   changed \cap LifecycleInputs # {} => RunLifecycle

@@ -314,3 +314,18 @@ Architecture 0039 and the workflow `.github/workflows/govcheck-authenticated-pr-
 ## 20. Configuration preflight
 
 Before activating the required check, validate the public trust-policy file, OpenSSL and public-key pins and all repository variables with `python scripts/validate-github-receipt-check-config.py --repository-root .`. See the [setup guide](../setup/github-authenticated-receipt-check.md). Missing configuration remains fail-closed; the ruleset is not changed by the workflow.
+
+
+## 13. Live ruleset refresh — 2026-11-30
+
+A fresh read-only request to `GET /repos/Martin-PB/govcheck/rulesets/28251664` confirms the current `Protection Main` ruleset is active and scoped to the default branch. The current payload differs from the earlier 2026-11-27 observation:
+
+- A `pull_request` rule is now present.
+- `required_approving_review_count` is **0** in this ruleset.
+- `require_extra_approval_for_unattributed_changes` is **true**. This is a distinct rule parameter and must not be reported as a general one-approval requirement.
+- A `required_status_checks` rule is present, but its `required_status_checks` array is empty; strict freshness is false.
+- Deletion and non-fast-forward are blocked; there are no bypass actors; `current_user_can_bypass` is `never`.
+
+The classic branch-protection endpoint still returns HTTP 403 to the current integration. That is an access limitation, **not** evidence that classic protection is absent. Consequently, this inspection cannot determine whether a separate classic branch-protection setting imposes a general approval requirement. The user's report of an approval control is not contradicted or confirmed by this ruleset-only read.
+
+The read-only audit output now exposes `require_extra_approval_for_unattributed_changes` separately from `required_approving_review_count`. The combined effective approval policy remains unknown until all applicable protection surfaces can be inspected. No setting was changed.

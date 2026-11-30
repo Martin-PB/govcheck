@@ -314,3 +314,18 @@ L'Architecture 0039 et le workflow `.github/workflows/govcheck-authenticated-pr-
 ## 20. Préflight de configuration
 
 Avant d'activer le check requis, valider le fichier public de trust-policy, les pins OpenSSL et des clés publiques ainsi que toutes les variables du dépôt avec `python scripts/validate-github-receipt-check-config.py --repository-root .`. Voir le [guide de configuration](../setup/github-authenticated-receipt-check.fr.md). Une configuration manquante reste fail-closed ; le workflow ne modifie pas le ruleset.
+
+
+## 13. Actualisation du ruleset — 2026-11-30
+
+Une nouvelle lecture en mode lecture seule de `GET /repos/Martin-PB/govcheck/rulesets/28251664` confirme que le ruleset actuel `Protection Main` est actif et limité à la branche par défaut. Le payload actuel diffère de l'observation antérieure du 2026-11-27 :
+
+- Une règle `pull_request` est désormais présente.
+- `required_approving_review_count` vaut **0** dans ce ruleset.
+- `require_extra_approval_for_unattributed_changes` vaut **true**. Il s'agit d'un paramètre distinct ; il ne doit pas être présenté comme une exigence générale d'une approbation.
+- Une règle `required_status_checks` est présente, mais son tableau `required_status_checks` est vide ; la fraîcheur stricte est désactivée.
+- La suppression et le non-fast-forward sont bloqués ; aucun acteur de bypass n'est configuré ; `current_user_can_bypass` vaut `never`.
+
+L'endpoint de protection classique des branches renvoie toujours HTTP 403 à l'intégration actuelle. C'est une limite d'accès, **pas** la preuve que la protection classique est absente. Cette inspection ne permet donc pas de déterminer si un paramètre distinct de protection classique impose une approbation générale. Le signalement par le mainteneur d'un contrôle d'approbation n'est ni contredit ni confirmé par cette seule lecture du ruleset.
+
+La sortie de l'audit en lecture seule expose désormais `require_extra_approval_for_unattributed_changes` séparément de `required_approving_review_count`. La politique combinée d'approbation reste inconnue tant que toutes les surfaces de protection applicables ne sont pas inspectables. Aucun paramètre n'a été modifié.

@@ -23,6 +23,7 @@ def sample_ruleset():
                 "required_approving_review_count": 0,
                 "require_code_owner_review": False,
                 "require_last_push_approval": False,
+                "require_extra_approval_for_unattributed_changes": True,
             }},
             {"type": "required_status_checks", "parameters": {
                 "strict_required_status_checks_policy": False,
@@ -41,6 +42,7 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         self.assertIn("required-status-checks-empty", {item["kind"] for item in report["findings"]})
         self.assertTrue(report["pull_request_required"])
         self.assertEqual(report["required_approving_review_count"], 0)
+        self.assertIs(report["require_extra_approval_for_unattributed_changes"], True)
         self.assertEqual(report["required_status_checks"], [])
         self.assertEqual(report["required_check_liveness"], "not_applicable_no_required_status_checks")
         self.assertEqual(report["effective_govcheck_acceptance_gate"], "not-established")
@@ -67,6 +69,17 @@ class GitHubRulesetAuditTests(unittest.TestCase):
         document["rules"][2]["parameters"]["required_approving_review_count"] = 1
         report = AUDIT.audit_ruleset(document)
         self.assertIn("approval-count-mismatch", {item["kind"] for item in report["findings"]})
+
+    def test_extra_unattributed_change_approval_is_reported_separately(self):
+        document = sample_ruleset()
+        parameters = document["rules"][2]["parameters"]
+        parameters["required_approving_review_count"] = 0
+        parameters["require_extra_approval_for_unattributed_changes"] = True
+        report = AUDIT.audit_ruleset(document)
+        self.assertEqual(report["required_approving_review_count"], 0)
+        self.assertIs(report["require_extra_approval_for_unattributed_changes"], True)
+        self.assertEqual(report["effective_govcheck_acceptance_gate"], "not-established")
+
 
     def test_ruleset_scope_must_exclude_every_non_default_branch(self):
         document = sample_ruleset()

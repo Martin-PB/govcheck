@@ -61,9 +61,9 @@ LifecycleCoverage ==
 AssuranceCoverage ==
   changed \cap AssuranceInputs # {} => RunAssurance
 AuthorityCoverage ==
-  changed \cap AdapterInputs # {} => RunAdapter
-AuthorityCoverage ==
   changed \cap AuthorityInputs # {} => RunAuthority
+AdapterCoverage ==
+  changed \cap AdapterInputs # {} => RunAdapter
 
 THEOREM Spec => []TypeOK
 THEOREM Spec => []NoUnrelatedDocumentationTriggersTLC

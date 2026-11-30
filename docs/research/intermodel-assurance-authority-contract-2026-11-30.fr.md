@@ -73,7 +73,7 @@ java -cp tla2tools.jar tlc2.TLC -config GovCheckIntermodelContract.cfg GovCheckI
 
 Le workflow CI télécharge la release amont officielle TLA+ Tools v1.7.4 depuis GitHub, vérifie le SHA-1 amont et le SHA-256 épinglé par GovCheck, puis exécute SANY/TLC. Voir [R-268](../references.fr.md#r-268). La configuration utilise deux sujets, deux autorités, deux révisions d'autorité, le vocabulaire de statuts d'assurance ci-dessus et une limite d'historique de six.
 
-**Résultat enregistré :** [exécution CI #46431211773](https://github.com/Martin-PB/govcheck/actions/runs/46431211773), sur le commit candidat `eaf7bc19e829a087374c6a15deeec04e977eee24` : téléchargement et double checksum réussis, SANY réussi, TLC terminé sans erreur avec **414 917 états générés**, **414 917 distincts** et **0 état restant**. Il s'agit d'une preuve de model checking bornée par cette configuration, pas d'une preuve de raffinement.
+**Résultat enregistré :** [exécution CI #46431211773](https://github.com/Martin-PB/govcheck/actions/runs/46431211773), pour le commit de tête PR `eaf7bc19e829a087374c6a15deeec04e977eee24`, avec checkout du commit de fusion synthétique GitHub `fe305e01181633eef01c5a0ffac966a838a42b7c` : téléchargement et double checksum réussis, SANY réussi, TLC terminé sans erreur avec **414 917 états générés**, **414 917 distincts** et **0 état restant**. Le manifeste relie ces deux identifiants ainsi que la base `ba804e7489e03b4c0d91fbaca1db6bbbed6038c9`. Il s'agit d'une preuve de model checking bornée par cette configuration, pas d'une preuve de raffinement.
 
 ## 6. Limites délibérées
 

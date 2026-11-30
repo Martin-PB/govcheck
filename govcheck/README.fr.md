@@ -129,7 +129,7 @@ Le module `govcheck.open_ontologies` appelle localement Open Ontologies 2.1.0 su
 
     python3 -m govcheck.open_ontologies chemin/vers/ontologie.ttl --profile owl-rl --out evaluation.json
 
-Les exécutables du moteur et de `oo-cert` sont épinglés par les empreintes SHA-256 de la release amont v2.1.0. Configurer `OPEN_ONTOLOGIES` et `OO_CERT` pour indiquer leurs chemins ; une empreinte absente ou différente produit `unknown`. La CI d'intégration télécharge les binaires amont, vérifie leurs empreintes, exécute une dérivation réelle et vérifie l'acceptation ainsi que le refus d'un certificat falsifié.
+Les exécutables Linux x86_64 du moteur et de `oo-cert` sont épinglés par les empreintes SHA-256 de la release amont v2.1.0. L'artefact `oo-cert` v2.1.0 est limité à Linux ; les autres plateformes exigent un vérificateur obtenu/construit séparément, des surcharges explicites d'empreinte et leur propre validation réelle. Configurer `OPEN_ONTOLOGIES` et `OO_CERT` pour indiquer leurs chemins ; une empreinte absente ou différente produit `unknown`. La CI d'intégration télécharge les binaires amont, vérifie leurs empreintes, exécute une dérivation réelle et vérifie l'acceptation ainsi que le refus d'un certificat falsifié.
 
 Un résultat `pass` signifie uniquement que le vérificateur indépendant a accepté les dérivations dans la portée déclarée. Il ne valide ni la vérité des triplets assertés, ni l'autorité des correspondances sémantiques, ni une décision de gouvernance. Voir [Architecture 0040](../docs/architecture/0040-open-ontologies-reasoning-adapter.fr.md).
 

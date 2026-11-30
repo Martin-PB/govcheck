@@ -46,6 +46,25 @@ class CandidateExecutionRequestTests(unittest.TestCase):
         report=MODULE.audit(r)
         self.assertIn("profile-downgrade",{x["code"] for x in report["findings"]})
 
+    def test_malformed_profile_types_fail_closed_without_crashing(self):
+        for value in ([], {}, True, None):
+            with self.subTest(field="requestedProfile", value=value):
+                r=valid_p2();r["requestedProfile"]=value
+                report=MODULE.audit(r)
+                self.assertEqual(report["status"],"invalid")
+                self.assertIn("profile-unknown",{x["code"] for x in report["findings"]})
+                self.assertFalse(report["executionPerformed"])
+            with self.subTest(field="effectiveProfile", value=value):
+                r=valid_p2();r["effectiveProfile"]=value
+                report=MODULE.audit(r)
+                self.assertEqual(report["status"],"invalid")
+                self.assertIn("profile-unknown",{x["code"] for x in report["findings"]})
+                self.assertFalse(report["executionPerformed"])
+
+    def test_boolean_scratch_limit_is_not_accepted_as_positive_integer(self):
+        r=valid_p2();r["filesystem"]["writableScratch"]["sizeLimitBytes"]=True
+        self.assertIn("scratch-unbounded",{x["code"] for x in MODULE.audit(r)["findings"]})
+
     def test_candidate_secrets_are_rejected(self):
         r=valid_p2();r["secretExposure"]="forge-token"
         self.assertIn("secret-exposure",{x["code"] for x in MODULE.audit(r)["findings"]})

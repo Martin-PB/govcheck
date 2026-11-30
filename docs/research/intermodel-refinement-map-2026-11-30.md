@@ -96,3 +96,11 @@ This map does not prove that the existing models compose, that an adapter is imp
 - [Abstract inter-model contract](intermodel-assurance-authority-contract-2026-11-30.md)
 - [Metamodel semantic coverage audit](metamodel-semantic-coverage-audit.md)
 - [R-269 — Refinement mappings and simulation](../references.md#r-269)
+
+## 10. Executable adapter slice (candidate)
+
+`formal/tla/GovCheckIntermodelAdapter.tla` and its finite configuration now check a typed bridge-state contract: the exact subject, assurance subject/status, authority principal/revision, governance revision, unique decision ID, and the decision snapshots bound into acceptance and application.
+
+The adapter explicitly keeps authority revision and governance revision as separate domains, consumes decision IDs once within the bounded instance, and invalidates authorization/acceptance/application when the subject, authority, governance revision, assurance result, or decision is changed. The TLC workflow checks type correctness, decision binding, acceptance/application soundness, unresolved-assurance blocking, and append-only history.
+
+**Scope limit:** this is an executable adapter contract, not yet a composition of the repository's Lifecycle, Assurance, Authority and GovernanceApplicability modules. It does not show that the concrete source models emit these typed values, nor that their transition systems simulate this adapter. In particular, governance publication position and lifecycle terminal outcomes remain unresolved RM-4/RM-6/RM-7 obligations. No general refinement theorem or policy adoption is claimed.

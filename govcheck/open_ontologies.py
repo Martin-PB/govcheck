@@ -67,7 +67,7 @@ def evaluate(source: Path, *, engine: str, checker: str, profile: str = "owl-rl"
              expected_checker_sha256: str = CHECKER_SHA256) -> dict:
     source = source.resolve()
     report = {
-        "schema": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1",
+        "schema": "urn:govcheck:schema:open-ontologies-evaluation:v1",
         "engine": {"id": "https://github.com/fabio-rovai/open-ontologies",
                    "expected_version": expected_version, "expected_binary_sha256": expected_engine_sha256, "binary": engine,
                    "binary_sha256": binary_digest(engine)},

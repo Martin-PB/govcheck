@@ -28,14 +28,34 @@ def binary_digest(command: str):
     except OSError:
         return None
 
-def parse_scope(path: Path) -> dict[str, str]:
-    scope = {}
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            parts = line.split("\t")
-            if len(parts) == 2 and parts[0] != "oo-scope/1":
-                scope[parts[0]] = parts[1]
-    return scope
+def parse_scope(path: Path) -> tuple[dict[str, str], list[str], list[tuple[str, str]]]:
+    if not path.is_file():
+        raise ValueError("scope.tsv is missing")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != "oo-scope/1":
+        raise ValueError("scope.tsv has an unknown or missing format header")
+    scope: dict[str, str] = {}
+    graphs: list[str] = []
+    excluded: list[tuple[str, str]] = []
+    for line in lines[1:]:
+        parts = line.split("\\t")
+        if len(parts) == 2 and parts[0] == "graph":
+            graphs.append(parts[1])
+            continue
+        if len(parts) == 3 and parts[0] == "excluded":
+            excluded.append((parts[1], parts[2]))
+            continue
+        if len(parts) != 2 or not parts[0]:
+            raise ValueError("scope.tsv contains a malformed record")
+        key, value = parts
+        if key in scope:
+            raise ValueError(f"scope.tsv repeats the {key!r} field")
+        scope[key] = value
+    if "complete" not in scope or "selector" not in scope:
+        raise ValueError("scope.tsv omits required complete/selector fields")
+    if not graphs:
+        raise ValueError("scope.tsv does not identify any graph read")
+    return scope, graphs, excluded
 
 def run(command, *, stdin=None):
     return subprocess.run(command, input=stdin, text=True, capture_output=True,
@@ -99,12 +119,17 @@ def evaluate(source: Path, *, engine: str, checker: str, profile: str = "owl-rl"
             if reasoning.returncode:
                 report["error"] = "reasoning engine failed"; return report
             scope_file = cert_dir / "scope.tsv"
-            scope = parse_scope(scope_file)
+            try:
+                scope, graphs, excluded = parse_scope(scope_file)
+            except (OSError, ValueError) as exc:
+                report["scope"] = {"status": "incomplete_or_unstated"}
+                report["error"] = f"malformed or incomplete certificate scope: {exc}"
+                return report
             report["scope"] = {
                 "status": "complete" if scope.get("complete", "").lower() == "true" else "incomplete_or_unstated",
                 "selector": scope.get("selector"),
-                "graphs": [line.split("\t", 1)[1] for line in scope_file.read_text(encoding="utf-8").splitlines()
-                           if line.startswith("graph\t")] if scope_file.is_file() else []
+                "graphs": graphs,
+                "excluded": [{"graph": graph, "reason": reason} for graph, reason in excluded]
             }
             asserted, derivations = cert_dir / "asserted.tsv", cert_dir / "derivations.tsv"
             if not asserted.is_file() or not derivations.is_file():

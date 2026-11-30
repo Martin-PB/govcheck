@@ -59,3 +59,5 @@ Architecture records are proposals/design records unless stated otherwise. They 
 ## Intent reconciliation
 
 The [intent impact analysis](../intent-impact-analysis.md) ([French](../intent-impact-analysis.fr.md)) maps the expanded product direction to existing architecture/specification records and identifies the remaining repository-wide audit. It is a working analysis, not an adoption event.
+
+- [0040 — Open Ontologies reasoning-engine adapter](0040-open-ontologies-reasoning-adapter.md) · [Français](0040-open-ontologies-reasoning-adapter.fr.md)

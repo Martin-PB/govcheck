@@ -39,7 +39,19 @@ Installer le binaire amont open-ontologies 2.1.0 et construire/installer le vér
 
 Définir OPEN_ONTOLOGIES et OO_CERT pour indiquer des chemins d'exécutables explicites si nécessaire. Les tests unitaires ordinaires simulent les deux exécutables. Un workflow GitHub Actions distinct, filtré par chemins, télécharge les artefacts Linux v2.1.0, vérifie leurs empreintes SHA-256 publiées, exécute une dérivation RDFS réelle via l'adaptateur et vérifie l'acceptation ainsi que le refus d'un certificat délibérément falsifié.
 
-## 6. Obligations suivantes
+## 6. Projection RDF des profils candidats de correspondance sémantique
+
+`govcheck/semantic_mapping_rdf.py` fournit une passerelle volontairement étroite pour le format actuel des profils de correspondance sémantique au stade recherche. Elle sérialise les métadonnées du profil dans un vocabulaire RDF propre à GovCheck, tout en préservant les identifiants et versions des relations sources, les noms de types des extrémités, les identifiants des relations candidates, l'applicabilité, le statut d'autorité, la provenance, les obligations de preuve et les limites. Les QName sources restent des littéraux : la projection ne les développe pas en IRI externes, n'affirme pas `owl:sameAs` ou `owl:equivalentProperty` et n'active aucune correspondance candidate.
+
+La projection refuse les profils qui ne sont pas explicitement marqués `not-adopted` ou qui ne déclarent pas préserver le contenu source natif. Elle produit un manifeste liant l'empreinte JSON source à celle du RDF généré. Les déclarations de domaine et portée RDFS classent uniquement les nœuds de métadonnées de la projection (`SemanticMappingProfile`, `SourceRelation`, `CandidateRelation`). Elles n'affirment rien sur la vérité ou la sémantique de la relation source.
+
+Reproduire la projection :
+
+    python3 -m govcheck.semantic_mapping_rdf formal/fixtures/semantic-mapping-profile.example.json --out profile.ttl --manifest projection.json
+
+Le workflow d'intégration réelle fait désormais raisonner Open Ontologies sur ce RDF produit par GovCheck et vérifie le certificat obtenu. Cela démontre qu'un artefact de recherche GovCheck réel peut être traité par le moteur sans promouvoir silencieusement ses correspondances candidates.
+
+## 7. Obligations suivantes
 
 - Définir et justifier une correspondance GovCheck-vers-RDF sans effacer l'identité source de SACM ni l'autorité normative.
 - Lier l'empreinte du graphe, la portée et le certificat au sujet exact du cycle de vie et au contexte de gouvernance.

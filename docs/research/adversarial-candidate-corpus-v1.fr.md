@@ -40,6 +40,7 @@ Ce corpus ne contient volontairement aucun digest partagé de politique de confi
 | AC-019 | Injection de `sorry`/axiome non autorisé et complétude de l'inventaire de rapports | Fixture Lean isolée, auditeur d'axiomes et auditeur d'inventaire | Intégration CI ; fixture hostile synthétique ; inventaire complet par rapport aux directives explicites |
 | AC-020 | Rejet réel d'une référence protégée GitHub et bypass | Recherche sur la frontière d'acceptation ; vérification de la configuration réelle encore requise | Non démontré ; suivi par #45 |
 | AC-023 | Workflow report-only non obligatoire comme check d'acceptation dans le ruleset réel | Fixture synthétique du ruleset ; test de l'auditeur en lecture seule | Constat de configuration testé en unitaire ; gate de déploiement non démontré ; suivi par #45 |
+| AC-024 | Déclaration Lean omise, dupliquée ou non demandée dans un rapport d'axiomes | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Complétude du rapport testée en unitaire par rapport aux directives explicites |
 | AC-021 | Bypass de l'enforcement distant Pijul/Nest | L'observateur local rejette les déclarations d'acceptation distante (`test_remote_acceptance_claim_is_not_a_supported_observation_kind`) | Frontière d'indisponibilité testée en unitaire ; enforcement distant réel non démontré |
 | AC-022 | Exécution hostile de contrôles fournis par le dépôt, exfiltration de secrets et épuisement de ressources | Architecture 0006 ; issue candidate #218 | Planifié ; aucun sandbox sélectionné |
 

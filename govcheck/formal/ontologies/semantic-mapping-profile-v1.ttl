@@ -1,0 +1,25 @@
+@prefix gc: <urn:govcheck:vocab:semantic-mapping-profile#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# GovCheck descriptive projection vocabulary v1.
+# This vocabulary types metadata nodes only. It does not define equivalence
+# between source-native relations and GovCheck's candidate relation families.
+
+gc:SemanticMappingProfile
+    rdfs:label "Semantic mapping profile" ;
+    rdfs:comment "A versioned, explicitly non-operative record describing a source relation and a candidate correspondence." .
+
+gc:SourceRelation
+    rdfs:label "Source-native relation descriptor" ;
+    rdfs:comment "Metadata about a relation in an identified external source standard and version." .
+
+gc:CandidateRelation
+    rdfs:label "Candidate GovCheck relation descriptor" ;
+    rdfs:comment "A proposed GovCheck relation identifier and classification; not an adopted relation." .
+
+gc:profileId rdfs:domain gc:SemanticMappingProfile ; rdfs:range xsd:string .
+gc:sourceRelationId rdfs:domain gc:SourceRelation ; rdfs:range xsd:string .
+gc:candidateRelationId rdfs:domain gc:CandidateRelation ; rdfs:range xsd:string .
+gc:sourceRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:SourceRelation .
+gc:candidateRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:CandidateRelation .

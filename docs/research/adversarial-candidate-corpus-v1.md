@@ -56,7 +56,7 @@ The machine-readable manifest is the source of the case IDs and exact evidence p
 
 ## 5. Next increments
 
-- Extend AC-019 to cover transitive dependency and complete production-declaration inventory coverage; the current negative fixture only checks two deliberately injected dependency classes. Expand AC-017 only for workflow-tampering paths not covered by the routing audit.
+- AC-019 now checks report completeness against explicit `#print axioms` directives in the selected report sources. Automatic discovery of all production/imported declarations and full transitive dependency coverage remain open; they are distinct from completeness of the captured report. Expand AC-017 only for workflow-tampering paths not covered by the routing audit.
 - Extend the corpus with the specific attack paths and trust assumptions from Architecture 0006.
 - Bind any new test report to the corpus revision, test/tool version, exact candidate/base, applicable policy and verifier identity.
 - Add a real forge-boundary experiment only when its required configuration and test environment are explicitly authorized and available.

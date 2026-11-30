@@ -1,7 +1,7 @@
 # Adversarial candidate corpus — version 1.7.0
 
-**Status:** version 1.6.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
-**Snapshot:** corpus v1.7.0 audited against source revision `0ed3fc377898127c0713205579d170d78617bf2e`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
+**Status:** version 1.7.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
+**Snapshot:** corpus v1.7.0 audited against source revision `1694ee70aa20709b6398403134b9fe9601ee286b`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
 **Parent:** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **French:** [Corpus de candidats adversariaux](adversarial-candidate-corpus-v1.fr.md).  
 **Machine-readable manifest:** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -52,7 +52,7 @@ The machine-readable manifest is the source of the case IDs and exact evidence p
 2. **No synthesized independent reviewer.** Test keys and fixture principals do not establish an independent human reviewer.
 3. **No general Pijul enforcement.** A local hook is not a mandatory remote acceptance boundary.
 4. **No arbitrary project-code sandbox.** Execution isolation, secret minimization and resource budgets remain candidate work in #218.
-5. **Partial AC-018 coverage only.** Synthetic tests now reject stale model/config/workflow/report inputs. The unsigned manifest does not authenticate the hosted run or bind governance revision/evaluator identity; AC-019's Lean `sorry`/axiom injection remains planned.
+5. **Partial AC-018 coverage only.** Synthetic tests now reject stale model/config/workflow/report inputs. The unsigned manifest does not authenticate the hosted run or bind governance revision/evaluator identity; AC-019's Lean `sorry`/axiom injection is integration-tested in the pinned workflow; broader automatic declaration discovery and full transitive dependency coverage remain open as described below.
 
 ## 5. Next increments
 

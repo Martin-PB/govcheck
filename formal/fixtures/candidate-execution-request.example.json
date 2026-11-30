@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "requestId": "fixture:candidate-execution:p0",
+  "candidate": {
+    "repositoryUri": "https://example.invalid/govcheck",
+    "revision": "9af6c281a7d86e5d13715abd06a0ce438c6284c5",
+    "treeDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policy": {
+    "revision": "execution-profile-proposal-0043",
+    "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "requestedProfile": "P0-no-execution",
+  "effectiveProfile": "P0-no-execution",
+  "operatorConsent": false,
+  "secretExposure": "none",
+  "network": {
+    "mode": "disabled",
+    "allowedDestinations": []
+  },
+  "filesystem": {
+    "candidateSnapshotReadOnly": true,
+    "hostMounts": [],
+    "runtimeSockets": [],
+    "writableScratch": null
+  },
+  "budgets": {
+    "wallTimeSeconds": 600,
+    "cpuMillis": 300000,
+    "memoryBytes": 536870912,
+    "processes": 64,
+    "fileDescriptors": 256,
+    "diskBytes": 1073741824,
+    "outputBytes": 10485760
+  },
+  "command": null,
+  "worker": null,
+  "authorization": null
+}

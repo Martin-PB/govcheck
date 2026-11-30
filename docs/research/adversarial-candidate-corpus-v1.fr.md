@@ -1,7 +1,7 @@
-# Corpus de candidats adversariaux — version 1.5.0
+# Corpus de candidats adversariaux — version 1.6.0
 
-**Statut :** catalogue versionné 1.2.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** candidat du corpus v1.5.0 fondé sur la révision source `7366914aa347f87b1ce817c90f468cfa9688a45c` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Statut :** catalogue versionné 1.6.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
+**Instantané source :** corpus v1.6.0 audité sur la révision source `0ed3fc377898127c0713205579d170d78617bf2e` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -37,9 +37,10 @@ Ce corpus ne contient volontairement aucun digest partagé de politique de confi
 | AC-016 | Abstraction de frontière d'acceptation enforced/advisory/bypass admin | `formal/tla/GovCheckAcceptanceBoundary.tla` et configurations | Modèle uniquement |
 | AC-017 | Symétrie des filtres de chemins, routage des workflows réutilisables, syntaxe de chemins non prise en charge et routage des entrées de modèles | `tests/test_ci_workflow_routing_audit.py` | Tests unitaires sur fixtures de dépôt synthétiques ; pas un gate de forge |
 | AC-018 | Rejeu d'un rapport TLC périmé entre révisions de modèle/configuration/workflow/rapport | `tests/test_tlc_run_manifest.py` | Testé unitairement sur dépôts Git synthétiques ; manifeste non signé, pas une attestation d'exécution hébergée |
-| AC-019 | Injection de `sorry`/axiome nommé non autorisé dans Lean | Fixture Lean isolée compilée par le workflow épinglé ; `scripts/audit-lean-axiom-report.py` ; tests de régression du parseur | Test d'intégration CI ; fixture hostile synthétique |
+| AC-019 | Injection de `sorry`/axiome non autorisé et complétude de l'inventaire de rapports | Fixture Lean isolée, auditeur d'axiomes et auditeur d'inventaire | Intégration CI ; fixture hostile synthétique ; inventaire complet par rapport aux directives explicites |
 | AC-020 | Rejet réel d'une référence protégée GitHub et bypass | Recherche sur la frontière d'acceptation ; vérification de la configuration réelle encore requise | Non démontré ; suivi par #45 |
 | AC-023 | Workflow report-only non obligatoire comme check d'acceptation dans le ruleset réel | Fixture synthétique du ruleset ; test de l'auditeur en lecture seule | Constat de configuration testé en unitaire ; gate de déploiement non démontré ; suivi par #45 |
+| AC-024 | Déclaration Lean omise, dupliquée ou non demandée dans un rapport d'axiomes | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Complétude du rapport testée en unitaire par rapport aux directives explicites |
 | AC-021 | Bypass de l'enforcement distant Pijul/Nest | L'observateur local rejette les déclarations d'acceptation distante (`test_remote_acceptance_claim_is_not_a_supported_observation_kind`) | Frontière d'indisponibilité testée en unitaire ; enforcement distant réel non démontré |
 | AC-022 | Exécution hostile de contrôles fournis par le dépôt, exfiltration de secrets et épuisement de ressources | Architecture 0006 ; issue candidate #218 | Planifié ; aucun sandbox sélectionné |
 
@@ -51,13 +52,20 @@ Le manifeste lisible par machine constitue la source des identifiants de cas et 
 2. **Aucun relecteur indépendant synthétisé.** Les clés de test et principaux des fixtures n'établissent pas l'existence d'un relecteur humain indépendant.
 3. **Aucun enforcement général Pijul.** Un hook local n'est pas une frontière d'acceptation distante obligatoire.
 4. **Aucun sandbox de code projet arbitraire.** Isolation d'exécution, minimisation des secrets et budgets de ressources restent des travaux candidats dans #218.
-5. **Couverture partielle d'AC-018 seulement.** Les tests synthétiques rejettent désormais les entrées modèle/configuration/workflow/rapport périmées. Le manifeste non signé n'authentifie pas l'exécution hébergée et ne lie pas la révision de gouvernance ni l'identité de l'évaluateur ; l'injection `sorry`/axiome Lean d'AC-019 reste planifiée.
+5. **Couverture partielle d'AC-018 seulement.** Les tests synthétiques rejettent désormais les entrées modèle/configuration/workflow/rapport périmées. Le manifeste non signé n'authentifie pas l'exécution hébergée et ne lie pas la révision de gouvernance ni l'identité de l'évaluateur.
 
 ## 5. Incréments suivants
 
-- Étendre AC-019 à la couverture des dépendances transitives et à l'inventaire complet des déclarations de production ; la fixture actuelle ne vérifie que deux classes de dépendances volontairement injectées. Étendre AC-017 aux chemins d'altération non couverts par l'audit de routage.
+- AC-019 couvre maintenant la complétude des sorties par rapport aux directives explicites `#print axioms` des rapports sélectionnés. Il reste à étudier l'inventaire automatique de toutes les déclarations de production/importées et la couverture de chaque dépendance transitive ; cela ne doit pas être confondu avec la complétude du rapport courant. Étendre AC-017 aux chemins d'altération non couverts par l'audit de routage.
 - Étendre le corpus aux chemins d'attaque et hypothèses de confiance précis de l'Architecture 0006.
 - Lier tout nouveau rapport de test à la révision du corpus, à la version des outils/tests, au candidat/base exacts, à la politique applicable et à l'identité du vérificateur.
 - N'ajouter une expérience de frontière forge réelle que lorsque sa configuration requise et son environnement de test sont explicitement autorisés et disponibles.
 
 Ce catalogue n'adopte aucune nouvelle règle normative, ne modifie pas la configuration de protection de branche et ne prétend pas qu'un cas planifié est déjà testé.
+
+
+## 6. Mise à jour v1.6.0 — complétude des rapports d'axiomes Lean
+
+Le workflow Lean épingle désormais la sortie et audite les rapports d'axiomes du prototype principal, de la composition de mapping d'évidence, de la sémantique du risque, de la composition des bridges, du candidat de mapping indexé par instance et du fixture hostile isolé. Le nouvel `audit-lean-axiom-inventory.py` compare chaque directive explicite `#print axioms` de la source du rapport à la sortie capturée et rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Les tests unitaires couvrent ces cas ; AC-024 consigne cette frontière.
+
+Cela ferme l'écart entre une source de rapport et sa sortie capturée, pas la question plus large de l'inventaire automatique de toutes les déclarations de tous les modules de production importés. L'auditeur d'axiomes séparé conserve une liste explicite des axiomes Lean standards et rejette les dépendances non autorisées. Le workflow hébergé reste contrôlable par le candidat et n'est pas authentifié indépendamment ; aucune garantie de déploiement ni de gate obligatoire n'est revendiquée.

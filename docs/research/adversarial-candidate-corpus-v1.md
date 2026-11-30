@@ -1,7 +1,7 @@
-# Adversarial candidate corpus — version 1.5.0
+# Adversarial candidate corpus — version 1.6.0
 
-**Status:** version 1.5.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
-**Snapshot:** corpus v1.5.0 candidate based on source revision `c4c2c5c86ab885637d101bcf47e0abdd2c6794a7`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
+**Status:** version 1.6.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
+**Snapshot:** corpus v1.6.0 audited against source revision `0ed3fc377898127c0713205579d170d78617bf2e`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
 **Parent:** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **French:** [Corpus de candidats adversariaux](adversarial-candidate-corpus-v1.fr.md).  
 **Machine-readable manifest:** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -37,9 +37,10 @@ There is deliberately no shared production trust-policy digest in this corpus. E
 | AC-016 | Enforced/advisory/admin-bypass acceptance-boundary abstraction | `formal/tla/GovCheckAcceptanceBoundary.tla` and configurations | Model-only |
 | AC-017 | Workflow path-filter symmetry, reusable-workflow routing, unsupported path syntax and model-input routing | `tests/test_ci_workflow_routing_audit.py` | Unit-tested on synthetic repository fixtures; not a forge gate |
 | AC-018 | Stale TLC report replay across model/config/workflow/report revisions | `tests/test_tlc_run_manifest.py` | Unit-tested on synthetic Git repositories; unsigned manifest, not hosted-run attestation |
-| AC-019 | Lean `sorry`/unapproved-axiom injection | Isolated Lean fixture compiled by the pinned workflow; `scripts/audit-lean-axiom-report.py`; parser regression tests | Integration-tested in CI; synthetic hostile fixture |
+| AC-019 | Lean `sorry`/unapproved-axiom injection and explicit report inventory completeness | Isolated Lean fixture, axiom report auditor and report-inventory auditor/tests | Integration-tested in CI; synthetic hostile fixture; inventory complete relative to explicit directives |
 | AC-020 | Real GitHub protected-ref rejection and bypass | Acceptance-boundary research and live configuration still need verification | Not demonstrated; tracked by #45 |
 | AC-023 | Report-only workflow is not a mandatory acceptance check under the live ruleset | Synthetic live-shape ruleset fixture; read-only audit test | Unit-tested configuration finding; deployment gate not demonstrated; tracked by #45 |
+| AC-024 | Omitted, duplicate or unrequested Lean axiom-report declaration | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Unit-tested report completeness relative to explicit directives |
 | AC-021 | Pijul remote/Nest enforcement bypass | Local observer rejects remote-acceptance claims (`test_remote_acceptance_claim_is_not_a_supported_observation_kind`) | Unit-tested unsupported boundary; actual remote enforcement not demonstrated |
 | AC-022 | Malicious repository-controlled check execution, secret exfiltration and resource exhaustion | Architecture 0006; candidate issue #218 | Planned; no sandbox selected |
 
@@ -55,9 +56,16 @@ The machine-readable manifest is the source of the case IDs and exact evidence p
 
 ## 5. Next increments
 
-- Extend AC-019 to cover transitive dependency and complete production-declaration inventory coverage; the current negative fixture only checks two deliberately injected dependency classes. Expand AC-017 only for workflow-tampering paths not covered by the routing audit.
+- AC-019 now checks report completeness against explicit `#print axioms` directives in the selected report sources. Automatic discovery of all production/imported declarations and full transitive dependency coverage remain open; they are distinct from completeness of the captured report. Expand AC-017 only for workflow-tampering paths not covered by the routing audit.
 - Extend the corpus with the specific attack paths and trust assumptions from Architecture 0006.
 - Bind any new test report to the corpus revision, test/tool version, exact candidate/base, applicable policy and verifier identity.
 - Add a real forge-boundary experiment only when its required configuration and test environment are explicitly authorized and available.
 
 This catalogue does not adopt a new normative rule, modify the branch-protection configuration or claim that a planned case is already tested.
+
+
+## 6. Version 1.6.0 update — Lean axiom report completeness
+
+The pinned Lean workflow now captures and audits the output of the main prototype, evidence-mapping composition, risk-semantics and bridge-composition axiom reports, as well as the instance-indexed mapping candidate report and the isolated hostile proof fixture. The new `audit-lean-axiom-inventory.py` compares every explicit `#print axioms` directive in each report source with the captured output and rejects missing, ambiguous, duplicate or unrequested declarations. Unit tests cover each failure mode; AC-024 records this boundary.
+
+This closes the gap between a report source and its captured report, not the broader question of automatic inventory of every declaration in every imported production module. The separate axiom auditor still uses an explicit allow-list for standard Lean axioms and rejects unapproved dependencies. The hosted workflow remains candidate-controlled and is not independently authenticated; no deployment or mandatory forge gate is claimed.

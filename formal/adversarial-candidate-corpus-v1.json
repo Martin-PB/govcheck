@@ -1,9 +1,9 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.5.0",
+  "corpusVersion": "1.6.0",
   "schemaVersion": 1,
-  "sourceRevision": "c4c2c5c86ab885637d101bcf47e0abdd2c6794a7",
-  "recordedOn": "2026-11-29",
+  "sourceRevision": "0ed3fc377898127c0713205579d170d78617bf2e",
+  "recordedOn": "2026-11-30",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
     "rule": "Every executed test must bind its decision to the exact candidate and base/policy context generated or declared by that test.",
@@ -317,10 +317,15 @@
         "formal/lean/GovCheckCoherence/Reproductions/ForbiddenProofArtifact.lean",
         "scripts/audit-lean-axiom-report.py",
         "tests/test_lean_axiom_report.py::test_sorry_axiom_is_rejected",
-        "tests/test_lean_axiom_report.py::test_unapproved_named_axiom_is_rejected"
+        "tests/test_lean_axiom_report.py::test_unapproved_named_axiom_is_rejected",
+        "tests/test_lean_axiom_inventory.py::test_inventory_requires_every_reported_declaration",
+        "tests/test_lean_axiom_inventory.py::test_missing_report_declaration_is_rejected",
+        "tests/test_lean_axiom_inventory.py::test_duplicate_report_declaration_is_rejected",
+        "tests/test_lean_axiom_inventory.py::test_unrequested_report_declaration_is_rejected",
+        "scripts/audit-lean-axiom-inventory.py"
       ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "The workflow tests two deliberately injected dependency classes in an isolated fixture. It does not prove that every production theorem or transitive dependency is audited at every revision, authenticate the hosted workflow, or replace trusted-base analysis."
+      "limitation": "The inventory requires every explicit #print axioms directive in the audited report source and rejects missing/duplicate/unrequested output. It does not discover every declaration in all imported modules, authenticate the hosted workflow, or replace trusted-base analysis."
     },
     {
       "id": "AC-020",
@@ -380,6 +385,23 @@
       ],
       "deploymentStatus": "not-demonstrated",
       "limitation": "This is a synthetic unit test of configuration diagnosis. It does not attempt a protected-ref update, prove that GitHub rejects an unaccepted candidate, inspect classic branch protection (API access is unavailable), or authenticate the hosted workflow. Live ruleset observations are recorded separately in issue #45."
+    },
+    {
+      "id": "AC-024",
+      "category": "proof-report-completeness",
+      "attack": "Omit, duplicate or inject an unrequested declaration in the captured Lean #print axioms report.",
+      "expectedOutcome": "reject-incomplete-or-tampered-report",
+      "coverageStatus": "tested-unit",
+      "candidateBinding": "The inventory source is the exact Lean report file in the checked-out source revision; the test mutates only the captured output.",
+      "basePolicyBinding": "Expected declaration names are extracted from explicit #print axioms directives; each must match exactly one report entry.",
+      "evidence": [
+        "scripts/audit-lean-axiom-inventory.py",
+        "tests/test_lean_axiom_inventory.py::test_missing_report_declaration_is_rejected",
+        "tests/test_lean_axiom_inventory.py::test_duplicate_report_declaration_is_rejected",
+        "tests/test_lean_axiom_inventory.py::test_unrequested_report_declaration_is_rejected"
+      ],
+      "deploymentStatus": "not-demonstrated",
+      "limitation": "Completeness is relative to explicit report directives, not automatic discovery of every production declaration or authentication of the CI run."
     }
   ]
 }

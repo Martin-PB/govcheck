@@ -75,6 +75,8 @@ class AdapterTests(unittest.TestCase):
         scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "graph"):
             parse_scope(scope_file)
+        scope_file.write_text("oo-scope/1\\nselector\\twhole-store\\ncomplete\\ttrue\\ndefault_graph\\ttrue\\n", encoding="utf-8")
+        self.assertEqual(parse_scope(scope_file)[0]["default_graph"], "true")
 
     def test_engine_digest_mismatch_is_unknown(self):
         with patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake"), patch(

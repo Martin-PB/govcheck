@@ -38,7 +38,7 @@ def parse_scope(path: Path) -> tuple[dict[str, str], list[str], list[tuple[str, 
     graphs: list[str] = []
     excluded: list[tuple[str, str]] = []
     for line in lines[1:]:
-        parts = line.split("\\t")
+        parts = line.split("\t")
         if len(parts) == 2 and parts[0] == "graph":
             graphs.append(parts[1])
             continue

@@ -249,6 +249,7 @@ TypeOK ==
 DecisionBinding ==
   decisionStatus = "Authorized" =>
     /\ decisionId \in DecisionIds
+    /\ decisionId \in usedDecisionIds
     /\ decisionSubject = subject
     /\ decisionPrincipal = authorityPrincipal
     /\ decisionAuthorityRevision = authorityRevision

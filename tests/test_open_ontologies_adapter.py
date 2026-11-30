@@ -47,7 +47,7 @@ class AdapterTests(unittest.TestCase):
                 return CompletedProcess(cmd, 0, "reasoned", "")
             return CompletedProcess(cmd, 0, '{"ok":true,"theorem":"OOCert.certificate_sound"}', "")
         mocked.side_effect = fake
-        result = evaluate(self.source, engine="fake", checker="fake")
+        result = self.evaluate_with_pinned_test_binaries()
         self.assertEqual(result["result"], "pass")
         self.assertEqual(result["certificate"]["status"], "certificate_accepted")
     @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")

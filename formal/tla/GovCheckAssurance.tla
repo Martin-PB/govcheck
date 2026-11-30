@@ -68,22 +68,27 @@ EvidenceMethod ==
   [e \in Evidence |->
      IF e = RootEvidence THEN "model-checking" ELSE "empirical-execution"]
 
-MethodClaimKinds ==
-  [ "empirical-execution" |-> {"implementation-property"},
-    "model-checking" |-> {"model-property"},
-    "program-verification" |->
-      {"model-property", "formal-theorem", "implementation-property"},
-    "theorem-proving" |->
-      {"model-property", "formal-theorem", "implementation-property"},
-    "implementation-conformance" |-> {"conformance"},
-    "normative-fidelity" |-> {"normative-fidelity"},
-    "acceptance" |-> {"acceptance-decision"} ]
+MethodClaimKinds(method) ==
+  CASE method = "empirical-execution" -> {"implementation-property"}
+    [] method = "model-checking" -> {"model-property"}
+    [] method = "program-verification" ->
+         {"model-property", "formal-theorem", "implementation-property"}
+    [] method = "theorem-proving" ->
+         {"model-property", "formal-theorem", "implementation-property"}
+    [] method = "implementation-conformance" -> {"conformance"}
+    [] method = "normative-fidelity" -> {"normative-fidelity"}
+    [] method = "acceptance" -> {"acceptance-decision"}
+    [] OTHER -> {}
 
 MethodClaimAdmissibility ==
-  /\ \A e \in Evidence : EvidenceMethod[e] \in DOMAIN MethodClaimKinds
+  /\ \A e \in Evidence :
+       EvidenceMethod[e] \in
+         {"empirical-execution", "model-checking", "program-verification",
+          "theorem-proving", "implementation-conformance",
+          "normative-fidelity", "acceptance"}
   /\ \A c \in Claims :
        \A e \in ClaimEvidence[c] :
-         ClaimKind[c] \in MethodClaimKinds[EvidenceMethod[e]]
+         ClaimKind[c] \in MethodClaimKinds(EvidenceMethod[e])
 
 EvidenceDependencies ==
   [e \in Evidence |->

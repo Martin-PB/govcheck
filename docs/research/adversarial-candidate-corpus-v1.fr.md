@@ -1,7 +1,7 @@
-# Corpus de candidats adversariaux — version 1.6.0
+# Corpus de candidats adversariaux — version 1.7.0
 
 **Statut :** catalogue versionné 1.6.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** corpus v1.6.0 audité sur la révision source `0ed3fc377898127c0713205579d170d78617bf2e` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Instantané source :** corpus v1.7.0 audité sur la révision source `0ed3fc377898127c0713205579d170d78617bf2e` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -69,3 +69,10 @@ Ce catalogue n'adopte aucune nouvelle règle normative, ne modifie pas la config
 Le workflow Lean épingle désormais la sortie et audite les rapports d'axiomes du prototype principal, de la composition de mapping d'évidence, de la sémantique du risque, de la composition des bridges, du candidat de mapping indexé par instance et du fixture hostile isolé. Le nouvel `audit-lean-axiom-inventory.py` compare chaque directive explicite `#print axioms` de la source du rapport à la sortie capturée et rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Les tests unitaires couvrent ces cas ; AC-024 consigne cette frontière.
 
 Cela ferme l'écart entre une source de rapport et sa sortie capturée, pas la question plus large de l'inventaire automatique de toutes les déclarations de tous les modules de production importés. L'auditeur d'axiomes séparé conserve une liste explicite des axiomes Lean standards et rejette les dépendances non autorisées. Le workflow hébergé reste contrôlable par le candidat et n'est pas authentifié indépendamment ; aucune garantie de déploiement ni de gate obligatoire n'est revendiquée.
+
+
+## 7. Mise à jour v1.7.0 — contrat d'enveloppe AC-022
+
+AC-022 dispose désormais d'une couverture unitaire pour l'enveloppe déclarative d'exécution proposée : [schéma](../formal/schemas/candidate-execution-request.schema.json), fixture P0 sans exécution et [auditeur sémantique](../../scripts/audit-candidate-execution-request.py). Les tests rejettent exposition de secrets, destinations réseau non restreintes, montages/sockets hôte, budgets manquants, downgrade silencieux, worker P2 non éphémère et commande attachée à P0. Une enveloppe P2 synthétique est acceptée comme **forme de requête valide seulement** ; l'auditeur retourne explicitement `executionPerformed=false` et `executionAuthorizedByAuditor=false`.
+
+AC-022 passe de planned à `tested-unit`, pas à sandbox-tested. Aucun code hostile n'est exécuté, aucun backend n'est choisi et le déploiement reste `not-demonstrated`. L'architecture 0043 reste proposée et l'issue #218 reste ouverte pour l'adoption de l'autorité/profil et les tests de confinement propres à une plateforme.

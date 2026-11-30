@@ -13,6 +13,7 @@ ASSUME Subjects # {}
 ASSUME Principals # {}
 ASSUME AuthorityRevisions # {}
 ASSUME GovernanceRevisions # {}
+ASSUME AuthorityRevisions \cap GovernanceRevisions = {}
 ASSUME DecisionIds # {}
 ASSUME NoSubject \notin Subjects
 ASSUME NoPrincipal \notin Principals
@@ -245,6 +246,8 @@ TypeOK ==
   /\ phase \in Phases
   /\ history \in Seq(STRING)
   /\ Len(history) \in 1..HistoryLimit
+
+RevisionDomainsDisjoint == AuthorityRevisions \cap GovernanceRevisions = {}
 
 DecisionBinding ==
   decisionStatus = "Authorized" =>

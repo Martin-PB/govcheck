@@ -3,7 +3,10 @@ name: Open Ontologies live integration
 on:
   pull_request:
     paths:
-      - "govcheck/open_ontologies.py"\n      - "govcheck/semantic_mapping_rdf.py"\n      - "formal/fixtures/semantic-mapping-profile.example.json"\n      - "tests/test_semantic_mapping_rdf.py"
+      - "govcheck/open_ontologies.py"
+      - "govcheck/semantic_mapping_rdf.py"
+      - "formal/fixtures/semantic-mapping-profile.example.json"
+      - "tests/test_semantic_mapping_rdf.py"
       - "tests/fixtures/open-ontologies/**"
       - "scripts/verify-open-ontologies-live.py"
       - ".github/workflows/open-ontologies-integration.yml"
@@ -11,6 +14,9 @@ on:
     branches: [main]
     paths:
       - "govcheck/open_ontologies.py"
+      - "govcheck/semantic_mapping_rdf.py"
+      - "formal/fixtures/semantic-mapping-profile.example.json"
+      - "tests/test_semantic_mapping_rdf.py"
       - "tests/fixtures/open-ontologies/**"
       - "scripts/verify-open-ontologies-live.py"
       - ".github/workflows/open-ontologies-integration.yml"

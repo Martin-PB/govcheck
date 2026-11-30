@@ -1,0 +1,48 @@
+# Architecture 0040 — Open Ontologies reasoning-engine adapter
+
+**Status:** implementation proposal; adapter and contract are submitted for review. This record does not adopt Open Ontologies as GovCheck's normative metamodel, policy authority, or mandatory dependency.
+
+## 1. Decision boundary
+
+GovCheck may invoke [Open Ontologies](https://github.com/fabio-rovai/open-ontologies) as an optional local RDF/OWL reasoning engine through a narrow subprocess adapter. The engine is not embedded, vendored, hosted, or exposed as a required MCP service. The upstream release baseline is 2.1.0 (MIT); the adapter pins that expected CLI version and records the executable digest.
+
+The adapter consumes an explicit RDF/OWL document. It does not yet translate GovCheck's canonical governance records or SACM into RDF. Such a translation requires a separately justified, versioned semantic mapping and must preserve source-native artefacts.
+
+## 2. Execution contract
+
+1. The caller supplies one RDF/OWL input document and chooses an explicitly supported rule profile: rdfs, owl-rl, or owl-rl-ext.
+2. The adapter runs the local engine in a temporary data directory using its batch CLI.
+3. It requests a derivation certificate and requires the engine to declare a complete scope.
+4. It invokes the separate oo-cert executable on the emitted asserted and derivation files.
+5. It emits a machine-readable GovCheck evaluation with input digest, engine/checker identity and digest, version, profile, scope, counts, checker output, assumptions and limitations.
+6. Exit status is 0 only for an accepted certificate, 1 for an explicit certificate refusal, and 2 for unavailable, incomplete, mismatched or otherwise unknown execution.
+
+The adapter defaults to Open Ontologies 2.1.0. A version change requires review and an explicit override; the report records the actual version string. The checker is independently installed/configured (OO_CERT or --checker); it is not silently downloaded or built during a governance check.
+
+## 3. Assurance semantics
+
+The result pass means only that oo-cert accepted the derivation certificate under the checker theorem and the reported scope was explicitly complete. It does not mean asserted triples are true, authorized, or complete; that conceptual relations are justified; that the selected profile covers all OWL semantics; that the engine faithfully represented every external source; or that a GovCheck requirement, risk, exception, release or governance decision is satisfied.
+
+Fail means the independent checker explicitly refused the certificate. Unknown is fail-closed and includes missing tools, version mismatch, engine failure, missing files, incomplete scope and malformed checker output. SHACL validation, satisfiability opinions, model checking and theorem proof remain separate methods and result types.
+
+## 4. Trust boundary and residual risks
+
+The adapter uses a temporary working directory and does not accept a certificate supplied by an untrusted caller: the engine creates the files and the configured checker evaluates them in the same invocation. The checker executable itself remains a trust anchor; its path and SHA-256 are recorded but the adapter does not establish that it is the intended Lean-built checker. Deployment must pin and independently govern that executable.
+
+The adapter currently handles one explicit RDF/OWL file. It does not infer a complete graph from a directory, network endpoint, SACM XMI, or GovCheck JSON. It does not yet bind a certificate to a GovCheck lifecycle subject, governance revision, repository tree, authority context or journal position. It is therefore an analysis adapter, not an acceptance gate.
+
+## 5. Reproduction
+
+Install the upstream open-ontologies 2.1.0 binary and build/install the matching Lean checker as documented upstream. Then run:
+
+    python3 -m govcheck.open_ontologies path/to/ontology.ttl --profile owl-rl --out evaluation.json
+
+Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. Tests mock both executables and exercise accepted, refused, incomplete-scope and version-mismatch cases; they do not claim upstream binaries ran in CI.
+
+## 6. Next obligations
+
+- Define and justify a GovCheck-to-RDF mapping without collapsing SACM source identity or normative authority.
+- Bind graph digest, scope and certificate to the exact lifecycle subject and governance context.
+- Verify the checker binary against a separately pinned release/build provenance.
+- Add negative fixtures for malformed RDF, wrong-profile semantics, scope substitution and certificate/input mismatch.
+- Decide separately whether the adapter belongs in the reusable package and which projects opt in.

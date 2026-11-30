@@ -121,3 +121,8 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 ### Avancement — isolation des contrôles candidats (#218)
 
 - **Architecture 0043 EN/FR** formalise le contrat d'exécution : frontière de confiance, comparaison des mécanismes, profils P0–P3, enveloppe d'exécution, états de résultat, traitement des artefacts/caches et matrice de tests adversariaux. Le dossier de recherche est actualisé avec les sources officielles GitHub Actions, Docker et gVisor ([R-263](../references.fr.md#r-263), [R-264](../references.fr.md#r-264), [R-265](../references.fr.md#r-265), [R-266](../references.fr.md#r-266), [R-267](../references.fr.md#r-267)). P0 (aucune exécution) est recommandé par défaut ; P2 (worker éphémère) est candidat si du code public doit être exécuté. Aucun sandbox, runner ou profil universel n'est adopté. Les décisions de plateforme, réseau/secrets et budgets restent ouvertes.
+
+
+### Avancement — audit des branches (#76)
+
+- Snapshot 2026-11-30 : 56 refs observées (branche de travail d'audit exclue), 55 classifiées, 0 PR ouverte. 49 têtes de PR fusionnées sont seulement des candidates à revue : une fusion squash ne prouve pas l'absence de commits uniques. Trois branches de PR fermées non fusionnées sont conservées ; deux branches sans association sont documentées, dont le replay TLC (+8/-87) à préserver. L'auditeur stdlib-only `scripts/audit-branch-inventory.py` et ses tests n'effectuent aucune suppression. Voir [inventaire EN](../maintenance/branch-audit-2026-11-30.md) / [FR](../maintenance/branch-audit-2026-11-30.fr.md). Approbation propriétaire requise avant tout nettoyage.

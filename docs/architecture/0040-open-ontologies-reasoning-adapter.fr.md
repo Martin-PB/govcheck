@@ -27,7 +27,7 @@ Fail signifie que le vérificateur indépendant a explicitement refusé le certi
 
 ## 4. Frontière de confiance et risques résiduels
 
-L'adaptateur utilise un répertoire temporaire et n'accepte pas un certificat fourni par un appelant non fiable : le moteur crée les fichiers et le vérificateur configuré les évalue au cours de la même invocation. L'exécutable du vérificateur reste une ancre de confiance ; son chemin et son SHA-256 sont consignés, mais l'adaptateur n'établit pas qu'il s'agit bien du vérificateur Lean construit selon les sources attendues. Le déploiement doit épingler et gouverner indépendamment cet exécutable.
+L'adaptateur utilise un répertoire temporaire et n'accepte pas un certificat fourni par un appelant non fiable : le moteur crée les fichiers et le vérificateur configuré les évalue au cours de la même invocation. L'exécutable du vérificateur reste une ancre de confiance ; l'adaptateur compare désormais son SHA-256 à l'empreinte de release amont épinglée et consigne les valeurs attendue et observée. Cela établit l'identité binaire avec l'artefact publié, pas la fiabilité de la chaîne de release ni la provenance des sources/build Lean. Le déploiement doit toujours gouverner la confiance accordée à cette release amont.
 
 L'adaptateur traite actuellement un seul document RDF/OWL explicite. Il ne reconstitue pas un graphe depuis un répertoire, un endpoint réseau, un XMI SACM ou un JSON GovCheck. Il ne lie pas encore le certificat à un sujet de cycle de vie, à une révision de gouvernance, à un arbre de dépôt, à un contexte d'autorité ou à une position du journal GovCheck. Il s'agit donc d'un adaptateur d'analyse, pas d'une barrière d'acceptation.
 
@@ -37,7 +37,7 @@ Installer le binaire amont open-ontologies 2.1.0 et construire/installer le vér
 
     python3 -m govcheck.open_ontologies chemin/vers/ontologie.ttl --profile owl-rl --out evaluation.json
 
-Définir OPEN_ONTOLOGIES et OO_CERT pour indiquer des chemins d'exécutables explicites si nécessaire. Les tests simulent les deux exécutables et couvrent les cas certificat accepté, refusé, portée incomplète et version incompatible ; ils ne prétendent pas que les binaires amont ont été exécutés en CI.
+Définir OPEN_ONTOLOGIES et OO_CERT pour indiquer des chemins d'exécutables explicites si nécessaire. Les tests unitaires ordinaires simulent les deux exécutables. Un workflow GitHub Actions distinct, filtré par chemins, télécharge les artefacts Linux v2.1.0, vérifie leurs empreintes SHA-256 publiées, exécute une dérivation RDFS réelle via l'adaptateur et vérifie l'acceptation ainsi que le refus d'un certificat délibérément falsifié.
 
 ## 6. Obligations suivantes
 

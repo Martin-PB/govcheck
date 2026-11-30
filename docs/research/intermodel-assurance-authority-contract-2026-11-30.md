@@ -73,7 +73,7 @@ java -cp tla2tools.jar tlc2.TLC -config GovCheckIntermodelContract.cfg GovCheckI
 
 The CI workflow downloads the official upstream TLA+ Tools v1.7.4 release from GitHub, verifies both the upstream SHA-1 and GovCheck-pinned SHA-256, then runs SANY/TLC. See [R-268](../references.md#r-268). The configuration uses two subjects, two authorities, two authority revisions, the assurance status vocabulary above and a history bound of six.
 
-**Recorded result:** [CI run #46431211773](https://github.com/Martin-PB/govcheck/actions/runs/46431211773), for PR head commit `eaf7bc19e829a087374c6a15deeec04e977eee24`, with GitHub's synthetic merge commit `fe305e01181633eef01c5a0ffac966a838a42b7c` checked out: download and both checksums succeeded, SANY passed, and TLC completed with no error after generating **414,917 states**, **414,917 distinct**, and **0 remaining**. The manifest binds both identifiers and base commit `ba804e7489e03b4c0d91fbaca1db6bbbed6038c9`. This is model-checking evidence bounded by this configuration, not a refinement proof.
+**Reproducibility record:** each PR run emits a self-verifying manifest binding the exact PR head and synthetic merge commit to the TLA source tree, configuration, caller/reusable workflows, TLC tool version and digest, SANY/TLC outcomes, and report hashes. The manifest and model-checking report are retained as a CI artifact linked from [PR #259](https://github.com/Martin-PB/govcheck/pull/259). A result is reusable only for the exact source identities recorded in that manifest; a later source revision requires a new run. This is bounded model-checking evidence, not a refinement proof.
 
 ## 6. Deliberate limits
 
@@ -82,6 +82,8 @@ The CI workflow downloads the official upstream TLA+ Tools v1.7.4 release from G
 - The model's `assuranceStatus` is an abstract input corresponding to the assurance root status. It does not import the assurance model's evidence graph, freshness calculation or method admissibility.
 - The authority revision is an abstract binding. The model does not prove that the Authority history adapter supplies the correct revision or that every revocation event is observed.
 - The model does not select the normative policy for whether every authority change invalidates every pending acceptance. That conservative rule is a candidate contract requiring review.
+- Sentinel values `NoSubject`, `NoAuthority` and `NoRevision` are required to be outside their respective domains; `Supported` and `Unknown` must be members of the assurance-status set; the history bound is a natural number of at least two. These assumptions are explicit in the model rather than left implicit in one configuration.
+- This is a **single-subject, single-application slice**: `Applied` is terminal, and subject/authority changes after application are not modelled. A subsequent repository revision must be represented by a new lifecycle instance or a higher-level sequence that preserves the already-applied snapshot; this model does not yet prove that composition.
 - TLC checks a finite transition system under the stated constants. It does not prove the implementation, an external ontology mapping, or the semantic adequacy of the abstract interface.
 
 ## 7. Next proof obligation

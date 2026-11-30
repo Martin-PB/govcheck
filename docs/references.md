@@ -12,7 +12,7 @@
 | Continuous monitoring and runtime assurance | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, SACM evolution and implementation audits | R-71, R-73, R-128, R-197–R-199 |
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
-| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91 |
+| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-268 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -1903,3 +1903,12 @@
 - **Use:** explains that the privileged workflow uses the base repository's default-branch workflow and warns against checking out or executing pull-request-controlled code in that context.
 - **Limit:** safe behavior still depends on workflow design, token permissions, artifact handling and the code actually executed; the event name alone is not a security guarantee.
 - **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+
+<a id="r-268"></a>
+### R-268 — TLA+ Tools v1.7.4 upstream release
+- **Type:** Official upstream release and checksum inventory.
+- **Primary source:** [TLA+ Tools v1.7.4 — The Xenophanes release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4).
+- **Use:** pins the official `tla2tools.jar` release used for SANY and TLC. The release page publishes the upstream SHA-1 value; GovCheck additionally pins and verifies the exact JAR SHA-256 in its reusable workflow.
+- **Limit:** identifies the tool artifact only. It does not prove a model correct, authenticate a workflow execution, or make TLC model checking a theorem proof.
+- **Cited by:** [Inter-model assurance/authority contract](research/intermodel-assurance-authority-contract-2026-11-30.md).

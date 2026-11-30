@@ -22,8 +22,11 @@ def audit(request: Any) -> dict[str, Any]:
         return {"status":"invalid","findings":[{"code":"root-type","location":"/","message":"request root must be an object"}],"executionPerformed":False,"executionAuthorizedByAuditor":False}
     requested=request.get("requestedProfile")
     effective=request.get("effectiveProfile")
-    if requested not in PROFILES or effective not in PROFILES:
-        add("profile-unknown","/effectiveProfile","requested and effective profile must use the declared candidate vocabulary")
+    if (
+        not isinstance(requested, str) or requested not in PROFILES
+        or not isinstance(effective, str) or effective not in PROFILES
+    ):
+        add("profile-unknown","/effectiveProfile","requested and effective profile must be strings in the declared candidate vocabulary")
     if requested != effective:
         add("profile-downgrade","/effectiveProfile","requested and effective profiles differ; silent downgrade is forbidden")
     profile=effective
@@ -66,7 +69,12 @@ def audit(request: Any) -> dict[str, Any]:
     if profile=="P0-no-execution":
         if scratch is not None:
             add("p0-scratch","/filesystem/writableScratch","P0 has no workload and therefore no writable scratch")
-    elif not isinstance(scratch,dict) or not isinstance(scratch.get("sizeLimitBytes"),int) or scratch.get("sizeLimitBytes",0)<=0:
+    elif (
+        not isinstance(scratch,dict)
+        or not isinstance(scratch.get("sizeLimitBytes"),int)
+        or isinstance(scratch.get("sizeLimitBytes"),bool)
+        or scratch.get("sizeLimitBytes",0)<=0
+    ):
         add("scratch-unbounded","/filesystem/writableScratch","executing profiles require a bounded writable scratch directory")
 
     budgets=request.get("budgets")
@@ -99,7 +107,7 @@ def audit(request: Any) -> dict[str, Any]:
                 add("p1-backend-profile-mismatch","/worker","P1 requires the declared local-restricted backend and non-ephemeral marker")
         if mode!="disabled":
             add("p1-network-not-allowed","/network/mode","P1 local-restricted profile requires network disabled")
-    elif profile in {"P2-disposable-worker","P3-high-risk-vm"}:
+    elif isinstance(profile,str) and profile in {"P2-disposable-worker","P3-high-risk-vm"}:
         if consent is not True:
             add("operator-consent-required","/operatorConsent","P2/P3 requires explicit execution authorization")
         if not isinstance(command,dict) or not isinstance(worker,dict) or not isinstance(authorization,dict):

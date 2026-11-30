@@ -67,6 +67,7 @@ class AdversarialCandidateCorpusTests(unittest.TestCase):
         self.assertEqual(statuses["AC-021"], "tested-unit")
         self.assertEqual(statuses["AC-022"], "planned")
         self.assertEqual(statuses["AC-023"], "tested-unit")
+        self.assertEqual(statuses["AC-024"], "tested-unit")
 
     def test_every_evidence_path_is_present(self):
         for case in self.data["cases"]:

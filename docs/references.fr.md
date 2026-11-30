@@ -6,7 +6,7 @@
 |---|---|
 | Autorité de gouvernance, séparation des tâches et développement sécurisé | R-01–R-03, R-11 |
 | Évaluation des risques, modélisation des menaces et chemins d'attaque | R-27–R-32 |
-| Isolation d'exécution, sandboxing et limites de ressources | R-236–R-242 |
+| Isolation d'exécution, sandboxing et limites de ressources | R-236–R-242, R-263–R-267 |
 | Dossiers d'assurance de sécurité et métamodèles | R-04, R-33–R-34 |
 | Modèle de décision PEAK | R-74 |
 | Surveillance continue et assurance à l'exécution | R-70, R-72, R-75–R-76 |
@@ -1677,7 +1677,7 @@
 - **Source primaire :** [Documentation LSM Landlock](https://docs.kernel.org/security/landlock.html).
 - **Utilité :** documente des règles de contrôle d'accès additives et non privilégiées pouvant restreindre l'accès au système de fichiers d'un processus et se composer avec les contrôles existants.
 - **Limite :** Landlock n'est ni un filtre général d'appels système, ni un système de quotas, ni une politique complète de sortie réseau, ni une frontière VM. Le support ABI et les règles effectives doivent être vérifiés.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 <a id="r-237"></a>
 ### R-237 — Filtre seccomp Linux
@@ -1685,7 +1685,7 @@
 - **Source primaire :** [Documentation du filtre seccomp](https://docs.kernel.org/userspace-api/seccomp_filter.html).
 - **Utilité :** documente le filtrage des appels système, notamment les décisions fondées sur leurs numéros et certains arguments.
 - **Limite :** seccomp n'exprime pas une politique générale de chemins de fichiers, des quotas CPU/mémoire ou un filtrage complet de sortie réseau. Correction du filtre et couverture des architectures sont critiques.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 <a id="r-238"></a>
 ### R-238 — Contrôle des ressources cgroup v2 Linux
@@ -1693,7 +1693,7 @@
 - **Source primaire :** [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html).
 - **Utilité :** documente le contrôle hiérarchique des ressources, notamment CPU, mémoire, processus et E/S.
 - **Limite :** les cgroups contraignent la consommation de ressources, mais n'empêchent pas à eux seuls l'accès aux fichiers hôte, l'exposition d'identifiants, l'accès réseau ou les attaques du noyau.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 <a id="r-239"></a>
 ### R-239 — Spécification de runtime Open Container Initiative : configuration Linux
@@ -1701,7 +1701,7 @@
 - **Source primaire :** [Configuration Linux OCI runtime-spec](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md).
 - **Utilité :** spécifie les paramètres configurables de namespaces Linux, cgroups/ressources, capacités, seccomp, LSM et système de fichiers/périphériques pour un runtime de conteneur.
 - **Limite :** la spécification est une interface de configuration, pas une preuve de sécurité d'un conteneur déployé. Les namespaces omis peuvent être hérités ; runtime effectif et configuration hôte font partie de la TCB.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 <a id="r-240"></a>
 ### R-240 — Conception et sandboxing Firecracker
@@ -1709,7 +1709,7 @@
 - **Source primaire :** [Conception Firecracker](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md).
 - **Utilité :** décrit la frontière microVM KVM et la défense en profondeur avec seccomp, cgroups, namespaces et jailer.
 - **Limite :** Firecracker ne filtre pas le trafic réseau ; la sortie de l'invité doit être filtrée au niveau hôte. Noyau hôte, KVM, jailer et superviseur restent de confiance.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 <a id="r-241"></a>
 ### R-241 — Utilisation sécurisée de GitHub Actions
@@ -1725,7 +1725,7 @@
 - **Source primaire :** [Référence de configuration Nix](https://nix.dev/manual/nix/2.30/command-ref/conf-file).
 - **Utilité :** documente le sandbox de build, les chemins visibles, les namespaces Linux, le support plateforme et le comportement de configuration.
 - **Limite :** le sandbox Nix s'applique aux builds Nix, pas automatiquement à toute commande fournie par un dépôt. Le manuel documente le support Linux/macOS, l'exigence root et les exceptions réseau pour les derivations à sortie fixe ; ce n'est pas une frontière universelle d'exécution de code hostile.
-- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md).
+- **Cité par :** [recherche sur l'isolation d'exécution des contrôles](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md).
 
 
 <a id="r-243"></a>
@@ -1863,3 +1863,44 @@
 - **Utilité :** documente les checks de statut requis, le choix de l'application GitHub source attendue et les sémantiques de fraîcheur stricte ou souple.
 - **Limite :** la disponibilité et la configuration effective d'un ruleset donné doivent être inspectées séparément ; la documentation n'établit pas les paramètres actuels de ce dépôt.
 - **Cité par :** [Architecture 0041 — barrière CI agrégée](architecture/0041-aggregate-ci-gate-design.fr.md).
+
+
+<a id="r-263"></a>
+### R-263 — Modèle de sécurité gVisor
+- **Type :** Documentation de sécurité primaire du projet.
+- **Source primaire :** [Modèle de sécurité gVisor](https://gvisor.dev/docs/architecture_guide/security/).
+- **Utilité :** décrit la frontière du noyau applicatif, la minimisation des appels système hôte, la défense en profondeur et la dépendance aux contrôles cgroups/réseau de l'hôte.
+- **Limite :** gVisor n'empêche pas l'utilisation abusive des ressources volontairement exposées à la charge, ne supprime pas la confiance envers l'hôte/hyperviseur et ne fournit pas seul la minimisation des secrets ni une politique complète de sortie réseau.
+- **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+<a id="r-264"></a>
+### R-264 — Mode rootless de Docker
+- **Type :** Documentation de sécurité primaire Docker.
+- **Source primaire :** [Mode rootless](https://docs.docker.com/engine/security/rootless/).
+- **Utilité :** documente l'exécution du daemon Docker et des conteneurs sans privilèges root, avec namespaces utilisateur pour réduire l'exposition du daemon/runtime.
+- **Limite :** le mode rootless n'est pas un sandbox complet ni une politique de sortie réseau ; prérequis, accès à la socket du daemon, montages et paramètres effectifs restent importants.
+- **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+<a id="r-265"></a>
+### R-265 — Profils seccomp Docker
+- **Type :** Documentation de sécurité primaire Docker.
+- **Source primaire :** [Profils de sécurité seccomp](https://docs.docker.com/engine/security/seccomp/).
+- **Utilité :** documente les listes d'autorisation d'appels système et la réduction des appels disponibles par le profil par défaut.
+- **Limite :** seccomp n'exprime pas les permissions générales de chemins de fichiers, les quotas de ressources ou un contrôle complet de sortie réseau ; le profil effectif doit être vérifié.
+- **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+<a id="r-266"></a>
+### R-266 — Runners GitHub Actions compromis
+- **Type :** Documentation de sécurité primaire de la plateforme CI hébergée.
+- **Source primaire :** [Runners compromis](https://docs.github.com/en/actions/concepts/security/compromised-runners).
+- **Utilité :** documente les risques d'accès aux secrets/jetons, d'exfiltration, de modification du dépôt et de persistance après exécution de commandes malveillantes ; distingue les restrictions des événements `pull_request` issus de forks des autres événements.
+- **Limite :** décrit le comportement des événements/runners GitHub Actions ; n'établit pas une garantie générique pour tout CI hébergé ni un sandbox du code arbitraire.
+- **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
+
+<a id="r-267"></a>
+### R-267 — Sécurité GitHub Actions `pull_request_target`
+- **Type :** Documentation de sécurité primaire de la plateforme CI hébergée.
+- **Source primaire :** [Utilisation sécurisée de pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+- **Utilité :** explique que le workflow privilégié utilise celui de la branche par défaut du dépôt de base et avertit de ne pas extraire/exécuter du code contrôlé par la pull request dans ce contexte.
+- **Limite :** le comportement sûr dépend encore de la conception du workflow, des permissions du jeton, du traitement des artefacts et du code exécuté ; le nom de l'événement seul n'est pas une garantie de sécurité.
+- **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).

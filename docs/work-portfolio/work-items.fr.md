@@ -116,3 +116,8 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 ### Avancement — corpus adversarial v1.6.0 (#72)
 
 - **AC-019 / AC-024 — rapports d'axiomes Lean :** l'auditeur vérifie maintenant que chaque directive `#print axioms` des rapports sélectionnés a exactement une entrée dans la sortie capturée ; il rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Le workflow audite le rapport principal, les rapports de composition, de risque, le mapping indexé par instance et le fixture hostile. Le corpus précise que la complétude est relative aux directives explicites, pas à l'inventaire automatique de tous les modules importés.
+
+
+### Avancement — isolation des contrôles candidats (#218)
+
+- **Architecture 0043 EN/FR** formalise le contrat d'exécution : frontière de confiance, comparaison des mécanismes, profils P0–P3, enveloppe d'exécution, états de résultat, traitement des artefacts/caches et matrice de tests adversariaux. Le dossier de recherche est actualisé avec les sources officielles GitHub Actions, Docker et gVisor ([R-263](../references.fr.md#r-263), [R-264](../references.fr.md#r-264), [R-265](../references.fr.md#r-265), [R-266](../references.fr.md#r-266), [R-267](../references.fr.md#r-267)). P0 (aucune exécution) est recommandé par défaut ; P2 (worker éphémère) est candidat si du code public doit être exécuté. Aucun sandbox, runner ou profil universel n'est adopté. Les décisions de plateforme, réseau/secrets et budgets restent ouvertes.

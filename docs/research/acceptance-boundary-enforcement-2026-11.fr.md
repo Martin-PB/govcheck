@@ -227,7 +227,7 @@ La commande `sign` construit et signe une décision à partir de ces octets exac
 ```sh
 python3 -m govcheck.acceptance_decision sign \
   --report govcheck-report.json \
-  --repository-uri https://github.com/Martin-PB/govcheck \
+  --repository-uri "$GOVCHECK_REPOSITORY_URI" \
   --repository-id 1447286150 \
   --decision-id decision-<identifiant-unique> \
   --result accept_with_risk \

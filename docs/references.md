@@ -6,7 +6,7 @@
 |---|---|
 | Governance authority, separation of duties and secure development | R-01–R-03, R-11 |
 | Risk assessment, threat modeling and attack paths | R-27–R-32 |
-| Execution isolation, sandboxing and resource limits | R-236–R-242 |
+| Execution isolation, sandboxing and resource limits | R-236–R-242, R-263–R-267 |
 | Security assurance cases and metamodels | R-04, R-33–R-34 |
 | PEAK decision model | R-74 |
 | Continuous monitoring and runtime assurance | R-70, R-72, R-75–R-76 |
@@ -1676,7 +1676,7 @@
 - **Primary source:** [Landlock LSM documentation](https://docs.kernel.org/security/landlock.html).
 - **Use:** documents unprivileged, additive access-control rules that can restrict filesystem access for a process and compose with existing system access controls.
 - **Limit:** Landlock is not a general syscall filter, resource quota system, full network-egress policy or VM boundary. ABI support and effective rules must be checked.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 <a id="r-237"></a>
 ### R-237 — Linux seccomp filter
@@ -1684,7 +1684,7 @@
 - **Primary source:** [Seccomp filter documentation](https://docs.kernel.org/userspace-api/seccomp_filter.html).
 - **Use:** documents syscall filtering, including decisions based on syscall numbers and selected arguments.
 - **Limit:** seccomp does not express general filesystem path policy, CPU/memory quotas or complete network egress filtering. Filter correctness and architecture coverage are critical.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 <a id="r-238"></a>
 ### R-238 — Linux cgroup v2 resource control
@@ -1692,7 +1692,7 @@
 - **Primary source:** [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html).
 - **Use:** documents hierarchical resource control, including CPU, memory, process and I/O controls.
 - **Limit:** cgroups constrain resource consumption but do not by themselves prevent host-file access, credential exposure, network access or kernel attacks.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 <a id="r-239"></a>
 ### R-239 — Open Container Initiative runtime specification: Linux configuration
@@ -1700,7 +1700,7 @@
 - **Primary source:** [OCI runtime-spec Linux configuration](https://github.com/opencontainers/runtime-spec/blob/main/config-linux.md).
 - **Use:** specifies configurable Linux namespaces, cgroups/resources, capabilities, seccomp, LSM and filesystem/device settings for a container runtime.
 - **Limit:** the specification is a configuration interface, not proof that a deployed container is secure. Omitted namespaces may be inherited; the effective runtime and host configuration remain part of the TCB.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 <a id="r-240"></a>
 ### R-240 — Firecracker design and sandboxing
@@ -1708,7 +1708,7 @@
 - **Primary source:** [Firecracker design](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md).
 - **Use:** describes the KVM microVM boundary and defense-in-depth using seccomp, cgroups, namespaces and the jailer.
 - **Limit:** Firecracker does not perform network traffic filtering; guest egress must be filtered at host level. Host kernel, KVM, jailer and supervisor remain trusted.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 <a id="r-241"></a>
 ### R-241 — GitHub Actions secure use
@@ -1724,7 +1724,7 @@
 - **Primary source:** [Nix configuration reference](https://nix.dev/manual/nix/2.30/command-ref/conf-file).
 - **Use:** documents build sandboxing, visible paths, Linux namespaces, platform support and configuration behavior.
 - **Limit:** Nix build sandboxing applies to Nix builds, not automatically to every repository-controlled command. The manual documents Linux/macOS support, root requirements and network exceptions for fixed-output derivations; it is not a universal hostile-code execution boundary.
-- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md).
+- **Cited by:** [repository check-execution isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
 
 
 <a id="r-243"></a>
@@ -1862,3 +1862,44 @@
 - **Use:** documents required status checks, expected GitHub App source selection and strict versus loose freshness semantics.
 - **Limit:** the availability and effective configuration of a particular repository ruleset must be inspected separately; documentation does not establish this repository's current settings.
 - **Cited by:** [Architecture 0041 — aggregate CI gate](architecture/0041-aggregate-ci-gate-design.md).
+
+
+<a id="r-263"></a>
+### R-263 — gVisor security model
+- **Type:** Primary project security documentation.
+- **Primary source:** [gVisor security model](https://gvisor.dev/docs/architecture_guide/security/).
+- **Use:** describes the application-kernel boundary, host-system-call minimization, defense in depth, and reliance on host cgroups/network controls.
+- **Limit:** gVisor does not prevent misuse of resources intentionally exposed to the workload, does not remove host/hypervisor trust, and does not by itself provide secret minimization or a complete egress policy.
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+<a id="r-264"></a>
+### R-264 — Docker rootless mode
+- **Type:** Primary Docker security documentation.
+- **Primary source:** [Rootless mode](https://docs.docker.com/engine/security/rootless/).
+- **Use:** documents running both the Docker daemon and containers without root privileges, using user namespaces to reduce daemon/runtime exposure.
+- **Limit:** rootless mode is not a complete sandbox or egress policy; prerequisites, daemon socket access, mounts and effective runtime settings remain relevant.
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+<a id="r-265"></a>
+### R-265 — Docker seccomp profiles
+- **Type:** Primary Docker security documentation.
+- **Primary source:** [Seccomp security profiles](https://docs.docker.com/engine/security/seccomp/).
+- **Use:** documents syscall allow-listing and the default profile's reduction of available system calls.
+- **Limit:** seccomp does not express general filesystem-path permissions, resource quotas or complete network egress controls; the effective profile must be verified.
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+<a id="r-266"></a>
+### R-266 — GitHub Actions compromised runners
+- **Type:** Primary hosted CI platform security documentation.
+- **Primary source:** [Compromised runners](https://docs.github.com/en/actions/concepts/security/compromised-runners).
+- **Use:** documents potential secret/token access, data exfiltration, repository modification and persistence risks after malicious commands execute on a runner; distinguishes fork `pull_request` restrictions from other events.
+- **Limit:** describes GitHub Actions event and runner behavior; does not establish a generic hosted-CI guarantee or sandbox arbitrary repository code.
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
+
+<a id="r-267"></a>
+### R-267 — GitHub Actions `pull_request_target` security
+- **Type:** Primary hosted CI platform security documentation.
+- **Primary source:** [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+- **Use:** explains that the privileged workflow uses the base repository's default-branch workflow and warns against checking out or executing pull-request-controlled code in that context.
+- **Limit:** safe behavior still depends on workflow design, token permissions, artifact handling and the code actually executed; the event name alone is not a security guarantee.
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).

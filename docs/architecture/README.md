@@ -39,6 +39,7 @@ English is the default language. Each record has a French counterpart. The bilin
 - [0039 — GitHub required-check source](0039-github-required-check-source.md) · [Français](0039-github-required-check-source.fr.md)
 - [0040 — Scoped hosted CI authorization](0040-scoped-hosted-ci-authorization.md) · [Français](0040-scoped-hosted-ci-authorization.fr.md)
 - [0041 — Aggregate CI gate and concern-scoped verification](0041-aggregate-ci-gate-design.md) · [Français](0041-aggregate-ci-gate-design.fr.md)
+- [0042 — Typed assurance justification graph profile](0042-typed-assurance-justification-graph.md) · [Français](0042-typed-assurance-justification-graph.fr.md)
 
 Architecture 0028 defines the portfolio lifecycle and the issue-tracker boundary. Architecture 0030 adds the repository-backed registry, stable work-item identity, append-preserving logical events, native VCS revision binding, migration rules and explicit limitations of the initial history/recovery mechanism. Neither record claims that a registry engine, tamper-proof journal, automatic adapter synchronization or enforcement service is implemented.
 

@@ -115,9 +115,12 @@ def evaluate(source: Path, *, engine: str, checker: str, profile: str,
                                       "stdout": checked.stdout[-12000:],
                                       "stderr": checked.stderr[-12000:]})
             try:
-                checker_result = json.loads(checked.stdout.strip().splitlines()[-1])
-            except (ValueError, IndexError):
-                checker_result = None
+                checker_result = json.loads(checked.stdout)
+            except ValueError:
+                try:
+                    checker_result = json.loads(checked.stdout.strip().splitlines()[-1])
+                except (ValueError, IndexError):
+                    checker_result = None
             report["checker"]["result"] = checker_result
             if checked.returncode == 0 and isinstance(checker_result, dict) and checker_result.get("ok") is True:
                 report["certificate"]["status"], report["result"] = "certificate_accepted", "pass"

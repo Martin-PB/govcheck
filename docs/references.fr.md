@@ -26,7 +26,7 @@
 | Sémantique des métamodèles UML/XMI et des spécifications de valeurs | R-197, R-220 |
 | Suivi OMG et historique des sources | R-218 |
 | Protocoles de mémoire de dépôt natifs aux agents | R-219 |
-| Sémantique OWL 2, métamodèles et moteurs externes de raisonnement | R-203–R-206, R-259 |
+| Sémantique OWL 2, métamodèles et moteurs externes de raisonnement | R-203, R-205, R-259 |
 | Feuille de route de formalisation et bibliothèque de preuve CSLib | R-123, R-205 |
 | Confiance dans les arguments d'assurance et preuves probabilistes | R-207–R-209, R-214 |
 | Exigences floues et méthodes d'incertitude | R-210–R-211 |

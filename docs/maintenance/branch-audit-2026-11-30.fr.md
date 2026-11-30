@@ -4,13 +4,13 @@
 
 ## 1. Méthode et instantané
 
-L'instantané a été collecté via les API GitHub des branches et pull requests le 2026-11-30. Il comprend **56 refs de branches**, **0 pull request ouverte** et les enregistrements de PR fermées retournés par l'API paginée. L'auditeur d'association est [`scripts/audit-branch-inventory.py`](../../scripts/audit-branch-inventory.py) ; il ne supprime aucune branche et marque toute suppression comme non autorisée par l'audit.
+L'instantané a été collecté via les API GitHub des branches et pull requests le 2026-11-30. **56 refs ont été observées**, dont la branche temporaire portant cet audit ; cette branche propre à l'audit est exclue de l'évaluation. **55 refs sont classifiées**, avec **0 pull request ouverte** au snapshot. L'auditeur d'association est [`scripts/audit-branch-inventory.py`](../../scripts/audit-branch-inventory.py) ; il ne supprime aucune branche et marque toute suppression comme non autorisée par l'audit.
 
 Nombre de classifications :
 - **1** branche par défaut (`main`) — conserver.
 - **49** refs associées à des têtes de PR fusionnées sans PR ouverte — candidates à une revue de nettoyage seulement.
 - **3** refs associées à des PR fermées non fusionnées — conserver en attendant la revue des différences/historiques.
-- **3** refs sans association PR — examiner individuellement.
+- **2** refs sans association PR — examiner individuellement.
 
 ## 2. Correction importante du critère de suppression
 
@@ -93,7 +93,6 @@ Ces trois têtes sont les PR #231, #232 et #233. Elles sont fermées sans fusion
 | Branche | SHA de tête | Association PR | Disposition |
 |---|---|---|---|
 | `formalize/justification-chain-record-contract-2026-11-29` | `2dd60be3748dbfa46b83a7e9f778eece3680c2e9` | none | 0 commits ahead / 3 behind main; no unique commits; owner-approved cleanup candidate after tree check |
-| `maintenance/refresh-branch-audit-2026-11-30` | `1a884076d96d1a12b2b7d0b22c4bb1d4eeb2f688` | none | no PR association; manual review |
 | `verification/tlc-report-replay-binding-2026-11-29` | `97e1761cb230e9bbef3517ca4af5e6a6e9ddf156` | none | 8 commits ahead / 87 behind main; preserve and inspect unique TLC report-manifest work |
 
 La branche de replay des rapports TLC a **8 commits en avance et 87 en retard** sur le snapshot main actuel ; elle contient du travail unique et doit être conservée pour revue. La branche de contrat de chaîne de justification est **0 en avance et 3 en retard** ; elle n'a pas de commit unique par rapport à main, mais le nettoyage exige toujours l'approbation du propriétaire et une vérification finale de l'arbre.
@@ -108,7 +107,7 @@ gh api --paginate --slurp 'repos/Martin-PB/govcheck/pulls?state=all&per_page=100
 python3 scripts/audit-branch-inventory.py --branches /tmp/govcheck-branches.json --pulls /tmp/govcheck-pulls.json --default-branch main --pretty > /tmp/govcheck-branch-inventory.json
 ```
 
-Pour les deux refs sans association, la comparaison contre main a été interrogée avec leurs SHA exacts :
+Exclure la branche temporaire d'audit lors de la reproduction de cet instantané. Pour les deux refs sans association, la comparaison contre main a été interrogée avec leurs SHA exacts :
 - `2dd60be3748dbfa46b83a7e9f778eece3680c2e9` : ahead 0, behind 3.
 - `97e1761cb230e9bbef3517ca4af5e6a6e9ddf156` : ahead 8, behind 87.
 

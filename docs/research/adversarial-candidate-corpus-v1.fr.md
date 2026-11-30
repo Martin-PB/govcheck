@@ -1,7 +1,7 @@
 # Corpus de candidats adversariaux — version 1.7.0
 
-**Statut :** catalogue versionné 1.6.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** corpus v1.7.0 audité sur la révision source `0ed3fc377898127c0713205579d170d78617bf2e` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Statut :** catalogue versionné 1.7.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
+**Instantané source :** corpus v1.7.0 audité sur la révision source `1694ee70aa20709b6398403134b9fe9601ee286b` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).

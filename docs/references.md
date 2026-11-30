@@ -12,7 +12,7 @@
 | Continuous monitoring and runtime assurance | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, SACM evolution and implementation audits | R-71, R-73, R-128, R-197–R-199 |
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
-| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91 |
+| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -26,7 +26,7 @@
 | UML/XMI metamodel and value-specification semantics | R-197, R-220 |
 | OMG issue tracking and source history | R-218 |
 | Agent-native repository memory protocols | R-219 |
-| OWL 2 semantics, metamodels and external reasoning engines | R-203, R-205, R-259 |
+| OWL 2 semantics and conformance | R-203 |
 | CSLib formalization and proof library roadmap | R-123, R-205 |
 | Assurance argument confidence and probabilistic evidence | R-207–R-209, R-214 |
 | Fuzzy requirements and uncertainty methods | R-210–R-211 |
@@ -68,6 +68,7 @@
 | Canonical journal ordering, durable recovery and idempotent retry | R-194–R-196 |
 | Software-engineering ontology networks and ontology-definition metamodels | R-200–R-201 |
 | Repository acceptance boundaries, protected refs and server-side enforcement | R-221–R-226 |
+ 
 
 ## Full reference entries
 
@@ -1904,7 +1905,6 @@
 - **Limit:** safe behavior still depends on workflow design, token permissions, artifact handling and the code actually executed; the event name alone is not a security guarantee.
 - **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
 
-
 <a id="r-259"></a>
 ### R-259 — Open Ontologies reasoning engine
 - **Cited by:** [Architecture 0040](architecture/0040-open-ontologies-reasoning-adapter.md).
@@ -1912,3 +1912,19 @@
 - **Relevant concepts:** RDF/RDFS/OWL reasoning, SHACL, SPARQL, derivation certificates and an independently runnable Lean checker.
 - **Use in GovCheck:** optional local reasoning engine behind a narrow adapter; the certificate checker can provide evidence that materialised derivations follow from asserted triples under the selected encoded rules.
 - **Limit:** neither certificate acceptance nor engine output validates asserted facts, authorizes ontology semantics, establishes full OWL completeness, or makes a GovCheck governance decision. The adapter does not yet map GovCheck/SACM source artefacts into RDF.
+
+<a id="r-268"></a>
+### R-268 — TLA+ Tools v1.7.4 upstream release
+- **Type:** Official upstream release and checksum inventory.
+- **Primary source:** [TLA+ Tools v1.7.4 — The Xenophanes release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4).
+- **Use:** pins the official `tla2tools.jar` release used for SANY and TLC. The release page publishes the upstream SHA-1 value; GovCheck additionally pins and verifies the exact JAR SHA-256 in its reusable workflow.
+- **Limit:** identifies the tool artifact only. It does not prove a model correct, authenticate a workflow execution, or make TLC model checking a theorem proof.
+- **Cited by:** [Inter-model assurance/authority contract](research/intermodel-assurance-authority-contract-2026-11-30.md).
+
+<a id="r-269"></a>
+### R-269 — TLA+ refinement mappings and simulation
+- **Type:** Primary formal-methods reference.
+- **Primary source:** [Leslie Lamport, *Specifying Systems*, Chapter  refinement and refinement mappings](https://lamport.azurewebsites.net/tla/book.html).
+- **Use:** establishes the distinction between an abstract specification and a concrete implementation, with a refinement mapping that relates concrete states to abstract states and a proof obligation that concrete steps implement abstract steps (or stutter).
+- **Limit:** the general method does not establish a GovCheck-specific mapping, invariant, or implementation correctness. Every abstraction function, domain restriction and assumption must be stated and proved for the models in question.
+- **Cited by:** [Concrete inter-model refinement map](research/intermodel-refinement-map-2026-11-30.md).

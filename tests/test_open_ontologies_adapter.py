@@ -64,5 +64,13 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(result["result"], "unknown")
         self.assertIn("mismatched", result["error"])
 
+    def test_packaged_example_fixture_validates(self):
+        import json
+        from jsonschema import Draft202012Validator
+        root = Path(__file__).resolve().parents[1]
+        schema = json.loads((root / "govcheck/formal/schemas/open-ontologies-evaluation-v1.schema.json").read_text())
+        fixture = json.loads((root / "govcheck/formal/fixtures/open-ontologies-evaluation.example.json").read_text())
+        Draft202012Validator(schema).validate(fixture)
+
 if __name__ == "__main__":
     unittest.main()

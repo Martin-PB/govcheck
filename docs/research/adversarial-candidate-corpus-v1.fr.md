@@ -1,7 +1,7 @@
-# Corpus de candidats adversariaux — version 1.5.0
+# Corpus de candidats adversariaux — version 1.6.0
 
 **Statut :** catalogue versionné 1.2.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** candidat du corpus v1.5.0 fondé sur la révision source `7366914aa347f87b1ce817c90f468cfa9688a45c` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Instantané source :** corpus v1.6.0 audité sur la révision source `0ed3fc377898127c0713205579d170d78617bf2e` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -61,3 +61,10 @@ Le manifeste lisible par machine constitue la source des identifiants de cas et 
 - N'ajouter une expérience de frontière forge réelle que lorsque sa configuration requise et son environnement de test sont explicitement autorisés et disponibles.
 
 Ce catalogue n'adopte aucune nouvelle règle normative, ne modifie pas la configuration de protection de branche et ne prétend pas qu'un cas planifié est déjà testé.
+
+
+## 6. Mise à jour v1.6.0 — complétude des rapports d'axiomes Lean
+
+Le workflow Lean épingle désormais la sortie et audite les rapports d'axiomes du prototype principal, de la composition de mapping d'évidence, de la sémantique du risque, de la composition des bridges, du candidat de mapping indexé par instance et du fixture hostile isolé. Le nouvel `audit-lean-axiom-inventory.py` compare chaque directive explicite `#print axioms` de la source du rapport à la sortie capturée et rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Les tests unitaires couvrent ces cas ; AC-024 consigne cette frontière.
+
+Cela ferme l'écart entre une source de rapport et sa sortie capturée, pas la question plus large de l'inventaire automatique de toutes les déclarations de tous les modules de production importés. L'auditeur d'axiomes séparé conserve une liste explicite des axiomes Lean standards et rejette les dépendances non autorisées. Le workflow hébergé reste contrôlable par le candidat et n'est pas authentifié indépendamment ; aucune garantie de déploiement ni de gate obligatoire n'est revendiquée.

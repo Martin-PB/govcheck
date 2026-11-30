@@ -1,0 +1,51 @@
+name: Open Ontologies live integration
+
+on:
+  pull_request:
+    paths:
+      - "govcheck/open_ontologies.py"
+      - "govcheck/semantic_mapping_rdf.py"
+      - "govcheck/formal/ontologies/semantic-mapping-profile-v1.ttl"
+      - "formal/fixtures/semantic-mapping-profile.example.json"
+      - "tests/test_semantic_mapping_rdf.py"
+      - "tests/fixtures/open-ontologies/**"
+      - "scripts/verify-open-ontologies-live.py"
+      - ".github/workflows/open-ontologies-integration.yml"
+  push:
+    branches: [main]
+    paths:
+      - "govcheck/open_ontologies.py"
+      - "govcheck/semantic_mapping_rdf.py"
+      - "govcheck/formal/ontologies/semantic-mapping-profile-v1.ttl"
+      - "formal/fixtures/semantic-mapping-profile.example.json"
+      - "tests/test_semantic_mapping_rdf.py"
+      - "tests/fixtures/open-ontologies/**"
+      - "scripts/verify-open-ontologies-live.py"
+      - ".github/workflows/open-ontologies-integration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  live-rdfs-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pinned upstream v2.1.0 binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/open-ontologies"
+          cd "$RUNNER_TEMP/open-ontologies"
+          curl --fail --location --retry 3 --output open-ontologies https://github.com/fabio-rovai/open-ontologies/releases/download/v2.1.0/open-ontologies-x86_64-unknown-linux-gnu
+          curl --fail --location --retry 3 --output oo-cert https://github.com/fabio-rovai/open-ontologies/releases/download/v2.1.0/oo-cert-x86_64-unknown-linux-gnu
+          echo "ead03c7148a66ea0fe01cbdaa289d47361c2a4d54619a60f805a72a2c57e81bb  open-ontologies" | sha256sum --check
+          echo "68223b4db193783a52bd2810a66ce2ad3a3780f963a5ef84753564c051e3e532  oo-cert" | sha256sum --check
+          chmod 0755 open-ontologies oo-cert
+          echo "OPEN_ONTOLOGIES=$PWD/open-ontologies" >> "$GITHUB_ENV"
+          echo "OO_CERT=$PWD/oo-cert" >> "$GITHUB_ENV"
+      - name: Run real reasoning and certificate checks
+        run: python3 scripts/verify-open-ontologies-live.py

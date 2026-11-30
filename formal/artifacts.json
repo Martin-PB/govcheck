@@ -889,6 +889,23 @@
       },
       "sourceReference": "R-225; R-226",
       "status": "implemented-optional-authenticated-receipt"
+    },
+    {
+      "artifactId": "govcheck.semantic-mapping-profile-rdf-v1",
+      "kind": "rdf-vocabulary",
+      "title": "GovCheck descriptive RDF vocabulary for candidate semantic-mapping profiles",
+      "source": "govcheck/formal/ontologies/semantic-mapping-profile-v1.ttl",
+      "documentation": {
+        "en": "docs/architecture/0040-open-ontologies-reasoning-adapter.md",
+        "fr": "docs/architecture/0040-open-ontologies-reasoning-adapter.fr.md"
+      },
+      "status": "implemented-descriptive-vocabulary; non-operative",
+      "limitations": [
+        "types projection metadata nodes only",
+        "does not define source-relation semantics or equivalence to candidate GovCheck relations",
+        "does not adopt any mapping or make a governance decision",
+        "source QName values remain literals and are not expanded"
+      ]
     }
   ]
 }

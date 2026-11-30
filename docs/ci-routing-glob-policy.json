@@ -24,6 +24,10 @@
     {
       "pattern": "formal/tla/GovCheckPijulRemoteBoundary*.cfg",
       "rationale": "Include every bounded TLC configuration for the Pijul remote-boundary model family."
+    },
+    {
+      "pattern": "tests/fixtures/open-ontologies/**",
+      "rationale": "Include all RDF/OWL smoke-test graphs used by the live Open Ontologies engine and certificate-checker integration."
     }
   ]
 }

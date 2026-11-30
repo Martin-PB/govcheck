@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Martin-PB/govcheck/blob/main/formal/schemas/assurance-justification-graph.schema.json",
+  "title": "GovCheck typed assurance justification graph (proposed profile)",
+  "description": "Structural profile for typed claims and evidence. Semantic audit is separate and does not establish truth or authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "graphId",
+    "repository",
+    "claims",
+    "evidence",
+    "links"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "graphId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "candidateRevision"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "candidateRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    }
+  },
+  "$defs": {
+    "artifactSubject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactId",
+        "revision"
+      ],
+      "properties": {
+        "artifactId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumptionId",
+        "statement",
+        "owner",
+        "scope",
+        "validity",
+        "falsificationCondition"
+      ],
+      "properties": {
+        "assumptionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "falsificationCondition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "kind",
+        "proposition",
+        "subject",
+        "scope",
+        "admissibleMethods",
+        "requiredEvidenceIds",
+        "assumptions",
+        "limitations"
+      ],
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 3
+        },
+        "kind": {
+          "enum": [
+            "model-property",
+            "implementation-property",
+            "conformance",
+            "normative-fidelity",
+            "formal-theorem",
+            "acceptance-decision"
+          ]
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "$ref": "#/$defs/artifactSubject"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "admissibleMethods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "empirical-execution",
+              "model-checking",
+              "program-verification",
+              "theorem-proving",
+              "implementation-conformance",
+              "normative-fidelity",
+              "acceptance"
+            ]
+          }
+        },
+        "requiredEvidenceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "methodClass",
+        "subject",
+        "scope",
+        "result",
+        "assumptions",
+        "limitations",
+        "provenance"
+      ],
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "minLength": 3
+        },
+        "methodClass": {
+          "enum": [
+            "empirical-execution",
+            "model-checking",
+            "program-verification",
+            "theorem-proving",
+            "implementation-conformance",
+            "normative-fidelity",
+            "acceptance"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/artifactSubject"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "supports",
+            "refutes",
+            "inconclusive",
+            "unknown",
+            "not-run",
+            "unsupported",
+            "incomplete",
+            "conflict"
+          ]
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "producer",
+            "recordedAt"
+          ],
+          "properties": {
+            "producer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recordedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sourceReference": {
+              "type": "string",
+              "format": "uri-reference"
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "evidenceId",
+        "claimId",
+        "rationale"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "evidenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claimId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

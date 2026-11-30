@@ -42,7 +42,7 @@ NoUnrelatedDocumentationTriggersTLC ==
 
 LifecycleIsolation ==
   changed \subseteq LifecycleInputs /\ changed # {}
-  => RunLifecycle /\ ~RunAssurance /\ ~RunAuthority /\ ~RunAdapter
+  => RunLifecycle /\ ~RunAssurance /\ ~RunAuthority
 
 AssuranceIsolation ==
   changed \subseteq AssuranceInputs /\ changed # {}

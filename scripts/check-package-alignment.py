@@ -59,6 +59,7 @@ META_ONLY_WORKFLOWS = {
     "sacm-native-ingestion.yml",
     "cslib-compatibility.yml",
     "reproduction-audit.yml",
+    "open-ontologies-integration.yml",
 }
 
 # Product-package workflow templates are intentionally not executable at the meta level.

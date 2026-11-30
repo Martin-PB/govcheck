@@ -96,3 +96,11 @@ Cette carte ne prouve pas que les modèles existants se composent, qu'un adaptat
 - [Contrat intermodèles abstrait](intermodel-assurance-authority-contract-2026-11-30.fr.md)
 - [Audit de couverture sémantique du métamodèle](metamodel-semantic-coverage-audit.fr.md)
 - [R-269 — Mappings de raffinement et simulation](../references.fr.md#r-269)
+
+## 10. Tranche d'adaptateur exécutable (candidate)
+
+`formal/tla/GovCheckIntermodelAdapter.tla` et sa configuration finie vérifient désormais un contrat d'état de passerelle typé : sujet exact, sujet/statut d'assurance, principal/révision d'autorité, révision de gouvernance, ID de décision unique et instantanés de décision liés à l'acceptation et à l'application.
+
+L'adaptateur conserve explicitement les révisions d'autorité et de gouvernance dans des domaines distincts, consomme les ID de décision une seule fois dans l'instance bornée et invalide autorisation/acceptation/application lorsque le sujet, l'autorité, la révision de gouvernance, le résultat d'assurance ou la décision change. Le workflow TLC vérifie le typage, la liaison de décision, la solidité de l'acceptation/de l'application, le blocage d'une assurance non résolue et l'historique append-only.
+
+**Limite de portée :** il s'agit d'un contrat d'adaptateur exécutable, pas encore d'une composition des modèles Lifecycle, Assurance, Authority et GovernanceApplicability du dépôt. Il ne démontre pas que les modèles sources concrets produisent ces valeurs typées ni que leurs systèmes de transition simulent cet adaptateur. En particulier, la position de publication de gouvernance et les issues terminales du cycle de vie restent des obligations RM-4/RM-6/RM-7 non résolues. Aucun théorème général de raffinement ni adoption de politique n'est revendiqué.

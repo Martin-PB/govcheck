@@ -1,0 +1,22 @@
+name: TLC — typed inter-model adapter contract
+
+on:
+  pull_request:
+    paths:
+      - 'formal/tla/GovCheckIntermodelAdapter.tla'
+      - 'formal/tla/GovCheckIntermodelAdapter.cfg'
+      - '.github/workflows/tla-intermodel-adapter.yml'
+      - '.github/workflows/tla-model-reusable.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'formal/tla/GovCheckIntermodelAdapter.tla'
+      - 'formal/tla/GovCheckIntermodelAdapter.cfg'
+      - '.github/workflows/tla-intermodel-adapter.yml'
+      - '.github/workflows/tla-model-reusable.yml'
+
+jobs:
+  intermodel-adapter:
+    uses: ./.github/workflows/tla-model-reusable.yml
+    with:
+      model: GovCheckIntermodelAdapter

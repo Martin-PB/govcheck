@@ -152,12 +152,33 @@
         "README.md"
       ],
       "workflows": []
+    },
+    {
+      "name": "AdapterSource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckIntermodelAdapter.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-lifecycle.yml"
+      ]
+    },
+    {
+      "name": "AdapterConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckIntermodelAdapter.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-lifecycle.yml"
+      ]
     }
   ],
   "inputSets": {
     "LifecycleInputs": ".github/workflows/tla-lifecycle.yml",
     "AssuranceInputs": ".github/workflows/tla-assurance.yml",
-    "AuthorityInputs": ".github/workflows/tla-authority.yml"
+    "AuthorityInputs": ".github/workflows/tla-authority.yml",
+    "AdapterInputs": ".github/workflows/tla-lifecycle.yml"
   },
   "sharedTlcCategory": "SharedTLCWorkflow",
   "additionalWorkflowRouting": [

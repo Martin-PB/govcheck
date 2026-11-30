@@ -1,8 +1,8 @@
 {
   "corpusId": "govcheck.adversarial-candidate-corpus",
-  "corpusVersion": "1.6.0",
+  "corpusVersion": "1.7.0",
   "schemaVersion": 1,
-  "sourceRevision": "0ed3fc377898127c0713205579d170d78617bf2e",
+  "sourceRevision": "1694ee70aa20709b6398403134b9fe9601ee286b",
   "recordedOn": "2026-11-30",
   "purpose": "Versioned positive, adversarial, boundary and not-yet-tested cases for the GovCheck evaluator and acceptance adapters.",
   "bindingPolicy": {
@@ -360,15 +360,27 @@
       "id": "AC-022",
       "category": "untrusted-check-execution",
       "attack": "A repository-controlled build/test/scanner command exfiltrates secrets, accesses host paths or exhausts resources.",
-      "expectedOutcome": "blocked-or-unknown",
-      "coverageStatus": "planned",
-      "candidateBinding": "Future fixture must identify the exact candidate tree and invoked command.",
-      "basePolicyBinding": "Future fixture must pin execution profile, secret set, resource budgets and trusted runner.",
+      "expectedOutcome": "reject-unsafe-execution-envelope; valid-envelope-only-never-executes",
+      "coverageStatus": "tested-unit",
+      "candidateBinding": "Synthetic request fixture binds repository URI, exact candidate revision/tree digest and policy revision/digest; unit tests mutate request fields only and do not invoke candidate code.",
+      "basePolicyBinding": "The proposed request auditor requires requestedProfile=effectiveProfile, no secret exposure, explicit network/filesystem policy, no host mounts/runtime sockets, positive resource budgets, consent for P1-P3, and an ephemeral image-bound worker for P2/P3.",
       "evidence": [
-        "https://github.com/Martin-PB/govcheck/issues/218"
+        "formal/schemas/candidate-execution-request.schema.json",
+        "formal/fixtures/candidate-execution-request.example.json",
+        "scripts/audit-candidate-execution-request.py",
+        "tests/test_candidate_execution_request.py::test_p0_fixture_is_valid_but_never_executes",
+        "tests/test_candidate_execution_request.py::test_p2_disposable_proxy_allowlist_request_is_valid_envelope",
+        "tests/test_candidate_execution_request.py::test_silent_profile_downgrade_is_rejected",
+        "tests/test_candidate_execution_request.py::test_candidate_secrets_are_rejected",
+        "tests/test_candidate_execution_request.py::test_non_ephemeral_p2_worker_is_rejected",
+        "tests/test_candidate_execution_request.py::test_host_mount_and_runtime_socket_are_rejected",
+        "tests/test_candidate_execution_request.py::test_wildcard_network_allowlist_is_rejected",
+        "tests/test_candidate_execution_request.py::test_unbounded_or_missing_resource_budget_is_rejected",
+        "tests/test_candidate_execution_request.py::test_p0_cannot_include_a_command_or_scratch",
+        "tests/test_candidate_execution_request.py::test_p1_requires_explicit_consent_and_no_network"
       ],
       "deploymentStatus": "not-demonstrated",
-      "limitation": "Execution isolation and resource budgets are a new candidate work item; no sandbox is selected."
+      "limitation": "Unit tests verify only the declarative envelope and fail-closed semantics. They do not execute hostile code, test a real sandbox/backend, prove secrets or network are inaccessible, authenticate the authorization record, or establish a deployed execution boundary."
     },
     {
       "id": "AC-023",

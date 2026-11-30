@@ -1,0 +1,68 @@
+import tempfile, unittest
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
+from govcheck.open_ontologies import evaluate
+
+class AdapterTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.source = Path(self.tmp.name) / "ontology.ttl"
+        self.source.write_text("@prefix ex: <https://example.test/> .\n", encoding="utf-8")
+    def tearDown(self):
+        self.tmp.cleanup()
+    @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")
+    @patch("govcheck.open_ontologies.run")
+    def test_incomplete_scope_is_unknown(self, mocked, _which):
+        def fake(cmd, **kw):
+            if cmd[-1] == "--version": return CompletedProcess(cmd, 0, "open-ontologies 2.1.0", "")
+            if cmd[-2:] == ["batch", "-"]: return CompletedProcess(cmd, 0, "ok", "")
+            return CompletedProcess(cmd, 0, '{"ok":true}', "")
+        mocked.side_effect = fake
+        result = evaluate(self.source, engine="fake", checker="fake")
+        self.assertEqual(result["result"], "unknown")
+        self.assertIn("scope", result["error"])
+    @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")
+    @patch("govcheck.open_ontologies.run")
+    def test_only_independently_checked_complete_certificate_passes(self, mocked, _which):
+        def fake(cmd, **kw):
+            if cmd[-1] == "--version": return CompletedProcess(cmd, 0, "open-ontologies 2.1.0", "")
+            if cmd[-2:] == ["batch", "-"]:
+                cert = Path(kw["stdin"].split('--certificate "', 1)[1].split('"', 1)[0])
+                cert.mkdir(parents=True)
+                (cert / "scope.tsv").write_text("oo-scope/1\nselector\twhole-store\ncomplete\ttrue\n", encoding="utf-8")
+                (cert / "asserted.tsv").write_text("<s> <p> <o> .\n", encoding="utf-8")
+                (cert / "derivations.tsv").write_text("rdfs9\t<s>\t<p>\t<o> .\n", encoding="utf-8")
+                return CompletedProcess(cmd, 0, "reasoned", "")
+            return CompletedProcess(cmd, 0, '{"ok":true,"theorem":"OOCert.certificate_sound"}', "")
+        mocked.side_effect = fake
+        result = evaluate(self.source, engine="fake", checker="fake")
+        self.assertEqual(result["result"], "pass")
+        self.assertEqual(result["certificate"]["status"], "certificate_accepted")
+    @patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake")
+    @patch("govcheck.open_ontologies.run")
+    def test_checker_refusal_is_failure(self, mocked, _which):
+        def fake(cmd, **kw):
+            if cmd[-1] == "--version": return CompletedProcess(cmd, 0, "open-ontologies 2.1.0", "")
+            if cmd[-2:] == ["batch", "-"]:
+                cert = Path(kw["stdin"].split('--certificate "', 1)[1].split('"', 1)[0])
+                cert.mkdir(parents=True)
+                (cert / "scope.tsv").write_text("oo-scope/1\ncomplete\ttrue\n", encoding="utf-8")
+                (cert / "asserted.tsv").write_text("<s> <p> <o> .\n", encoding="utf-8")
+                (cert / "derivations.tsv").write_text("forged\t<s>\t<p>\t<o> .\n", encoding="utf-8")
+                return CompletedProcess(cmd, 0, "reasoned", "")
+            return CompletedProcess(cmd, 1, '{"ok":false}', "")
+        mocked.side_effect = fake
+        result = evaluate(self.source, engine="fake", checker="fake")
+        self.assertEqual(result["result"], "fail")
+        self.assertEqual(result["certificate"]["status"], "certificate_refused")
+    def test_version_mismatch_is_unknown(self):
+        with patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake"), patch(
+            "govcheck.open_ontologies.run",
+            return_value=CompletedProcess([], 0, "open-ontologies 9.9.9", "")):
+            result = evaluate(self.source, engine="fake", checker="fake")
+        self.assertEqual(result["result"], "unknown")
+        self.assertIn("mismatched", result["error"])
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,6 @@
 # Architecture 0040 — Adaptateur du moteur de raisonnement Open Ontologies
 
-**Statut :** proposition d'implémentation ; l'adaptateur et son contrat sont soumis à examen.\n\n**Référence externe :** [R-259](../references.fr.md#r-259) dans le catalogue des références. Ce document n'adopte pas Open Ontologies comme métamodèle normatif, autorité de politique ou dépendance obligatoire de GovCheck.
+**Statut :** implémenté comme adaptateur facultatif. Le chemin Linux moteur/vérificateur v2.1.0 est exercé en CI réelle, avec vérification des empreintes de release et tests de certificats valides et falsifiés.\n\n**Référence externe :** [R-259](../references.fr.md#r-259) dans le catalogue des références. Ce document n'adopte pas Open Ontologies comme métamodèle normatif, autorité de politique ou dépendance obligatoire de GovCheck.
 
 ## 1. Frontière de décision
 
@@ -43,6 +43,6 @@ Définir OPEN_ONTOLOGIES et OO_CERT pour indiquer des chemins d'exécutables exp
 
 - Définir et justifier une correspondance GovCheck-vers-RDF sans effacer l'identité source de SACM ni l'autorité normative.
 - Lier l'empreinte du graphe, la portée et le certificat au sujet exact du cycle de vie et au contexte de gouvernance.
-- Vérifier le binaire du vérificateur par rapport à une provenance de release/build épinglée séparément.
+- Examiner la provenance de la release amont et la confiance accordée à sa chaîne de publication des binaires.
 - Ajouter des fixtures négatives : RDF mal formé, sémantique de profil incorrecte, substitution de portée et discordance certificat/entrée.
 - Décider séparément si l'adaptateur appartient au package réutilisable et quels dépôts l'activent.

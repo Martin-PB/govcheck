@@ -12,7 +12,7 @@
 | Continuous monitoring and runtime assurance | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, SACM evolution and implementation audits | R-71, R-73, R-128, R-197–R-199 |
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
-| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268 |
+| Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -68,6 +68,7 @@
 | Canonical journal ordering, durable recovery and idempotent retry | R-194–R-196 |
 | Software-engineering ontology networks and ontology-definition metamodels | R-200–R-201 |
 | Repository acceptance boundaries, protected refs and server-side enforcement | R-221–R-226 |
+ 
 
 ## Full reference entries
 
@@ -1919,3 +1920,11 @@
 - **Use:** pins the official `tla2tools.jar` release used for SANY and TLC. The release page publishes the upstream SHA-1 value; GovCheck additionally pins and verifies the exact JAR SHA-256 in its reusable workflow.
 - **Limit:** identifies the tool artifact only. It does not prove a model correct, authenticate a workflow execution, or make TLC model checking a theorem proof.
 - **Cited by:** [Inter-model assurance/authority contract](research/intermodel-assurance-authority-contract-2026-11-30.md).
+
+<a id="r-269"></a>
+### R-269 — TLA+ refinement mappings and simulation
+- **Type:** Primary formal-methods reference.
+- **Primary source:** [Leslie Lamport, *Specifying Systems*, Chapter  refinement and refinement mappings](https://lamport.azurewebsites.net/tla/book.html).
+- **Use:** establishes the distinction between an abstract specification and a concrete implementation, with a refinement mapping that relates concrete states to abstract states and a proof obligation that concrete steps implement abstract steps (or stutter).
+- **Limit:** the general method does not establish a GovCheck-specific mapping, invariant, or implementation correctness. Every abstraction function, domain restriction and assumption must be stated and proved for the models in question.
+- **Cited by:** [Concrete inter-model refinement map](research/intermodel-refinement-map-2026-11-30.md).

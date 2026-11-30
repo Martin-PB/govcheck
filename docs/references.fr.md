@@ -12,7 +12,7 @@
 | Surveillance continue et assurance à l'exécution | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, évolution de SACM et audits d'implémentation | R-71, R-73, R-128, R-197–R-199 |
 | Régimes d'assurance et exigences orientées objectifs | R-35–R-36, R-44, R-92 |
-| Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268 |
+| Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |
@@ -68,6 +68,7 @@
 | Ordre du journal canonique, reprise durable et nouvelles tentatives idempotentes | R-194–R-196 |
 | Réseaux d'ontologies du génie logiciel et métamodèles de définition d'ontologies | R-200–R-201 |
 | Frontières d'acceptation, références protégées et enforcement côté serveur | R-221–R-226 |
+ 
 
 ## Entrées bibliographiques détaillées
 
@@ -1920,3 +1921,11 @@
 - **Utilité :** épingle la release officielle de `tla2tools.jar` utilisée par SANY et TLC. La page de release publie la valeur SHA-1 amont ; GovCheck épingle et vérifie en plus le SHA-256 exact du JAR dans son workflow réutilisable.
 - **Limite :** identifie uniquement l'artefact outil. Ne prouve pas la correction d'un modèle, n'authentifie pas une exécution de workflow et ne transforme pas le model checking TLC en preuve de théorème.
 - **Cité par :** [Contrat intermodèles assurance/autorité](research/intermodel-assurance-authority-contract-2026-11-30.fr.md).
+
+<a id="r-269"></a>
+### R-269 — Mappings de raffinement et simulation TLA+
+- **Type :** Référence primaire en méthodes formelles.
+- **Source primaire :** [Leslie Lamport, *Specifying Systems*, chapitre sur le raffinement et les mappings de raffinement](https://lamport.azurewebsites.net/tla/book.html).
+- **Utilité :** établit la distinction entre spécification abstraite et implémentation concrète, au moyen d'un mapping de raffinement reliant les états concrets aux états abstraits et d'une obligation de preuve selon laquelle les étapes concrètes implémentent les étapes abstraites (ou stuttering).
+- **Limite :** la méthode générale n'établit aucun mapping, invariant ou résultat de correction propre à GovCheck. Chaque fonction d'abstraction, restriction de domaine et hypothèse doit être énoncée et prouvée pour les modèles concernés.
+- **Cité par :** [Carte de raffinement intermodèles concrète](research/intermodel-refinement-map-2026-11-30.fr.md).

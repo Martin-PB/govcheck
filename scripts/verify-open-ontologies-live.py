@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(prefix="govcheck-live-oo-") as td:
     if not lines:
         raise SystemExit("expected at least one derivation")
     fields = lines[0].split("\t")
-    fields[0] = "govcheck-forged-rule"
+    fields[1] = "<https://forged.example/subject>"
     lines[0] = "\t".join(fields)
     forged = Path(td) / "forged.tsv"
     forged.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -1870,7 +1870,7 @@
 - **Primary source:** [gVisor security model](https://gvisor.dev/docs/architecture_guide/security/).
 - **Use:** describes the application-kernel boundary, host-system-call minimization, defense in depth, and reliance on host cgroups/network controls.
 - **Limit:** gVisor does not prevent misuse of resources intentionally exposed to the workload, does not remove host/hypervisor trust, and does not by itself provide secret minimization or a complete egress policy.
-- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
 
 <a id="r-264"></a>
 ### R-264 — Docker rootless mode
@@ -1878,7 +1878,7 @@
 - **Primary source:** [Rootless mode](https://docs.docker.com/engine/security/rootless/).
 - **Use:** documents running both the Docker daemon and containers without root privileges, using user namespaces to reduce daemon/runtime exposure.
 - **Limit:** rootless mode is not a complete sandbox or egress policy; prerequisites, daemon socket access, mounts and effective runtime settings remain relevant.
-- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
 
 <a id="r-265"></a>
 ### R-265 — Docker seccomp profiles
@@ -1886,7 +1886,7 @@
 - **Primary source:** [Seccomp security profiles](https://docs.docker.com/engine/security/seccomp/).
 - **Use:** documents syscall allow-listing and the default profile's reduction of available system calls.
 - **Limit:** seccomp does not express general filesystem-path permissions, resource quotas or complete network egress controls; the effective profile must be verified.
-- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
 
 <a id="r-266"></a>
 ### R-266 — GitHub Actions compromised runners
@@ -1894,7 +1894,7 @@
 - **Primary source:** [Compromised runners](https://docs.github.com/en/actions/concepts/security/compromised-runners).
 - **Use:** documents potential secret/token access, data exfiltration, repository modification and persistence risks after malicious commands execute on a runner; distinguishes fork `pull_request` restrictions from other events.
 - **Limit:** describes GitHub Actions event and runner behavior; does not establish a generic hosted-CI guarantee or sandbox arbitrary repository code.
-- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).
 
 <a id="r-267"></a>
 ### R-267 — GitHub Actions `pull_request_target` security
@@ -1902,4 +1902,4 @@
 - **Primary source:** [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 - **Use:** explains that the privileged workflow uses the base repository's default-branch workflow and warns against checking out or executing pull-request-controlled code in that context.
 - **Limit:** safe behavior still depends on workflow design, token permissions, artifact handling and the code actually executed; the event name alone is not a security guarantee.
-- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md).
+- **Cited by:** [Execution-isolation research](research/check-execution-isolation-2026-11.md); [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.md); [Work portfolio](work-portfolio/work-items.md).

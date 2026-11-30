@@ -48,20 +48,36 @@ jobs:
         working-directory: formal/lean
         run: lake env lean GovCheckCoherence/Reproductions/EmptyDomainPartialMapping.lean
 
-      - name: Report axioms used by prototype theorems
+      - name: Audit complete prototype axiom report and declaration inventory
         working-directory: formal/lean
-        run: lake env lean GovCheckCoherence/AxiomReport.lean
-      - name: Report axioms used by complete evidence-mapping composition
+        run: |
+          set -o pipefail
+          lake env lean GovCheckCoherence/AxiomReport.lean 2>&1 | tee /tmp/govcheck-axiom-report.txt
+          python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-axiom-report.txt --allow propext --allow Classical.choice --allow Quot.sound
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/AxiomReport.lean --input /tmp/govcheck-axiom-report.txt --pretty
+      - name: Audit evidence-mapping composition axiom report and inventory
         working-directory: formal/lean
-        run: lake env lean GovCheckCoherence/EvidenceMappingCompositionAxiomReport.lean
+        run: |
+          set -o pipefail
+          lake env lean GovCheckCoherence/EvidenceMappingCompositionAxiomReport.lean 2>&1 | tee /tmp/govcheck-evidence-composition-axioms.txt
+          python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-evidence-composition-axioms.txt --allow propext --allow Classical.choice --allow Quot.sound
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/EvidenceMappingCompositionAxiomReport.lean --input /tmp/govcheck-evidence-composition-axioms.txt --pretty
 
-      - name: Report axioms used by typed uncertainty and risk semantics
+      - name: Audit risk semantics axiom report and inventory
         working-directory: formal/lean
-        run: lake env lean GovCheckCoherence/RiskSemanticsAxiomReport.lean
+        run: |
+          set -o pipefail
+          lake env lean GovCheckCoherence/RiskSemanticsAxiomReport.lean 2>&1 | tee /tmp/govcheck-risk-semantics-axioms.txt
+          python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-risk-semantics-axioms.txt --allow propext --allow Classical.choice --allow Quot.sound
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/RiskSemanticsAxiomReport.lean --input /tmp/govcheck-risk-semantics-axioms.txt --pretty
 
-      - name: Report axioms used by bridge-composition theorems
+      - name: Audit bridge composition axiom report and inventory
         working-directory: formal/lean
-        run: lake env lean GovCheckCoherence/CompositionAxiomReport.lean
+        run: |
+          set -o pipefail
+          lake env lean GovCheckCoherence/CompositionAxiomReport.lean 2>&1 | tee /tmp/govcheck-composition-axioms.txt
+          python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-composition-axioms.txt --allow propext --allow Classical.choice --allow Quot.sound
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/CompositionAxiomReport.lean --input /tmp/govcheck-composition-axioms.txt --pretty
 
       - name: Build instance-indexed partial-mapping candidate module
         working-directory: formal/lean
@@ -73,6 +89,7 @@ jobs:
           set -o pipefail
           lake env lean GovCheckCoherence/PartialMappingInstanceCandidatesAxiomReport.lean 2>&1 | tee /tmp/govcheck-partial-mapping-candidates.txt
           python3 ../../scripts/audit-lean-axiom-report.py --input /tmp/govcheck-partial-mapping-candidates.txt
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/PartialMappingInstanceCandidatesAxiomReport.lean --input /tmp/govcheck-partial-mapping-candidates.txt --pretty
  
       - name: Confirm axiom audit rejects adversarial sorry and unapproved axiom
         working-directory: formal/lean
@@ -84,3 +101,4 @@ jobs:
             --expect-rejected \
             --require-forbidden sorryAx \
             --require-forbidden injectedFalse
+          python3 ../../scripts/audit-lean-axiom-inventory.py --source GovCheckCoherence/Reproductions/ForbiddenProofArtifact.lean --input /tmp/govcheck-forbidden-proof-axioms.txt --pretty

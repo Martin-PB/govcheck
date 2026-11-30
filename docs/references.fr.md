@@ -12,7 +12,7 @@
 | Surveillance continue et assurance à l'exécution | R-70, R-72, R-75–R-76 |
 | Assurance 2.0, évolution de SACM et audits d'implémentation | R-71, R-73, R-128, R-197–R-199 |
 | Régimes d'assurance et exigences orientées objectifs | R-35–R-36, R-44, R-92 |
-| Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91 |
+| Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |
@@ -26,7 +26,7 @@
 | Sémantique des métamodèles UML/XMI et des spécifications de valeurs | R-197, R-220 |
 | Suivi OMG et historique des sources | R-218 |
 | Protocoles de mémoire de dépôt natifs aux agents | R-219 |
-| Sémantique OWL 2, métamodèles et moteurs externes de raisonnement | R-203, R-205, R-259 |
+| Sémantique et conformité OWL 2 | R-203 |
 | Feuille de route de formalisation et bibliothèque de preuve CSLib | R-123, R-205 |
 | Confiance dans les arguments d'assurance et preuves probabilistes | R-207–R-209, R-214 |
 | Exigences floues et méthodes d'incertitude | R-210–R-211 |
@@ -1905,7 +1905,6 @@
 - **Limite :** le comportement sûr dépend encore de la conception du workflow, des permissions du jeton, du traitement des artefacts et du code exécuté ; le nom de l'événement seul n'est pas une garantie de sécurité.
 - **Cité par :** [Recherche sur l'isolation d'exécution](research/check-execution-isolation-2026-11.fr.md) ; [Architecture 0043](architecture/0043-candidate-controlled-execution-contract.fr.md); [Work portfolio](work-portfolio/work-items.fr.md).
 
-
 <a id="r-259"></a>
 ### R-259 — Moteur de raisonnement Open Ontologies
 - **Cité par :** [Architecture 0040](architecture/0040-open-ontologies-reasoning-adapter.fr.md).
@@ -1913,3 +1912,11 @@
 - **Concepts pertinents :** raisonnement RDF/RDFS/OWL, SHACL, SPARQL, certificats de dérivation et vérificateur Lean exécutable indépendamment.
 - **Usage dans GovCheck :** moteur local facultatif derrière un adaptateur étroit ; le vérificateur de certificats peut fournir une preuve que les dérivations matérialisées suivent des triplets assertés selon les règles encodées choisies.
 - **Limite :** ni l'acceptation du certificat ni la sortie du moteur ne valident les faits assertés, n'autorisent la sémantique de l'ontologie, n'établissent une complétude OWL totale ou ne prennent une décision de gouvernance GovCheck. L'adaptateur ne convertit pas encore les artefacts sources GovCheck/SACM en RDF.
+
+<a id="r-268"></a>
+### R-268 — Release amont TLA+ Tools v1.7.4
+- **Type :** Release officielle amont et inventaire de checksum.
+- **Source primaire :** [TLA+ Tools v1.7.4 — release Xenophanes](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4).
+- **Utilité :** épingle la release officielle de `tla2tools.jar` utilisée par SANY et TLC. La page de release publie la valeur SHA-1 amont ; GovCheck épingle et vérifie en plus le SHA-256 exact du JAR dans son workflow réutilisable.
+- **Limite :** identifie uniquement l'artefact outil. Ne prouve pas la correction d'un modèle, n'authentifie pas une exécution de workflow et ne transforme pas le model checking TLC en preuve de théorème.
+- **Cité par :** [Contrat intermodèles assurance/autorité](research/intermodel-assurance-authority-contract-2026-11-30.fr.md).

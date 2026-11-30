@@ -7,6 +7,8 @@ on:
       - 'formal/tla/GovCheckLifecycle.cfg'
       - 'formal/tla/GovCheckIntermodelAdapter.tla'
       - 'formal/tla/GovCheckIntermodelAdapter.cfg'
+      - 'formal/tla/GovCheckIntermodelAdapter.tla'
+      - 'formal/tla/GovCheckIntermodelAdapter.cfg'
       - 'docs/formal/lifecycle-model.md'
       - 'docs/formal/lifecycle-model.fr.md'
       - '.github/workflows/tla-lifecycle.yml'
@@ -16,6 +18,8 @@ on:
     paths:
       - 'formal/tla/GovCheckLifecycle.tla'
       - 'formal/tla/GovCheckLifecycle.cfg'
+      - 'formal/tla/GovCheckIntermodelAdapter.tla'
+      - 'formal/tla/GovCheckIntermodelAdapter.cfg'
       - 'docs/formal/lifecycle-model.md'
       - 'docs/formal/lifecycle-model.fr.md'
       - '.github/workflows/tla-lifecycle.yml'

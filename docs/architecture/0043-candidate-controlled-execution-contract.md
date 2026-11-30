@@ -153,3 +153,10 @@ Issue #218 remains open for those decisions and for implementation/negative test
 - [R-265 — Docker seccomp](../references.md#r-265)
 - [R-266 — compromised GitHub Actions runners](../references.md#r-266)
 - [R-267 — secure use of pull_request_target](../references.md#r-267)
+
+
+## 11. Machine-checkable request-envelope slice (proposed)
+
+The [`candidate-execution-request.schema.json`](../../formal/schemas/candidate-execution-request.schema.json) and P0 [`candidate-execution-request.example.json`](../../formal/fixtures/candidate-execution-request.example.json) make the proposed execution envelope JSON-Schema-checkable. The [`audit-candidate-execution-request.py`](../../scripts/audit-candidate-execution-request.py) semantic auditor checks requested/effective profile equality (no silent downgrade), no secret exposure, network policy, read-only candidate input, no host mounts/runtime sockets, positive budgets, explicit consent and ephemeral worker/image binding for P2/P3.
+
+The auditor always reports `executionPerformed=false` and `executionAuthorizedByAuditor=false`. Synthetic tests reject secret exposure, wildcard egress, non-ephemeral P2 workers, missing budgets, host mounts, a P0 command and profile downgrade. This tests the **request-envelope contract**, not a sandbox or real runner. AC-022 advances to `tested-unit`; deployment remains `not-demonstrated` and issue #218 remains open.

@@ -1,7 +1,7 @@
-# Adversarial candidate corpus — version 1.6.0
+# Adversarial candidate corpus — version 1.7.0
 
 **Status:** version 1.6.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
-**Snapshot:** corpus v1.6.0 audited against source revision `0ed3fc377898127c0713205579d170d78617bf2e`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
+**Snapshot:** corpus v1.7.0 audited against source revision `0ed3fc377898127c0713205579d170d78617bf2e`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
 **Parent:** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **French:** [Corpus de candidats adversariaux](adversarial-candidate-corpus-v1.fr.md).  
 **Machine-readable manifest:** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -69,3 +69,10 @@ This catalogue does not adopt a new normative rule, modify the branch-protection
 The pinned Lean workflow now captures and audits the output of the main prototype, evidence-mapping composition, risk-semantics and bridge-composition axiom reports, as well as the instance-indexed mapping candidate report and the isolated hostile proof fixture. The new `audit-lean-axiom-inventory.py` compares every explicit `#print axioms` directive in each report source with the captured output and rejects missing, ambiguous, duplicate or unrequested declarations. Unit tests cover each failure mode; AC-024 records this boundary.
 
 This closes the gap between a report source and its captured report, not the broader question of automatic inventory of every declaration in every imported production module. The separate axiom auditor still uses an explicit allow-list for standard Lean axioms and rejects unapproved dependencies. The hosted workflow remains candidate-controlled and is not independently authenticated; no deployment or mandatory forge gate is claimed.
+
+
+## 7. Version 1.7.0 update — AC-022 request-envelope contract
+
+AC-022 now has unit-level coverage for the proposed declarative execution envelope: [schema](../../formal/schemas/candidate-execution-request.schema.json), P0 no-execution fixture, and [semantic auditor](../../scripts/audit-candidate-execution-request.py). The tests reject secret exposure, unrestricted network destinations, host mounts/runtime sockets, missing resource budgets, silent profile downgrade, non-ephemeral P2 workers, and commands attached to P0. A synthetic P2 envelope is accepted as a **valid request shape only**; the auditor explicitly returns `executionPerformed=false` and `executionAuthorizedByAuditor=false`.
+
+This changes AC-022 from planned to `tested-unit`, not to sandbox-tested. No hostile command is executed, no backend is selected, and deployment remains `not-demonstrated`. Architecture 0043 remains proposed and issue #218 remains open for authority/profile adoption and platform-specific containment tests.

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1",
+  "$id": "urn:govcheck:schema:open-ontologies-evaluation:v1",
   "title": "GovCheck Open Ontologies reasoning evaluation",
   "type": "object",
   "required": ["schema", "engine", "checker", "input", "profile", "method", "result", "certificate", "scope", "assumptions", "limitations"],
   "properties": {
-    "schema": {"const": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1"},
+    "schema": {"const": "urn:govcheck:schema:open-ontologies-evaluation:v1"},
     "engine": {"type": "object", "required": ["id", "expected_version", "binary", "binary_sha256"], "properties": {
       "id": {"type": "string", "format": "uri"}, "expected_version": {"type": "string"},
       "binary": {"type": "string"}, "binary_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},

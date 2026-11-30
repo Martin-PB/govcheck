@@ -41,7 +41,7 @@ Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. The o
 
 ## 6. Candidate semantic-mapping profile projection
 
-`govcheck/semantic_mapping_rdf.py` provides a deliberately narrow bridge for the current research-stage semantic-mapping profile format. It serializes profile metadata into a GovCheck-owned RDF vocabulary while preserving source relation identifiers, source versions, endpoint type names, candidate relation identifiers, applicability, authority status, provenance, proof obligations and limitations. Source QNames remain literals: the projection does not expand them into external IRIs, assert `owl:sameAs`/`owl:equivalentProperty`, or activate a candidate correspondence.
+`govcheck/semantic_mapping_rdf.py` provides a deliberately narrow bridge for the current research-stage semantic-mapping profile format. It serializes profile metadata into a GovCheck-owned RDF vocabulary while preserving source relation identifiers, source versions, endpoint type names and cardinalities, candidate relation identifiers, applicability, authority status, provenance digests/timestamps, proof obligations and limitations. Source QNames remain literals: the projection does not expand them into external IRIs, assert `owl:sameAs`/`owl:equivalentProperty`, or activate a candidate correspondence.
 
 The projection refuses profiles not explicitly marked `not-adopted` or not explicitly preserving the source-native payload. It emits a manifest binding the JSON source digest to the generated RDF digest. The RDFS domain/range declarations classify only the projection's metadata nodes (`SemanticMappingProfile`, `SourceRelation`, `CandidateRelation`). They do not assert anything about the truth or semantics of the source relation.
 

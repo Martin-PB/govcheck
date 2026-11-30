@@ -76,7 +76,7 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(result["result"], "unknown")
         self.assertIn("digest", result["error"])
 
-    def test_packaged_example_fixture_validates(self):
+    def test_checker_digest_mismatch_is_unknown(self):\n        with patch("govcheck.open_ontologies.shutil.which", return_value="/usr/bin/fake"), patch(\n            "govcheck.open_ontologies.binary_digest", side_effect=["a" * 64, "b" * 64]):\n            result = evaluate(self.source, engine="fake", checker="fake",\n                              expected_engine_sha256="a" * 64,\n                              expected_checker_sha256="a" * 64)\n        self.assertEqual(result["result"], "unknown")\n        self.assertIn("checker binary digest", result["error"])\n\n    def test_packaged_example_fixture_validates(self):
         import json
         from jsonschema import Draft202012Validator
         root = Path(__file__).resolve().parents[1]

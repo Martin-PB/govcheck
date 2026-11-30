@@ -46,7 +46,7 @@ def parse_scope(path: Path) -> tuple[dict[str, str], list[str], list[tuple[str, 
             excluded.append((parts[1], parts[2]))
             continue
         if len(parts) != 2 or not parts[0]:
-            raise ValueError("scope.tsv contains a malformed record")
+            raise ValueError(f"scope.tsv contains a malformed record: {line!r}")
         key, value = parts
         if key in scope:
             raise ValueError(f"scope.tsv repeats the {key!r} field")

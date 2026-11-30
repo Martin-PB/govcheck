@@ -9,10 +9,16 @@ CONSTANTS
 ASSUME Subjects # {}
 ASSUME Authorities # {}
 ASSUME AuthorityRevisions # {}
+ASSUME NoSubject \notin Subjects
+ASSUME NoAuthority \notin Authorities
+ASSUME NoRevision \notin AuthorityRevisions
+ASSUME "Supported" \in AssuranceStatuses
+ASSUME "Unknown" \in AssuranceStatuses
 ASSUME InitialSubject \in Subjects
 ASSUME InitialAuthority \in Authorities
 ASSUME InitialAuthorityRevision \in AuthorityRevisions
 ASSUME InitialAssuranceStatus \in AssuranceStatuses
+ASSUME HistoryLimit \in Nat
 ASSUME HistoryLimit >= 2
 
 Phases ==

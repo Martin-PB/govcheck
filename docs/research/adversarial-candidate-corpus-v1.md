@@ -1,7 +1,7 @@
-# Adversarial candidate corpus — version 1.7.0
+# Adversarial candidate corpus — version 1.8.0
 
-**Status:** version 1.7.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
-**Snapshot:** corpus v1.7.0 audited against source revision `1694ee70aa20709b6398403134b9fe9601ee286b`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
+**Status:** version 1.8.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
+**Snapshot:** corpus v1.8.0 audited against source revision `9a519db4a65bea115994435898ea70296984900a`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
 **Parent:** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **French:** [Corpus de candidats adversariaux](adversarial-candidate-corpus-v1.fr.md).  
 **Machine-readable manifest:** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -76,3 +76,8 @@ This closes the gap between a report source and its captured report, not the bro
 AC-022 now has unit-level coverage for the proposed declarative execution envelope: [schema](../../formal/schemas/candidate-execution-request.schema.json), P0 no-execution fixture, and [semantic auditor](../../scripts/audit-candidate-execution-request.py). The tests reject secret exposure, unrestricted network destinations, host mounts/runtime sockets, missing resource budgets, silent profile downgrade, non-ephemeral P2 workers, and commands attached to P0. A synthetic P2 envelope is accepted as a **valid request shape only**; the auditor explicitly returns `executionPerformed=false` and `executionAuthorizedByAuditor=false`.
 
 This changes AC-022 from planned to `tested-unit`, not to sandbox-tested. No hostile command is executed, no backend is selected, and deployment remains `not-demonstrated`. Architecture 0043 remains proposed and issue #218 remains open for authority/profile adoption and platform-specific containment tests.
+
+
+## 8. Version 1.8.0 update — malformed execution-envelope inputs
+
+AC-022 now also records negative tests for non-string/list/object/boolean/null profile values and boolean scratch-size limits. The auditor returns structured findings for malformed profile types rather than raising a Python type error, and does not treat `true` as a positive integer budget. These tests improve robustness of the declarative request auditor only; they do not execute candidate code or demonstrate a sandbox/backend. The corpus source snapshot is pinned to `9a519db4a65bea115994435898ea70296984900a`.

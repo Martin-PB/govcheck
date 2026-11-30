@@ -1,7 +1,7 @@
-# Corpus de candidats adversariaux — version 1.7.0
+# Corpus de candidats adversariaux — version 1.8.0
 
-**Statut :** catalogue versionné 1.7.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** corpus v1.7.0 audité sur la révision source `1694ee70aa20709b6398403134b9fe9601ee286b` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Statut :** catalogue versionné 1.8.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
+**Instantané source :** corpus v1.8.0 audité sur la révision source `9a519db4a65bea115994435898ea70296984900a` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -76,3 +76,8 @@ Cela ferme l'écart entre une source de rapport et sa sortie capturée, pas la q
 AC-022 dispose désormais d'une couverture unitaire pour l'enveloppe déclarative d'exécution proposée : [schéma](../../formal/schemas/candidate-execution-request.schema.json), fixture P0 sans exécution et [auditeur sémantique](../../scripts/audit-candidate-execution-request.py). Les tests rejettent exposition de secrets, destinations réseau non restreintes, montages/sockets hôte, budgets manquants, downgrade silencieux, worker P2 non éphémère et commande attachée à P0. Une enveloppe P2 synthétique est acceptée comme **forme de requête valide seulement** ; l'auditeur retourne explicitement `executionPerformed=false` et `executionAuthorizedByAuditor=false`.
 
 AC-022 passe de planned à `tested-unit`, pas à sandbox-tested. Aucun code hostile n'est exécuté, aucun backend n'est choisi et le déploiement reste `not-demonstrated`. L'architecture 0043 reste proposée et l'issue #218 reste ouverte pour l'adoption de l'autorité/profil et les tests de confinement propres à une plateforme.
+
+
+## 8. Mise à jour v1.8.0 — entrées malformées de l'enveloppe d'exécution
+
+AC-022 référence désormais aussi les tests négatifs des valeurs de profil non textuelles (liste, objet, booléen, null) et des limites de scratch booléennes. L'auditeur retourne des constats structurés pour les types de profil malformés au lieu de lever une erreur de type Python, et ne traite plus `true` comme un budget entier positif. Ces tests améliorent uniquement la robustesse de l'auditeur d'enveloppe déclarative ; ils n'exécutent pas de code candidat et ne démontrent aucun sandbox/backend. L'instantané source du corpus est épinglé sur `9a519db4a65bea115994435898ea70296984900a`.

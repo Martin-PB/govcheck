@@ -69,6 +69,8 @@
 | Réseaux d'ontologies du génie logiciel et métamodèles de définition d'ontologies | R-200–R-201 |
 | Frontières d'acceptation, références protégées et enforcement côté serveur | R-221–R-226 |
 
+| Mappings de raffinement intermodèles et simulation | R-269 |
+
 ## Entrées bibliographiques détaillées
 
 ## Registre détaillé des sources
@@ -1920,3 +1922,11 @@
 - **Utilité :** épingle la release officielle de `tla2tools.jar` utilisée par SANY et TLC. La page de release publie la valeur SHA-1 amont ; GovCheck épingle et vérifie en plus le SHA-256 exact du JAR dans son workflow réutilisable.
 - **Limite :** identifie uniquement l'artefact outil. Ne prouve pas la correction d'un modèle, n'authentifie pas une exécution de workflow et ne transforme pas le model checking TLC en preuve de théorème.
 - **Cité par :** [Contrat intermodèles assurance/autorité](research/intermodel-assurance-authority-contract-2026-11-30.fr.md).
+
+<a id="r-269"></a>
+### R-269 — Mappings de raffinement et simulation TLA+
+- **Type :** Référence primaire en méthodes formelles.
+- **Source primaire :** [Leslie Lamport, *Specifying Systems*, chapitre sur le raffinement et les mappings de raffinement](https://lamport.azurewebsites.net/tla/book.html).
+- **Utilité :** établit la distinction entre spécification abstraite et implémentation concrète, au moyen d'un mapping de raffinement reliant les états concrets aux états abstraits et d'une obligation de preuve selon laquelle les étapes concrètes implémentent les étapes abstraites (ou stuttering).
+- **Limite :** la méthode générale n'établit aucun mapping, invariant ou résultat de correction propre à GovCheck. Chaque fonction d'abstraction, restriction de domaine et hypothèse doit être énoncée et prouvée pour les modèles concernés.
+- **Cité par :** [Carte de raffinement intermodèles concrète](research/intermodel-refinement-map-2026-11-30.fr.md).

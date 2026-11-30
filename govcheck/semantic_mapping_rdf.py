@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 PROJECTION_ID = "govcheck.semantic-mapping-profile-rdf/1"
-GC = "https://govcheck.dev/vocab/semantic-mapping-profile#"
-BASE = "https://govcheck.dev/id/semantic-mapping-profile/"
+GC = "urn:govcheck:vocab:semantic-mapping-profile#"
+BASE = "urn:govcheck:semantic-mapping-profile:"
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -42,7 +42,7 @@ def render_profile(profile: dict) -> str:
     profile_uri = BASE + quote(profile["profileId"], safe=".-_")
     source_uri, candidate_uri = profile_uri + "/source", profile_uri + "/candidate"
     lines = [
-        "@prefix gc: <https://govcheck.dev/vocab/semantic-mapping-profile#> .",
+        "@prefix gc: <urn:govcheck:vocab:semantic-mapping-profile#> .",
         "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
         "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
         "",

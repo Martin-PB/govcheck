@@ -54,6 +54,7 @@ def render_profile(profile: dict) -> str:
         "gc:sourceRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:SourceRelation .",
         "gc:candidateRelation rdfs:domain gc:SemanticMappingProfile ; rdfs:range gc:CandidateRelation .",
         "",
+        f"{iri(profile_uri)} gc:schemaVersion {literal(profile.get('schemaVersion', 1))}^^xsd:integer ;",
         f"{iri(profile_uri)} gc:profileId {literal(profile['profileId'])} ;",
         f"    gc:profileRevision {literal(profile['profileRevision'])} ;",
         f"    gc:status {literal(profile['status'])} ;",
@@ -88,8 +89,25 @@ def render_profile(profile: dict) -> str:
         lines.append(f"{iri(profile_uri)} gc:proofObligation {literal(value)} .")
     for value in profile["limitations"]:
         lines.append(f"{iri(profile_uri)} gc:limitation {literal(value)} .")
-    if profile["provenance"].get("sourceFragment"):
-        lines.append(f"{iri(profile_uri)} gc:sourceFragment {literal(profile['provenance']['sourceFragment'])} .")
+    for cardinality_name, cardinality in (
+        ("source", profile["sourceRelation"].get("sourceCardinality")),
+        ("target", profile["sourceRelation"].get("targetCardinality")),
+    ):
+        if cardinality is None:
+            continue
+        lines.append(f"{iri(source_uri)} gc:{cardinality_name}CardinalityMinimum {literal(cardinality['minimum'])}^^xsd:integer .")
+        maximum = cardinality.get("maximum")
+        if maximum is None:
+            lines.append(f"{iri(source_uri)} gc:{cardinality_name}CardinalityMaximumUnbounded \"true\"^^xsd:boolean .")
+        else:
+            lines.append(f"{iri(source_uri)} gc:{cardinality_name}CardinalityMaximum {literal(maximum)}^^xsd:integer .")
+    provenance = profile["provenance"]
+    if provenance.get("sourceFragment"):
+        lines.append(f"{iri(profile_uri)} gc:sourceFragment {literal(provenance['sourceFragment'])} .")
+    if provenance.get("sourceDigest"):
+        lines.append(f"{iri(profile_uri)} gc:sourceDigest {literal(provenance['sourceDigest'])} .")
+    if provenance.get("retrievedAt"):
+        lines.append(f"{iri(profile_uri)} gc:retrievedAt {literal(provenance['retrievedAt'])}^^xsd:dateTime .")
     return "\n".join(lines) + "\n"
 
 def project_file(source: Path, destination: Path) -> dict:

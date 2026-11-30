@@ -4,13 +4,13 @@
 
 ## 1. Method and snapshot
 
-The snapshot was collected from GitHub's branch and pull-request APIs on 2026-11-30. It includes **56 branch refs**, **0 open pull requests**, and the closed PR records returned by the paginated API. The association auditor is [`scripts/audit-branch-inventory.py`](../../scripts/audit-branch-inventory.py); it never deletes a branch and marks every deletion as unauthorized by the audit.
+The snapshot was collected from GitHub's branch and pull-request APIs on 2026-11-30. **56 refs were observed**, including the temporary branch carrying this audit; that self-branch is excluded from the assessment. **55 refs are classified**, with **0 open pull requests** at the snapshot. The association auditor is [`scripts/audit-branch-inventory.py`](../../scripts/audit-branch-inventory.py); it never deletes a branch and marks every deletion as unauthorized by the audit.
 
 Classification counts:
 - **1** default branch (`main`) — retain.
 - **49** refs associated with merged PR heads and no open PR head — cleanup-review candidates only.
 - **3** refs associated with closed, unmerged PRs — retain pending diff/history review.
-- **3** refs with no PR association — inspect individually.
+- **2** refs with no PR association — inspect individually.
 
 ## 2. Important correction to the deletion criterion
 
@@ -93,7 +93,6 @@ These three PR heads are #231, #232 and #233. Their PRs are closed without merge
 | Branch | Head SHA | PR association | Disposition |
 |---|---|---|---|
 | `formalize/justification-chain-record-contract-2026-11-29` | `2dd60be3748dbfa46b83a7e9f778eece3680c2e9` | none | 0 commits ahead / 3 behind main; no unique commits; owner-approved cleanup candidate after tree check |
-| `maintenance/refresh-branch-audit-2026-11-30` | `1a884076d96d1a12b2b7d0b22c4bb1d4eeb2f688` | none | no PR association; manual review |
 | `verification/tlc-report-replay-binding-2026-11-29` | `97e1761cb230e9bbef3517ca4af5e6a6e9ddf156` | none | 8 commits ahead / 87 behind main; preserve and inspect unique TLC report-manifest work |
 
 The TLC report-replay branch has **8 commits ahead and 87 behind** the current main snapshot; it contains unique work and must be retained for review. The justification-chain-record branch is **0 ahead and 3 behind**; it has no unique commits relative to main, but cleanup still requires owner approval and a final tree check.
@@ -108,7 +107,7 @@ gh api --paginate --slurp 'repos/Martin-PB/govcheck/pulls?state=all&per_page=100
 python3 scripts/audit-branch-inventory.py --branches /tmp/govcheck-branches.json --pulls /tmp/govcheck-pulls.json --default-branch main --pretty > /tmp/govcheck-branch-inventory.json
 ```
 
-For the two unassociated refs, the comparison snapshot was queried against main using their exact SHAs:
+Exclude the temporary audit branch from the classification when reproducing this snapshot. For the two unassociated refs, the comparison snapshot was queried against main using their exact SHAs:
 - `2dd60be3748dbfa46b83a7e9f778eece3680c2e9`: ahead 0, behind 3.
 - `97e1761cb230e9bbef3517ca4af5e6a6e9ddf156`: ahead 8, behind 87.
 

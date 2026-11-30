@@ -17,7 +17,7 @@ The adapter consumes an explicit RDF/OWL document. It does not yet translate Gov
 5. It emits a machine-readable GovCheck evaluation with input digest, engine/checker identity and digest, version, profile, scope, counts, checker output, assumptions and limitations.
 6. Exit status is 0 only for an accepted certificate, 1 for an explicit certificate refusal, and 2 for unavailable, incomplete, mismatched or otherwise unknown execution.
 
-The adapter defaults to Open Ontologies 2.1.0. A version change requires review and an explicit override; the report records the actual version string. The checker is independently installed/configured (OO_CERT or --checker); it is not silently downloaded or built during a governance check.
+The adapter defaults to Open Ontologies 2.1.0 and pins both the engine and `oo-cert` Linux release executables by the SHA-256 digests published for v2.1.0. The upstream CLI does not expose a `--version` option, so the adapter establishes release identity by exact binary digest rather than relying on a guessed version command. A version or build change requires review and explicit digest overrides (`--expected-engine-sha256`, `--expected-checker-sha256`); an absent or mismatched digest remains unknown. The checker is independently installed/configured (OO_CERT or --checker); it is not silently downloaded or built during a governance check.
 
 ## 3. Assurance semantics
 
@@ -27,7 +27,7 @@ Fail means the independent checker explicitly refused the certificate. Unknown i
 
 ## 4. Trust boundary and residual risks
 
-The adapter uses a temporary working directory and does not accept a certificate supplied by an untrusted caller: the engine creates the files and the configured checker evaluates them in the same invocation. The checker executable itself remains a trust anchor; its path and SHA-256 are recorded but the adapter does not establish that it is the intended Lean-built checker. Deployment must pin and independently govern that executable.
+The adapter uses a temporary working directory and does not accept a certificate supplied by an untrusted caller: the engine creates the files and the configured checker evaluates them in the same invocation. The checker executable itself remains a trust anchor; the adapter now compares its SHA-256 to the pinned upstream release digest and records both expected and observed values. This establishes byte identity with the published asset, not the soundness of the release pipeline or the Lean source/build provenance. Deployment must still govern the trust in that upstream release.
 
 The adapter currently handles one explicit RDF/OWL file. It does not infer a complete graph from a directory, network endpoint, SACM XMI, or GovCheck JSON. It does not yet bind a certificate to a GovCheck lifecycle subject, governance revision, repository tree, authority context or journal position. It is therefore an analysis adapter, not an acceptance gate.
 
@@ -37,7 +37,7 @@ Install the upstream open-ontologies 2.1.0 binary and build/install the matching
 
     python3 -m govcheck.open_ontologies path/to/ontology.ttl --profile owl-rl --out evaluation.json
 
-Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. Tests mock both executables and exercise accepted, refused, incomplete-scope and version-mismatch cases; they do not claim upstream binaries ran in CI.
+Set OPEN_ONTOLOGIES and OO_CERT to explicit executable paths where needed. The ordinary unit tests mock both executables. A separate path-filtered GitHub Actions workflow downloads the v2.1.0 Linux assets, verifies their published SHA-256 digests, runs a real RDFS derivation through the adapter, and checks both acceptance and deliberate certificate forgery refusal.
 
 ## 6. Next obligations
 

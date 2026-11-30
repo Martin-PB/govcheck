@@ -44,6 +44,9 @@ class SemanticMappingRdfTests(unittest.TestCase):
             self.assertEqual(manifest["projection"], PROJECTION_ID)
             self.assertEqual(manifest["source_sha256"], __import__("hashlib").sha256(self.fixture.read_bytes()).hexdigest())
             self.assertEqual(manifest["output_sha256"], __import__("hashlib").sha256(out.read_bytes()).hexdigest())
+            vocabulary = Path(manifest["vocabulary"])
+            self.assertTrue(vocabulary.is_file())
+            self.assertEqual(manifest["vocabulary_sha256"], __import__("hashlib").sha256(vocabulary.read_bytes()).hexdigest())
             self.assertEqual(manifest["adoption_status"], "not-adopted")
             self.assertIn("metadata-only", manifest["semantic_claim"])
 

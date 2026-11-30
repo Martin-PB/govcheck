@@ -26,10 +26,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Download pinned tla2tools (v1.7.4, checksum-verified)
+      - name: Download pinned tla2tools from upstream GitHub release (v1.7.4)
         run: |
-          curl -fsSL -o tla2tools.jar https://downloads.sourceforge.net/project/tlaplus.mirror/v1.7.4/tla2tools.jar
+          curl --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 20 --max-time 180 -fsSL \\
+            -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
           echo "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  tla2tools.jar" | sha256sum -c -
+          echo "bee4a54f3ee3d4afc347c3240ec2d9e93b075104  tla2tools.jar" | sha1sum -c -
           sha256sum tla2tools.jar | tee tla2tools.sha256
       - name: Run SANY parse and semantic check
         id: sany

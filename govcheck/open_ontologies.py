@@ -8,6 +8,8 @@ import argparse, hashlib, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 
 ENGINE_VERSION = "2.1.0"
+ENGINE_SHA256 = "ead03c7148a66ea0fe01cbdaa289d47361c2a4d54619a60f805a72a2c57e81bb"
+CHECKER_SHA256 = "68223b4db193783a52bd2810a66ce2ad3a3780f963a5ef84753564c051e3e532"
 PROFILES = ("rdfs", "owl-rl", "owl-rl-ext")
 
 def sha256(path: Path) -> str:
@@ -40,14 +42,16 @@ def run(command, *, stdin=None):
                           check=False, timeout=600)
 
 def evaluate(source: Path, *, engine: str, checker: str, profile: str = "owl-rl",
-             expected_version: str = ENGINE_VERSION) -> dict:
+             expected_version: str = ENGINE_VERSION,
+             expected_engine_sha256: str = ENGINE_SHA256,
+             expected_checker_sha256: str = CHECKER_SHA256) -> dict:
     source = source.resolve()
     report = {
         "schema": "https://govcheck.dev/schemas/open-ontologies-evaluation-v1",
         "engine": {"id": "https://github.com/fabio-rovai/open-ontologies",
-                   "expected_version": expected_version, "binary": engine,
+                   "expected_version": expected_version, "expected_binary_sha256": expected_engine_sha256, "binary": engine,
                    "binary_sha256": binary_digest(engine)},
-        "checker": {"id": "open-ontologies/oo-cert", "binary": checker,
+        "checker": {"id": "open-ontologies/oo-cert", "expected_binary_sha256": expected_checker_sha256, "binary": checker,
                     "binary_sha256": binary_digest(checker)},
         "input": {"path": str(source), "sha256": sha256(source) if source.is_file() else None},
         "profile": profile, "method": "analysis", "result": "unknown",
@@ -79,11 +83,15 @@ def evaluate(source: Path, *, engine: str, checker: str, profile: str = "owl-rl"
         cert_dir, data_dir = work / "certificate", work / "store"
         batch = f'load "{local_source}"\nreason --profile {profile} --certificate "{cert_dir}"\n'
         try:
-            version = run([engine, "--version"])
-            version_text = (version.stdout or version.stderr).strip()
-            report["engine"]["version_output"] = version_text
-            if version.returncode or expected_version not in version_text:
-                report["error"] = "engine version unavailable or mismatched"; return report
+            # The upstream 2.1.0 CLI does not implement --version. Pin the
+            # exact release executable instead of guessing its version output.
+            engine_digest = report["engine"]["binary_sha256"]
+            checker_digest = report["checker"]["binary_sha256"]
+            report["engine"]["version_output"] = "version identity established by the pinned release binary SHA-256"
+            if engine_digest != expected_engine_sha256:
+                report["error"] = "engine binary digest is unavailable or mismatched"; return report
+            if checker_digest != expected_checker_sha256:
+                report["error"] = "checker binary digest is unavailable or mismatched"; return report
             reasoning = run([engine, "--no-connect", "--data-dir", str(data_dir), "batch", "-"], stdin=batch)
             report["engine"].update({"exit_code": reasoning.returncode,
                                      "stdout": reasoning.stdout[-12000:],
@@ -139,10 +147,14 @@ def main(argv=None):
     p.add_argument("--checker", default=os.environ.get("OO_CERT", "oo-cert"))
     p.add_argument("--profile", choices=PROFILES, default="owl-rl")
     p.add_argument("--expected-version", default=ENGINE_VERSION)
+    p.add_argument("--expected-engine-sha256", default=ENGINE_SHA256)
+    p.add_argument("--expected-checker-sha256", default=CHECKER_SHA256)
     p.add_argument("--out", type=Path)
     a = p.parse_args(argv)
     result = evaluate(a.ontology, engine=a.engine, checker=a.checker,
-                      profile=a.profile, expected_version=a.expected_version)
+                      profile=a.profile, expected_version=a.expected_version,
+                      expected_engine_sha256=a.expected_engine_sha256,
+                      expected_checker_sha256=a.expected_checker_sha256)
     rendered = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

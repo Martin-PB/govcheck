@@ -180,3 +180,10 @@ No answer is adopted by this report. Issue #218 remains a design candidate.
 - [Architecture 0006 — Threat and Trust Model](../architecture/0006-threat-and-trust-model.md)
 - [Threat-model coverage audit](threat-model-coverage-audit-2026-11-28.md)
 - [Issue #218 — execution isolation candidate](https://github.com/Martin-PB/govcheck/issues/218)
+
+
+## Mise à jour du 2026-11-30 — profil d'exécution et risques de runner
+
+Les sources officielles complémentaires R-263–R-267 renforcent les limites de chaque mécanisme : gVisor réduit l'exposition directe au noyau hôte mais dépend encore des contrôles cgroups/réseau ; Docker rootless réduit les privilèges du daemon sans constituer un sandbox complet ; seccomp réduit la surface d'appels système sans exprimer une politique générale de chemins ou de quotas. GitHub documente explicitement les risques de secrets/jetons, d'exfiltration et de modification du dépôt après exécution de commandes malveillantes, ainsi que le risque de « pwn request » lorsqu'un workflow privilégié `pull_request_target` exécute du code contrôlé par une PR. Voir [R-263](../references.md#r-263) à [R-267](../references.md#r-267).
+
+L'Architecture 0043 EN/FR transforme la recherche en contrat candidat : P0 sans exécution comme repli recommandé ; P1 exécution locale restreinte et explicitement consentie ; P2 worker éphémère isolé si le code public doit tourner ; P3 microVM/VM pour les risques élevés. Elle exige absence de secrets par défaut, réseau désactivé par défaut, budgets explicites, sortie hostile, collecteur séparé et refus de downgrade silencieux. Aucun backend ni profil n'est adopté et aucune revendication de sandbox n'est faite.

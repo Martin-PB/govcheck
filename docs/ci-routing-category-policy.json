@@ -212,6 +212,26 @@
       "workflows": [
         ".github/workflows/tla-authority.yml"
       ]
+    },
+    {
+      "name": "AuthorityGovernanceRefinementSource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceRefinement.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "AuthorityGovernanceRefinementConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceRefinement.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
     }
   ],
   "inputSets": {

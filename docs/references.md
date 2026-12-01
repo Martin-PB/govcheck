@@ -13,6 +13,7 @@
 | Assurance 2.0, SACM evolution and implementation audits | R-71, R-73, R-128, R-197–R-199 |
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
 | Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
+| Formal inter-model synchronization and logical journal | R-270 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -1932,7 +1933,7 @@
 <a id="r-270"></a>
 ### R-270 — Position-bound authority/governance bridge model
 - **Type:** Internal executable formal model and source specification.
-- **Primary artefacts:** [TLA+ model](../formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [TLC configuration](../formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
+- **Primary sources:** [TLA+ model](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
 - **Use:** bounded exploration of authority succession, decision-time authority/revision binding, publication invalidation after succession, cancellation, and a shared append-only logical journal.
 - **Limit:** an abstract bridge model only; it is not a composition or refinement of the existing Authority/GovernanceApplicability models and does not establish concrete repository behavior.
 - **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md).

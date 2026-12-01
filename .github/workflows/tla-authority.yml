@@ -7,6 +7,8 @@ on:
       - 'formal/tla/GovCheckAuthority.cfg'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.tla'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg'
+      - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.tla'
+      - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg'
       - 'docs/architecture/0023-bootstrap-governance-authority.md'
       - 'docs/architecture/0023-bootstrap-governance-authority.fr.md'
       - '.github/workflows/tla-authority.yml'

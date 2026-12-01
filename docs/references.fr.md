@@ -1933,7 +1933,7 @@
 <a id="r-270"></a>
 ### R-270 — Modèle-pont positionné autorité/gouvernance
 - **Type :** Modèle formel exécutable interne et spécification source.
-- **Artefacts primaires :** [Modèle TLA+](../formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [Configuration TLC](../formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
+- **Sources primaires :** [Modèle TLA+](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
 - **Utilité :** exploration bornée de la succession d'autorité, de la liaison principal/révision au moment de la décision, de l'invalidation de publication après succession, de l'annulation et d'un journal logique append-only partagé.
 - **Limite :** modèle-pont abstrait uniquement ; ce n'est ni une composition ni un raffinement des modèles Authority/GovernanceApplicability existants et il n'établit pas le comportement concret du dépôt.
 - **Cité par :** [Dossier de recherche sur la liaison positionnée autorité/gouvernance](research/authority-governance-position-binding-2026-12-01.fr.md).

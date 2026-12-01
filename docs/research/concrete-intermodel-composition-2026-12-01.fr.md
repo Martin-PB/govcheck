@@ -129,3 +129,7 @@ Ce dossier ne prétend pas :
 ## 9. Prochaine étape d'implémentation
 
 La première modification de code devrait traiter la lacune structurelle la plus nette : les décisions de gouvernance doivent être explicitement et vérifiablement liées à l'historique des révisions du modèle Authority à leur position de décision. Ne pas ajouter un invariant d'égalité superficiel entre variables qui évoluent indépendamment. Introduire soit une projection d'autorité partagée et indexée par position, soit une action d'amendement synchronisée, puis tester la succession d'autorité avant de poursuivre vers le modèle produit complet.
+
+## Dossier associé
+
+- [English version](concrete-intermodel-composition-2026-12-01.md)

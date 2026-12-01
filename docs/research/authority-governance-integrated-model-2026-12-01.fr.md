@@ -6,7 +6,7 @@
 
 ## Objet
 
-Le modèle-pont positionné (R-270) représente la succession d'autorité et la liaison des décisions de gouvernance, mais abstrait l'enregistrement d'évaluation. Ce modèle ajoute un cycle borné d'évaluation/autorisation/publication de gouvernance aux mêmes sémantiques synchronisées d'autorité et de journal.
+Le modèle-pont positionné ([R-270](../references.fr.md#r-270)) représente la succession d'autorité et la liaison des décisions de gouvernance, mais abstrait l'enregistrement d'évaluation. Ce modèle ajoute un cycle borné d'évaluation/autorisation/publication de gouvernance aux mêmes sémantiques synchronisées d'autorité et de journal.
 
 Il vise à exposer le parcours complet autorité→décision de gouvernance dans un système de transitions unique avant de tenter un produit formel des modules existants.
 

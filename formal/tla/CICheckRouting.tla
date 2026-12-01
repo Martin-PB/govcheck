@@ -5,7 +5,8 @@ Categories ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
-   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",\n   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
+   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
@@ -13,7 +14,8 @@ ModelSpecific ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
-   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AdapterSource", "AdapterConfig"}
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
+   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AdapterSource", "AdapterConfig"}
 
 VARIABLE changed
 vars == <<changed>>
@@ -28,7 +30,8 @@ AssuranceInputs ==
   {"AssuranceSource", "AssuranceConfig", "AssuranceSemantics", "AssuranceWorkflow"}
 AuthorityInputs ==
   {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
-   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",\n   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AuthorityWorkflow"}
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
+   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AuthorityWorkflow"}
 AdapterInputs ==
   {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 

@@ -38,3 +38,5 @@ If the model checks successfully, the next step is to compare each transition an
 ## Related dossier
 
 - [Version française](authority-governance-position-binding-2026-12-01.fr.md)
+
+Catalogue entry: [R-270](../references.md#r-270).

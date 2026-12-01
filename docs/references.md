@@ -1938,7 +1938,7 @@
 - **Primary sources:** [TLA+ model](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
 - **Use:** bounded exploration of authority succession, decision-time authority/revision binding, publication invalidation after succession, cancellation, and a shared append-only logical journal.
 - **Limit:** an abstract bridge model only; it is not a composition or refinement of the existing Authority/GovernanceApplicability models and does not establish concrete repository behavior.
-- **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md); [Integration migration sequence](research/authority-governance-integration-migration-2026-12-01.md); [Integrated model dossier](research/authority-governance-integrated-model-2026-12-01.md).
+- **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md); [Integration migration sequence](research/authority-governance-integration-migration-2026-12-01.md); [Integrated model dossier](research/authority-governance-integrated-model-2026-12-01.md); [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md).
 
 <a id="r-271"></a>
 ### R-271 — Integrated authority/governance transition model

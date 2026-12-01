@@ -13,6 +13,7 @@
 | Assurance 2.0, évolution de SACM et audits d'implémentation | R-71, R-73, R-128, R-197–R-199 |
 | Régimes d'assurance et exigences orientées objectifs | R-35–R-36, R-44, R-92 |
 | Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
+| Synchronisation intermodèle et journal logique formel | R-270 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |

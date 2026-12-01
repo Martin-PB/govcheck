@@ -78,6 +78,22 @@ AvailableDecisionIds ==
 AppendEvent(event) ==
   journal' = Append(journal, event)
 
+RecordEvaluation ==
+  /\ position < JournalLimit
+  /\ history' = Append(history, "Evaluated")
+  /\ position' = position + 1
+  /\ journal' = Append(journal,
+       [position |-> position + 1,
+        kind |-> "Evaluated",
+        actor |-> NoActor,
+        authority |-> currentAuthority,
+        authorityRevision |-> currentAuthorityRevision,
+        governanceRevision |-> currentGovernance,
+        decision |-> NoDecision])
+  /\ UNCHANGED <<currentAuthority, currentAuthorityRevision, authorityHistory,
+                 currentGovernance, governanceHistory, decisions, pendingDecision,
+                 cancelledDecisionIds, publishedDecisionIds>>
+
 AmendAuthority(actor, nextPrincipal, nextRevision) ==
   /\ position < JournalLimit
   /\ actor = currentAuthority
@@ -189,6 +205,7 @@ CancelPendingDecision ==
                  publishedDecisionIds>>
 
 Next ==
+  \/ RecordEvaluation
   \/ \E actor \in Principals, principal \in Principals,
         revision \in AuthorityRevisions :
        AmendAuthority(actor, principal, revision)
@@ -223,7 +240,7 @@ TypeOK ==
   /\ publishedDecisionIds \subseteq DecisionIds
   /\ cancelledDecisionIds \cap publishedDecisionIds = {}
   /\ journal \in Seq([position : Nat,
-       kind : {"Genesis", "AuthorityAmended", "GovernanceAuthorized",
+       kind : {"Genesis", "Evaluated", "AuthorityAmended", "GovernanceAuthorized",
                "GovernancePublished", "GovernanceDecisionCancelled"},
        actor : {NoActor} \cup Principals,
        authority : Principals,

@@ -4,7 +4,7 @@ EXTENDS FiniteSets
 Categories ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
-   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
+   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",\n   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
@@ -25,7 +25,7 @@ LifecycleInputs ==
 AssuranceInputs ==
   {"AssuranceSource", "AssuranceConfig", "AssuranceSemantics", "AssuranceWorkflow"}
 AuthorityInputs ==
-  {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics", "AuthorityWorkflow"}
+  {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",\n   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AuthorityWorkflow"}
 AdapterInputs ==
   {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 

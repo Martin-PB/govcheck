@@ -26,11 +26,7 @@ La projection préserve les positions logiques et n'utilise pas l'ordre des comm
 
 La transition concrète d'évaluation se projette vers `RecordEvaluation` du pont. Amendement d'autorité, autorisation de gouvernance, publication et annulation se projettent vers leurs transitions-ponts. Les champs supplémentaires d'évaluation sont cachés ; les projections de décision et de journal préservent les champs nécessaires au contrat abstrait.
 
-Le module de raffinement énonce :
-
-`CompositionRefinesBridge == Spec => Bridge!Spec`
-
-et la configuration TLC vérifie cette propriété temporelle sur l'espace d'états fini de la composition. Cela va au-delà de la vérification d'un simple ensemble d'invariants-ponts : chaque comportement concret, après projection, doit satisfaire la spécification-pont, relation de transition et stuttering inclus.
+Le module de raffinement définit `CompositionRefinesBridge == Bridge!Spec`, et la configuration TLC vérifie cette propriété en explorant la composition concrète `Spec` comme modèle. TLC vérifie donc que chaque comportement concret exploré, après projection, satisfait la spécification-pont, relation de transition et stuttering inclus. L'implication est portée par le paramétrage du model checker (`Spec` comme spécification explorée), plutôt que par une implication temporelle contenant une formule d'action.
 
 ## 4. Limites
 

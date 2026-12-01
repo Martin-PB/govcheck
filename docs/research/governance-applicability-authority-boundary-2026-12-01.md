@@ -30,3 +30,5 @@ Do not claim that the current GovernanceApplicability model refines the integrat
 ## 4. Limits
 
 This is a finite, deterministic reachability witness using the integrated candidate model. It does not modify or invalidate the standalone GovernanceApplicability model; that model remains a valid abstraction under its fixed-root-authority assumptions. The witness only establishes that those assumptions do not cover the successor-authority behavior introduced by the integration candidate.
+
+Catalogue entry: [R-273](../references.md#r-273). [French version](governance-applicability-authority-boundary-2026-12-01.fr.md).

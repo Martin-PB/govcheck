@@ -129,3 +129,7 @@ This dossier does not claim:
 ## 9. Immediate next implementation step
 
 The first code change should address the clearest structural gap: governance decisions need an explicit, checkable binding to the Authority model's revision history at their decision position. Do not add a superficial equality invariant over independently evolving variables. Either introduce a shared position-aware authority projection or a synchronized amendment action, and test authority succession before proceeding to the full product model.
+
+## Related dossier
+
+- [Version française](concrete-intermodel-composition-2026-12-01.fr.md)

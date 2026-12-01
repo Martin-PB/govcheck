@@ -35,3 +35,16 @@ This refinement is only from the integrated candidate model to the position-boun
 The mapping and its finite TLC check are not an unbounded theorem. The concrete component-to-composition relation remains a separate obligation.
 
 Catalogue entry: [R-272](../references.md#r-272). [French version](authority-governance-refinement-map-2026-12-01.fr.md).
+
+## 5. Additional component mapping: Authority
+
+The same refinement module projects the integrated authority history to the existing `GovCheckAuthority` component:
+
+- the current principal is identity-mapped;
+- `currentAuthorityRevision` maps to the component's `currentRevision`;
+- each genesis/amendment history entry is reconstructed into the component record shape;
+- the amendment actor is taken from the matching shared-journal event, and the prior principal from the previous authority-history entry.
+
+The property `CompositionRefinesAuthority == Authority!Spec` is configured alongside the bridge property. This checks that governance/evaluation events stutter in the Authority abstraction and authority amendments preserve the component's transition semantics.
+
+This is still a bounded model check. It does not yet relate the existing GovernanceApplicability component to the integrated model.

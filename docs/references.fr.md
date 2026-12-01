@@ -1947,7 +1947,7 @@
 - **Sources primaires :** [Modèle TLA+](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.cfg).
 - **Utilité :** exploration bornée du parcours combiné amendement d'autorité, évaluation de gouvernance, autorisation, publication et annulation sous journal logique partagé.
 - **Limite :** candidat intégré autonome uniquement ; il n'instancie/ne raffine pas les modules Authority et GovernanceApplicability existants et omet les sémantiques d'assurance/preuve et d'application Lifecycle.
-- **Cité par :** [Dossier du modèle intégré autorité/gouvernance](research/authority-governance-integrated-model-2026-12-01.fr.md).
+- **Cité par :** [Dossier du modèle intégré autorité/gouvernance](research/authority-governance-integrated-model-2026-12-01.fr.md) ; [Dossier de mapping de raffinement](research/authority-governance-refinement-map-2026-12-01.fr.md).
 
 <a id="r-272"></a>
 ### R-272 — Mapping de raffinement composition-vers-pont

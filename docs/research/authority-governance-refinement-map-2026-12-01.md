@@ -1,0 +1,39 @@
+# Refinement mapping: integrated authority/governance model to position-bound bridge
+
+**Status:** explicit candidate refinement mapping, checked by TLC as a temporal property; scope is limited to the two GovCheck specifications named here.  
+**Date:** 2026-12-01  
+**Source model:** [R-272](../references.md#r-272).
+
+## 1. Abstract target
+
+The target is `GovCheckAuthorityGovernancePositionBinding`, extended with an abstract `RecordEvaluation` event. Evaluation details are intentionally abstracted away, but the event consumes one shared journal position and preserves the event kind.
+
+The concrete source is `GovCheckAuthorityGovernanceComposition`, which adds evaluation identity, candidate, base/resulting governance revisions and the evaluation-to-decision binding.
+
+## 2. State projection
+
+The refinement module uses an explicit projection:
+
+- authority principal, authority revision, authority history, governance revision/history, position, pending decision, cancelled/published decision IDs are identity projections;
+- each concrete decision is projected to the bridge record `<<id, actor, authorityRevision, priorGovernance, resultingGovernance, decisionPosition>>`;
+- each concrete journal event is projected to the bridge event envelope `<<position, kind, actor, authority, authorityRevision, governanceRevision, decision>>`;
+- bridge `history` is projected from the ordered journal event kinds;
+- evaluation records are hidden state.
+
+The projection preserves logical positions and does not use Git commit order.
+
+## 3. Simulation correspondence
+
+The concrete evaluation transition maps to bridge `RecordEvaluation`. Authority amendment, governance authorization, publication and cancellation map to their bridge transitions. Additional evaluation fields are hidden; the decision and journal projections retain the fields required by the abstract contract.
+
+The refinement module states:
+
+`CompositionRefinesBridge == Spec => Bridge!Spec`
+
+and the TLC configuration checks this temporal property over the finite composition state space. This is stronger than merely checking a set of bridge invariants: it checks that every concrete behavior, after projection, satisfies the bridge specification including its transition relation and stuttering allowance.
+
+## 4. Limits
+
+This refinement is only from the integrated candidate model to the position-bound bridge model. It does not prove that the existing standalone `GovCheckAuthority` or `GovCheckGovernanceApplicability` modules refine the integrated candidate. It also does not establish a refinement to the inter-model adapter or repository implementation.
+
+The mapping and its finite TLC check are not an unbounded theorem. The concrete component-to-composition relation remains a separate obligation.

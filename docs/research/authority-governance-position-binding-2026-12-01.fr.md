@@ -40,3 +40,6 @@ Si le modèle est vérifié, l'étape suivante consiste à comparer chaque trans
 - [English version](authority-governance-position-binding-2026-12-01.md)
 
 Entrée du catalogue : [R-270](../references.fr.md#r-270).
+
+
+Le modèle vérifie aussi la correspondance dans les deux sens entre le journal commun et chaque amendement d'autorité, autorisation de gouvernance, publication de gouvernance et résultat d'annulation. Chaque enregistrement d'historique doit avoir un événement correspondant dans le journal à la même position logique, avec l'acteur, la révision d'autorité/gouvernance et l'identité de décision pertinentes. Les ensembles d'identifiants publiés et annulés doivent correspondre aux historiques et au journal.

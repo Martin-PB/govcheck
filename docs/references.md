@@ -1928,3 +1928,11 @@
 - **Use:** establishes the distinction between an abstract specification and a concrete implementation, with a refinement mapping that relates concrete states to abstract states and a proof obligation that concrete steps implement abstract steps (or stutter).
 - **Limit:** the general method does not establish a GovCheck-specific mapping, invariant, or implementation correctness. Every abstraction function, domain restriction and assumption must be stated and proved for the models in question.
 - **Cited by:** [Concrete inter-model refinement map](research/intermodel-refinement-map-2026-11-30.md).
+
+<a id="r-270"></a>
+### R-270 — Position-bound authority/governance bridge model
+- **Type:** Internal executable formal model and source specification.
+- **Primary artefacts:** [TLA+ model](../formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [TLC configuration](../formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
+- **Use:** bounded exploration of authority succession, decision-time authority/revision binding, publication invalidation after succession, cancellation, and a shared append-only logical journal.
+- **Limit:** an abstract bridge model only; it is not a composition or refinement of the existing Authority/GovernanceApplicability models and does not establish concrete repository behavior.
+- **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md).

@@ -32,3 +32,5 @@ La configuration TLC vérifie la correction des types, la correspondance état c
 Ce module est un candidat de spécification intégrée autonome. Il n'importe ni n'instancie `GovCheckAuthority` ou `GovCheckGovernanceApplicability`, et ne prouve pas que leurs relations de transition existantes raffinent ce modèle. Le modèle d'évaluation est simplifié : actualité des preuves, statut d'assurance, révocation, sémantique de conflit/inconnu et application Lifecycle ne sont pas inclus.
 
 Une exécution TLC réussie ne s'applique qu'à la configuration finie. L'étape suivante est une relation formelle entre états et un produit synchronisé réutilisant ou raffinant les relations de transition réelles des composants, tout en conservant les modèles composants autonomes comme contrôles de régression.
+
+Entrée du catalogue : [R-271](../references.fr.md#r-271). [Version anglaise](authority-governance-integrated-model-2026-12-01.md).

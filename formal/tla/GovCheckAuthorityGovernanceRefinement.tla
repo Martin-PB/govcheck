@@ -25,9 +25,6 @@ Bridge ==
     decisions <- BridgeDecisionView,
     journal <- BridgeJournalView
 
-CompositionRefinesBridge ==
-  Spec => Bridge!Spec
-
-THEOREM Spec => CompositionRefinesBridge
+CompositionRefinesBridge == Bridge!Spec
 
 =============================================================================

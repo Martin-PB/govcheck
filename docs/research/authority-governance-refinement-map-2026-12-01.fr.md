@@ -1,14 +1,14 @@
 # Mapping de raffinement : modèle intégré autorité/gouvernance vers le modèle-pont positionné
 
-**Statut :** mapping de raffinement candidat explicite, vérifié par TLC comme propriété temporelle ; périmètre limité aux deux spécifications GovCheck nommées ici.  
+**Statut :** mapping de raffinement candidat explicite ; sa propriété temporelle est configurée pour validation TLC. Périmètre limité aux deux spécifications GovCheck nommées ici.  
 **Date :** 2026-12-01  
 **Modèle source :** [R-272](../references.fr.md#r-272).
 
 ## 1. Cible abstraite
 
-La cible est `GovCheckAuthorityGovernancePositionBinding`, étendue par un événement abstrait `RecordEvaluation`. Les détails de l'évaluation sont volontairement abstraits, mais l'événement consomme une position du journal partagé et préserve le type d'événement.
+La cible est [R-270](../references.fr.md#r-270), `GovCheckAuthorityGovernancePositionBinding`, étendue par un événement abstrait `RecordEvaluation`. Les détails de l'évaluation sont volontairement abstraits, mais l'événement consomme une position du journal partagé et préserve le type d'événement.
 
-La source concrète est `GovCheckAuthorityGovernanceComposition`, qui ajoute l'identité d'évaluation, le candidat, les révisions de gouvernance de base/résultante et la liaison évaluation-décision.
+La source concrète est [R-271](../references.fr.md#r-271), `GovCheckAuthorityGovernanceComposition`, qui ajoute l'identité d'évaluation, le candidat, les révisions de gouvernance de base/résultante et la liaison évaluation-décision.
 
 ## 2. Projection d'état
 

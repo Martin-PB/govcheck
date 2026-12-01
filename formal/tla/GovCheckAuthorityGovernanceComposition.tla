@@ -294,7 +294,7 @@ TypeOK ==
        evaluation : EvaluationIds \cup {NoEvaluation},
        candidate : Candidates \cup {NoCandidate},
        decision : DecisionIds \cup {NoDecision},
-       resultingGovernance : GovernanceRevisions \cup {NoGovernanceRevision}])
+       resultingGovernance : GovernanceRevisions \cup {NoGovernanceRevision, NoRevision}])
   /\ Len(journal) = position + 1
   /\ Len(journal) <= JournalLimit + 1
 

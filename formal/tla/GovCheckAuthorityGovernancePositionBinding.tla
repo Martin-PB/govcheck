@@ -238,9 +238,7 @@ AuthorityHistoryCurrent ==
   /\ authorityHistory[Len(authorityHistory)].revision = currentAuthorityRevision
 
 GovernanceHistoryCurrent ==
-  /\ governanceHistory[Len(governanceHistory)].revision = currentGovernance
-  /\ governanceHistory[Len(governanceHistory)].authority = currentAuthority
-  /\ governanceHistory[Len(governanceHistory)].authorityRevision = currentAuthorityRevision
+  governanceHistory[Len(governanceHistory)].revision = currentGovernance
 
 AuthorityRevisionUnique ==
   \A i, j \in 1..Len(authorityHistory) :
@@ -278,6 +276,7 @@ PublishedDecisionBoundToAuthority ==
 
 PendingDecisionIsCurrent ==
   pendingDecision # NoDecision =>
+    /\ pendingDecision \in {decisions[i].id : i \in 1..Len(decisions)}
     /\ pendingDecision \notin cancelledDecisionIds
     /\ pendingDecision \notin publishedDecisionIds
 

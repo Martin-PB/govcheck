@@ -7,6 +7,7 @@ Categories ==
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
    "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
    "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
+   "AuthorityGovernanceRefinementSource", "AuthorityGovernanceRefinementConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
@@ -31,7 +32,8 @@ AssuranceInputs ==
 AuthorityInputs ==
   {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
    "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
-   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AuthorityWorkflow"}
+   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
+   "AuthorityGovernanceRefinementSource", "AuthorityGovernanceRefinementConfig", "AuthorityWorkflow"}
 AdapterInputs ==
   {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 

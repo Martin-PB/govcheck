@@ -143,3 +143,5 @@ A successful TLC run on the bridge establishes only the properties of that finit
 - the refinement mapping and its proof obligations are stated separately.
 
 No current model or PR claims these conditions have already been met.
+
+Related model: [R-270](../references.md#r-270). [French version](authority-governance-integration-migration-2026-12-01.fr.md).

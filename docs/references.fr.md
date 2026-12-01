@@ -14,6 +14,7 @@
 | Régimes d'assurance et exigences orientées objectifs | R-35–R-36, R-44, R-92 |
 | Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Synchronisation intermodèle et journal logique formel | R-270 |
+| Modèles intégrés et transitions synchronisées autorité/gouvernance | R-271 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |
@@ -1938,3 +1939,11 @@
 - **Utilité :** exploration bornée de la succession d'autorité, de la liaison principal/révision au moment de la décision, de l'invalidation de publication après succession, de l'annulation et d'un journal logique append-only partagé.
 - **Limite :** modèle-pont abstrait uniquement ; ce n'est ni une composition ni un raffinement des modèles Authority/GovernanceApplicability existants et il n'établit pas le comportement concret du dépôt.
 - **Cité par :** [Dossier de recherche sur la liaison positionnée autorité/gouvernance](research/authority-governance-position-binding-2026-12-01.fr.md) ; [Séquence de migration d'intégration](research/authority-governance-integration-migration-2026-12-01.fr.md).
+
+<a id="r-271"></a>
+### R-271 — Modèle intégré des transitions autorité/gouvernance
+- **Type :** Modèle formel exécutable interne et spécification source.
+- **Sources primaires :** [Modèle TLA+](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.cfg).
+- **Utilité :** exploration bornée du parcours combiné amendement d'autorité, évaluation de gouvernance, autorisation, publication et annulation sous journal logique partagé.
+- **Limite :** candidat intégré autonome uniquement ; il n'instancie/ne raffine pas les modules Authority et GovernanceApplicability existants et omet les sémantiques d'assurance/preuve et d'application Lifecycle.
+- **Cité par :** [Dossier du modèle intégré autorité/gouvernance](research/authority-governance-integrated-model-2026-12-01.fr.md).

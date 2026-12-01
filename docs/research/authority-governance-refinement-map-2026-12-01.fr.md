@@ -33,3 +33,16 @@ Le module de raffinement définit `CompositionRefinesBridge == Bridge!Spec`, et 
 Ce raffinement ne concerne que le modèle intégré candidat vers le modèle-pont positionné. Il ne prouve pas que les modules autonomes existants `GovCheckAuthority` ou `GovCheckGovernanceApplicability` raffinent le modèle intégré. Il n'établit pas non plus un raffinement vers l'adaptateur intermodèle ou l'implémentation du dépôt.
 
 Le mapping et sa vérification TLC finie ne constituent pas un théorème non borné. La relation composants-concrets vers composition reste une obligation distincte.
+
+## 5. Mapping composant supplémentaire : Authority
+
+Le même module de raffinement projette l'historique d'autorité intégré vers le composant existant `GovCheckAuthority` :
+
+- le principal courant est projeté par identité ;
+- `currentAuthorityRevision` correspond au `currentRevision` du composant ;
+- chaque entrée de genèse/amendement est reconstruite dans le format d'enregistrement du composant ;
+- l'acteur de l'amendement provient de l'événement correspondant du journal partagé, et le principal précédent de l'entrée antérieure de l'historique d'autorité.
+
+La propriété `CompositionRefinesAuthority == Authority!Spec` est configurée en parallèle de celle du modèle-pont. Elle vérifie que les événements de gouvernance/évaluation stutter dans l'abstraction Authority et que les amendements d'autorité préservent la sémantique de transition du composant.
+
+Il s'agit toujours d'une vérification de modèle bornée. Elle ne relie pas encore le composant GovernanceApplicability existant au modèle intégré.

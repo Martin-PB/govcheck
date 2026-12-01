@@ -16,7 +16,8 @@ ModelSpecific ==
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
    "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
-   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AdapterSource", "AdapterConfig"}
+   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
+   "AuthorityGovernanceRefinementSource", "AuthorityGovernanceRefinementConfig", "AdapterSource", "AdapterConfig"}
 
 VARIABLE changed
 vars == <<changed>>

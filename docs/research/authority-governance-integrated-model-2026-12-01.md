@@ -31,6 +31,6 @@ The TLC configuration checks type correctness, current/history correspondence, u
 
 This module is a standalone integrated specification candidate. It does **not** import or instantiate `GovCheckAuthority` or `GovCheckGovernanceApplicability`, and does not prove that their existing transition relations refine this model. The evaluation model is simplified: evidence freshness, assurance status, revocation, conflict/unknown semantics and Lifecycle application are not included.
 
-A successful TLC run applies only to the finite configuration. The next step is a formal state relation and synchronized product that reuses or refines the actual component transition relations, with standalone component models retained as regression checks.
+A successful TLC run applies only to the finite configuration. A candidate state projection from this integrated model to the position-bound bridge is defined in [R-272](../references.md#r-272), with a TLC temporal-property check configured. This does not relate the existing standalone component modules to this integrated model. The next step remains a synchronized product that reuses or refines the actual component transition relations, with standalone component models retained as regression checks.
 
 Catalogue entry: [R-271](../references.md#r-271). [French version](authority-governance-integrated-model-2026-12-01.fr.md).

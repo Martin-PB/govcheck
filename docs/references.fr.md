@@ -1950,7 +1950,7 @@
 - **Cité par :** [Dossier du modèle intégré autorité/gouvernance](research/authority-governance-integrated-model-2026-12-01.fr.md) ; [Dossier de mapping de raffinement](research/authority-governance-refinement-map-2026-12-01.fr.md).
 
 <a id="r-272"></a>
-### R-272 — Mapping de raffinement composition-vers-pont
+### R-272 — Mappings de raffinement composition-vers-pont et Authority
 - **Type :** Spécification de raffinement exécutable interne et configuration TLC.
 - **Sources primaires :** [Module de raffinement](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.cfg).
 - **Utilité :** définit une projection d'état du modèle intégré autorité/gouvernance vers le modèle-pont positionné et configure TLC pour vérifier la propriété temporelle de raffinement.

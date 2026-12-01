@@ -336,6 +336,9 @@ PublishedDecisionBinding ==
       /\ decisions[j].actor = governanceHistory[i].authority
       /\ decisions[j].authorityRevision = governanceHistory[i].authorityRevision
       /\ decisions[j].resultingGovernance = governanceHistory[i].revision
+      /\ decisions[j].priorGovernance = governanceHistory[i].predecessor
+      /\ governanceHistory[i].authority = ApplicableAuthority(governanceHistory[i].effectivePosition - 1)
+      /\ governanceHistory[i].authorityRevision = ApplicableAuthorityRevision(governanceHistory[i].effectivePosition - 1)
       /\ decisions[j].decisionPosition < governanceHistory[i].effectivePosition
 
 AuthorityHistoryJournalBinding ==

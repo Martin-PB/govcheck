@@ -38,3 +38,5 @@ Si le modèle est vérifié, l'étape suivante consiste à comparer chaque trans
 ## Dossier associé
 
 - [English version](authority-governance-position-binding-2026-12-01.md)
+
+Entrée du catalogue : [R-270](../references.fr.md#r-270).

@@ -34,3 +34,7 @@ The bounded TLC run explores only the constants in the accompanying configuratio
 ## Next refinement
 
 If the model checks successfully, the next step is to compare each transition and record field with the existing component specifications and define a relation between this bridge state and their states. Only after that relation is explicit should a product specification or refinement theorem be attempted.
+
+## Related dossier
+
+- [Version française](authority-governance-position-binding-2026-12-01.fr.md)

@@ -34,3 +34,7 @@ L'exécution TLC bornée n'explore que les constantes de la configuration jointe
 ## Raffinement ultérieur
 
 Si le modèle est vérifié, l'étape suivante consiste à comparer chaque transition et chaque champ d'enregistrement aux spécifications composants existantes, puis à définir une relation entre l'état du modèle-pont et leurs états. Ce n'est qu'après explicitation de cette relation qu'il faudra tenter une spécification produit ou un théorème de raffinement.
+
+## Dossier associé
+
+- [English version](authority-governance-position-binding-2026-12-01.md)

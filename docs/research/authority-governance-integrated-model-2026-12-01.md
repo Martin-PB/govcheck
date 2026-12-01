@@ -6,7 +6,7 @@
 
 ## Purpose
 
-The position-bound bridge (R-270) models authority succession and governance decision binding but abstracts away the evaluation record. This model adds a bounded governance evaluation/authorization/publication lifecycle to the same synchronized authority/journal semantics.
+The position-bound bridge ([R-270](../references.md#r-270)) models authority succession and governance decision binding but abstracts away the evaluation record. This model adds a bounded governance evaluation/authorization/publication lifecycle to the same synchronized authority/journal semantics.
 
 It is intended to expose the complete authority-to-governance decision path in one transition system before attempting a formal product of the existing modules.
 

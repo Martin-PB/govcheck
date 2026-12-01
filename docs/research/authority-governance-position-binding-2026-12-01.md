@@ -40,3 +40,6 @@ If the model checks successfully, the next step is to compare each transition an
 - [Version française](authority-governance-position-binding-2026-12-01.fr.md)
 
 Catalogue entry: [R-270](../references.md#r-270).
+
+
+The model also checks bidirectional correspondence between the common journal and each authority amendment, governance authorization, governance publication, and cancellation outcome. Each history record must have a matching journal event at the same logical position, with the relevant actor, authority/governance revision and decision identity. The sets of published and cancelled decision IDs are derived consistently from the histories/journal.

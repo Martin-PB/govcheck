@@ -28,3 +28,30 @@ Bridge ==
 CompositionRefinesBridge == Bridge!Spec
 
 =============================================================================
+
+
+AuthorityHistoryView ==
+  [i \in 1..Len(authorityHistory) |->
+    IF i = 1
+    THEN [actor |-> NoActor,
+          priorAuthority |-> NoPrincipal,
+          nextAuthority |-> authorityHistory[i].principal,
+          revision |-> authorityHistory[i].revision,
+          kind |-> "Genesis"]
+    ELSE LET event == journal[authorityHistory[i].effectivePosition + 1]
+         IN [actor |-> event.actor,
+             priorAuthority |-> authorityHistory[i-1].principal,
+             nextAuthority |-> authorityHistory[i].principal,
+             revision |-> authorityHistory[i].revision,
+             kind |-> "Amendment"]]
+
+Authority ==
+  INSTANCE GovCheckAuthority WITH
+    InitialRevision <- InitialAuthorityRevision,
+    Revisions <- AuthorityRevisions,
+    HistoryLimit <- JournalLimit + 1,
+    currentRevision <- currentAuthorityRevision,
+    history <- AuthorityHistoryView
+
+CompositionRefinesAuthority == Authority!Spec
+

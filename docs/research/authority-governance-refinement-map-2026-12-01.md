@@ -26,11 +26,7 @@ The projection preserves logical positions and does not use Git commit order.
 
 The concrete evaluation transition maps to bridge `RecordEvaluation`. Authority amendment, governance authorization, publication and cancellation map to their bridge transitions. Additional evaluation fields are hidden; the decision and journal projections retain the fields required by the abstract contract.
 
-The refinement module states:
-
-`CompositionRefinesBridge == Spec => Bridge!Spec`
-
-and the TLC configuration checks this temporal property over the finite composition state space. This is stronger than merely checking a set of bridge invariants: it checks that every concrete behavior, after projection, satisfies the bridge specification including its transition relation and stuttering allowance.
+The refinement module defines `CompositionRefinesBridge == Bridge!Spec`, and the TLC configuration checks that property while the concrete composition `Spec` is the model being explored. TLC therefore checks that every explored concrete behavior, after projection, satisfies the bridge specification including its transition relation and stuttering allowance. The implication is supplied by the model-checking setup (`Spec` as the checked specification), rather than written as a temporal implication containing an action formula.
 
 ## 4. Limits
 

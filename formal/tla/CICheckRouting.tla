@@ -4,14 +4,16 @@ EXTENDS FiniteSets
 Categories ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
-   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",\n   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
+   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
 ModelSpecific ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
-   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics", "AdapterSource", "AdapterConfig"}
+   "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AdapterSource", "AdapterConfig"}
 
 VARIABLE changed
 vars == <<changed>>
@@ -25,7 +27,8 @@ LifecycleInputs ==
 AssuranceInputs ==
   {"AssuranceSource", "AssuranceConfig", "AssuranceSemantics", "AssuranceWorkflow"}
 AuthorityInputs ==
-  {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",\n   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AuthorityWorkflow"}
+  {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AuthorityWorkflow"}
 AdapterInputs ==
   {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 

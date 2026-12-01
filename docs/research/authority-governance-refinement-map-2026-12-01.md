@@ -1,14 +1,14 @@
 # Refinement mapping: integrated authority/governance model to position-bound bridge
 
-**Status:** explicit candidate refinement mapping, checked by TLC as a temporal property; scope is limited to the two GovCheck specifications named here.  
+**Status:** explicit candidate refinement mapping; its temporal property is configured for TLC validation. Scope is limited to the two GovCheck specifications named here.  
 **Date:** 2026-12-01  
 **Source model:** [R-272](../references.md#r-272).
 
 ## 1. Abstract target
 
-The target is `GovCheckAuthorityGovernancePositionBinding`, extended with an abstract `RecordEvaluation` event. Evaluation details are intentionally abstracted away, but the event consumes one shared journal position and preserves the event kind.
+The target is [R-270](../references.md#r-270), `GovCheckAuthorityGovernancePositionBinding`, extended with an abstract `RecordEvaluation` event. Evaluation details are intentionally abstracted away, but the event consumes one shared journal position and preserves the event kind.
 
-The concrete source is `GovCheckAuthorityGovernanceComposition`, which adds evaluation identity, candidate, base/resulting governance revisions and the evaluation-to-decision binding.
+The concrete source is [R-271](../references.md#r-271), `GovCheckAuthorityGovernanceComposition`, which adds evaluation identity, candidate, base/resulting governance revisions and the evaluation-to-decision binding.
 
 ## 2. State projection
 
@@ -37,3 +37,5 @@ and the TLC configuration checks this temporal property over the finite composit
 This refinement is only from the integrated candidate model to the position-bound bridge model. It does not prove that the existing standalone `GovCheckAuthority` or `GovCheckGovernanceApplicability` modules refine the integrated candidate. It also does not establish a refinement to the inter-model adapter or repository implementation.
 
 The mapping and its finite TLC check are not an unbounded theorem. The concrete component-to-composition relation remains a separate obligation.
+
+Catalogue entry: [R-272](../references.md#r-272). [French version](authority-governance-refinement-map-2026-12-01.fr.md).

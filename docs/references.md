@@ -1946,7 +1946,7 @@
 - **Primary sources:** [TLA+ model](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.cfg).
 - **Use:** bounded exploration of the combined authority-amendment, governance-evaluation, authorization, publication and cancellation path under a shared logical journal.
 - **Limit:** standalone integrated candidate only; it does not instantiate/refine the existing Authority and GovernanceApplicability modules and omits assurance/evidence and Lifecycle application semantics.
-- **Cited by:** [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md).
+- **Cited by:** [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md); [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md).
 
 <a id="r-272"></a>
 ### R-272 — Composition-to-bridge refinement mapping

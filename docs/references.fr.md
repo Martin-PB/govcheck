@@ -1929,3 +1929,11 @@
 - **Utilité :** établit la distinction entre spécification abstraite et implémentation concrète, au moyen d'un mapping de raffinement reliant les états concrets aux états abstraits et d'une obligation de preuve selon laquelle les étapes concrètes implémentent les étapes abstraites (ou stuttering).
 - **Limite :** la méthode générale n'établit aucun mapping, invariant ou résultat de correction propre à GovCheck. Chaque fonction d'abstraction, restriction de domaine et hypothèse doit être énoncée et prouvée pour les modèles concernés.
 - **Cité par :** [Carte de raffinement intermodèles concrète](research/intermodel-refinement-map-2026-11-30.fr.md).
+
+<a id="r-270"></a>
+### R-270 — Modèle-pont positionné autorité/gouvernance
+- **Type :** Modèle formel exécutable interne et spécification source.
+- **Artefacts primaires :** [Modèle TLA+](../formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [Configuration TLC](../formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
+- **Utilité :** exploration bornée de la succession d'autorité, de la liaison principal/révision au moment de la décision, de l'invalidation de publication après succession, de l'annulation et d'un journal logique append-only partagé.
+- **Limite :** modèle-pont abstrait uniquement ; ce n'est ni une composition ni un raffinement des modèles Authority/GovernanceApplicability existants et il n'établit pas le comportement concret du dépôt.
+- **Cité par :** [Dossier de recherche sur la liaison positionnée autorité/gouvernance](research/authority-governance-position-binding-2026-12-01.fr.md).

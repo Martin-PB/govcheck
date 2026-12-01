@@ -310,8 +310,9 @@ PublicationOutcomeBinding ==
 
 CancellationOutcomeBinding ==
   cancelledDecisionIds =
-    {journal[i].decision :
-      i \in 1..Len(journal) /\ journal[i].kind = "GovernanceDecisionCancelled"}
+    {IF journal[i].kind = "GovernanceDecisionCancelled"
+       THEN journal[i].decision ELSE NoDecision : i \in 1..Len(journal)}
+      \ {NoDecision}
 
 PendingDecisionIsCurrent ==
   pendingDecision # NoDecision =>

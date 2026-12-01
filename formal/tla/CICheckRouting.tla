@@ -5,7 +5,7 @@ Categories ==
   {"LifecycleSource", "LifecycleConfig", "LifecycleSemantics",
    "AssuranceSource", "AssuranceConfig", "AssuranceSemantics",
    "AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
-   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",\n   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 
@@ -28,7 +28,7 @@ AssuranceInputs ==
   {"AssuranceSource", "AssuranceConfig", "AssuranceSemantics", "AssuranceWorkflow"}
 AuthorityInputs ==
   {"AuthoritySource", "AuthorityConfig", "AuthoritySemantics",
-   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig", "AuthorityWorkflow"}
+   "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",\n   "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig", "AuthorityWorkflow"}
 AdapterInputs ==
   {"AdapterSource", "AdapterConfig", "LifecycleWorkflow"}
 

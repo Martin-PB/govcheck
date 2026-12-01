@@ -11,6 +11,15 @@ CONSTANTS
 ASSUME RootPrincipal \in Principals
 ASSUME InitialAuthorityRevision \in AuthorityRevisions
 ASSUME InitialGovernanceRevision \in GovernanceRevisions
+ASSUME NoRevision \notin GovernanceRevisions
+ASSUME NoGovernanceRevision \notin GovernanceRevisions
+ASSUME NoDecision \notin DecisionIds
+ASSUME NoEvaluation \notin EvaluationIds
+ASSUME NoCandidate \notin Candidates
+ASSUME NoActor \notin Principals
+ASSUME NoPrincipal \notin Principals
+ASSUME NoAuthorityRevision \notin AuthorityRevisions
+ASSUME NoGovernanceRevision \notin GovernanceRevisions
 ASSUME JournalLimit >= 4
 
 VARIABLES
@@ -145,9 +154,9 @@ Authorize(evalId, actor, decisionId) ==
         authorityRevision |-> currentAuthorityRevision,
         governanceRevision |-> currentGovernance,
         evaluation |-> evalId,
-        candidate |-> CHOOSE i \in 1..Len(evaluations) : evaluations[i].id = evalId,
+        candidate |-> evaluations[CHOOSE i \in 1..Len(evaluations) : evaluations[i].id = evalId].candidate,
         decision |-> decisionId,
-        resultingGovernance |-> CHOOSE i \in 1..Len(evaluations) : evaluations[i].id = evalId])
+        resultingGovernance |-> evaluations[CHOOSE i \in 1..Len(evaluations) : evaluations[i].id = evalId].resultingGovernance])
   /\ UNCHANGED <<currentAuthority, currentAuthorityRevision, authorityHistory,
                  currentGovernance, governanceHistory, evaluations,
                  cancelledDecisionIds, publishedDecisionIds>>
@@ -300,6 +309,8 @@ AuthorityRevisionUnique ==
   \A i, j \in 1..Len(authorityHistory) :
     i # j => authorityHistory[i].revision # authorityHistory[j].revision
 
+AuthorityGovernanceRevisionDomainsDisjoint == AuthorityRevisions \cap GovernanceRevisions = {}
+
 GovernanceRevisionUnique ==
   \A i, j \in 1..Len(governanceHistory) :
     i # j => governanceHistory[i].revision # governanceHistory[j].revision
@@ -355,6 +366,7 @@ DecisionJournalBinding ==
       /\ journal[j].actor = decisions[i].actor
       /\ journal[j].authorityRevision = decisions[i].authorityRevision
       /\ journal[j].governanceRevision = decisions[i].priorGovernance
+      /\ journal[j].resultingGovernance = decisions[i].resultingGovernance
 
 EvaluationJournalBinding ==
   \A i \in 1..Len(evaluations) :
@@ -406,6 +418,7 @@ THEOREM Spec => []AuthorityHistoryCurrent
 THEOREM Spec => []GovernanceHistoryCurrent
 THEOREM Spec => []AuthorityRevisionUnique
 THEOREM Spec => []GovernanceRevisionUnique
+THEOREM Spec => []AuthorityGovernanceRevisionDomainsDisjoint
 THEOREM Spec => []DecisionAuthorityBoundAtPosition
 THEOREM Spec => []EvaluationDecisionBinding
 THEOREM Spec => []PublishedDecisionBinding

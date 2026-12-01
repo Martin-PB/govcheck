@@ -80,7 +80,6 @@ AppendEvent(event) ==
 
 RecordEvaluation ==
   /\ position < JournalLimit
-  /\ history' = Append(history, "Evaluated")
   /\ position' = position + 1
   /\ journal' = Append(journal,
        [position |-> position + 1,

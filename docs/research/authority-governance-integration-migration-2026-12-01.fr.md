@@ -143,3 +143,5 @@ Une exécution TLC réussie sur le modèle-pont établit uniquement les proprié
 - le mapping de raffinement et ses obligations de preuve sont énoncés séparément.
 
 Aucun modèle ni PR actuel ne prétend que ces conditions sont déjà remplies.
+
+Modèle associé : [R-270](../references.fr.md#r-270). [Version anglaise](authority-governance-integration-migration-2026-12-01.md).

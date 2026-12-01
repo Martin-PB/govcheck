@@ -20,13 +20,9 @@ BridgeJournalView ==
      governanceRevision |-> journal[i].governanceRevision,
      decision |-> journal[i].decision]]
 
-BridgeHistoryView ==
-  [i \in 1..Len(journal) |-> journal[i].kind]
-
 Bridge ==
   INSTANCE GovCheckAuthorityGovernancePositionBinding WITH
     decisions <- BridgeDecisionView,
-    history <- BridgeHistoryView,
     journal <- BridgeJournalView
 
 CompositionRefinesBridge ==

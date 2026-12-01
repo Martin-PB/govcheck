@@ -274,6 +274,45 @@ PublishedDecisionBoundToAuthority ==
            /\ decisions[j].resultingGovernance = governanceHistory[i].revision
            /\ decisions[j].decisionPosition < governanceHistory[i].effectivePosition
 
+AuthorityHistoryJournalBinding ==
+  \A i \in 2..Len(authorityHistory) :
+    \E j \in 1..Len(journal) :
+      /\ journal[j].kind = "AuthorityAmended"
+      /\ journal[j].position = authorityHistory[i].effectivePosition
+      /\ journal[j].authority = authorityHistory[i].principal
+      /\ journal[j].authorityRevision = authorityHistory[i].revision
+      /\ journal[j].actor = authorityHistory[i-1].principal
+
+GovernanceHistoryJournalBinding ==
+  \A i \in 2..Len(governanceHistory) :
+    \E j \in 1..Len(journal) :
+      /\ journal[j].kind = "GovernancePublished"
+      /\ journal[j].position = governanceHistory[i].effectivePosition
+      /\ journal[j].authority = governanceHistory[i].authority
+      /\ journal[j].authorityRevision = governanceHistory[i].authorityRevision
+      /\ journal[j].governanceRevision = governanceHistory[i].revision
+      /\ journal[j].decision = governanceHistory[i].decision
+
+DecisionJournalBinding ==
+  \A i \in 1..Len(decisions) :
+    \E j \in 1..Len(journal) :
+      /\ journal[j].kind = "GovernanceAuthorized"
+      /\ journal[j].position = decisions[i].decisionPosition
+      /\ journal[j].decision = decisions[i].id
+      /\ journal[j].actor = decisions[i].actor
+      /\ journal[j].authorityRevision = decisions[i].authorityRevision
+      /\ journal[j].governanceRevision = decisions[i].priorGovernance
+
+PublicationOutcomeBinding ==
+  publishedDecisionIds =
+    {governanceHistory[i].decision :
+      i \in 2..Len(governanceHistory)}
+
+CancellationOutcomeBinding ==
+  cancelledDecisionIds =
+    {journal[i].decision :
+      i \in 1..Len(journal) /\ journal[i].kind = "GovernanceDecisionCancelled"}
+
 PendingDecisionIsCurrent ==
   pendingDecision # NoDecision =>
     /\ pendingDecision \in {decisions[i].id : i \in 1..Len(decisions)}
@@ -310,6 +349,11 @@ THEOREM Spec => []GovernanceHistoryContinuous
 THEOREM Spec => []DecisionAuthorityBoundAtPosition
 THEOREM Spec => []PublishedDecisionBoundToAuthority
 THEOREM Spec => []PendingDecisionIsCurrent
+THEOREM Spec => []AuthorityHistoryJournalBinding
+THEOREM Spec => []GovernanceHistoryJournalBinding
+THEOREM Spec => []DecisionJournalBinding
+THEOREM Spec => []PublicationOutcomeBinding
+THEOREM Spec => []CancellationOutcomeBinding
 THEOREM Spec => []DecisionOutcomeDisjoint
 THEOREM Spec => []JournalPositionsContinuous
 THEOREM Spec => AppendOnly

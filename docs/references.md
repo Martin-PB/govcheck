@@ -1952,6 +1952,6 @@
 ### R-272 — Composition-to-bridge and Authority refinement mappings
 - **Type:** Internal executable refinement specification and TLC configuration.
 - **Primary sources:** [Refinement module](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.cfg).
-- **Use:** defines a state projection from the integrated authority/governance model to the position-bound bridge and configures TLC to check the temporal refinement property.
+- **Use:** defines state projections from the integrated authority/governance model to the position-bound bridge and the existing Authority component; TLC checks both temporal refinement properties.
 - **Limit:** only relates the two abstract GovCheck models in this PR stack; it does not establish refinement from the existing component modules, the inter-model adapter or repository implementation.
 - **Cited by:** [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md); [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md).

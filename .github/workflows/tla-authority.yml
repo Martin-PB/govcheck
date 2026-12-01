@@ -7,6 +7,8 @@ on:
       - 'formal/tla/GovCheckAuthority.cfg'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.tla'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg'
+      - 'formal/tla/GovCheckAuthorityGovernanceComposition.tla'
+      - 'formal/tla/GovCheckAuthorityGovernanceComposition.cfg'
       - 'docs/architecture/0023-bootstrap-governance-authority.md'
       - 'docs/architecture/0023-bootstrap-governance-authority.fr.md'
       - '.github/workflows/tla-authority.yml'
@@ -18,6 +20,8 @@ on:
       - 'formal/tla/GovCheckAuthority.cfg'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.tla'
       - 'formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg'
+      - 'formal/tla/GovCheckAuthorityGovernanceComposition.tla'
+      - 'formal/tla/GovCheckAuthorityGovernanceComposition.cfg'
       - 'docs/architecture/0023-bootstrap-governance-authority.md'
       - 'docs/architecture/0023-bootstrap-governance-authority.fr.md'
       - '.github/workflows/tla-authority.yml'
@@ -33,3 +37,8 @@ jobs:
     uses: ./.github/workflows/tla-model-reusable.yml
     with:
       model: GovCheckAuthorityGovernancePositionBinding
+
+  authority-governance-composition:
+    uses: ./.github/workflows/tla-model-reusable.yml
+    with:
+      model: GovCheckAuthorityGovernanceComposition

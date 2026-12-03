@@ -7,6 +7,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -202,6 +203,142 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(marker_path.read_text(encoding="utf-8"), original)
         self.assertEqual(outside.read_text(encoding="utf-8"), "keep" + chr(10))
         self.assertFalse((self.target / "check.py").exists())
+
+    def test_cli_apply_refuses_symlink_target_root(self):
+        real_target = Path(self.tmp.name) / "real-target"
+        real_target.mkdir()
+        self.target.symlink_to(real_target, target_is_directory=True)
+        with redirect_stdout(io.StringIO()):
+            code = bootstrap.main(["apply", str(self.target), "--capabilities", "check"])
+        self.assertEqual(code, 2)
+        self.assertFalse((real_target / "check.py").exists())
+
+    def _fake_package(self, version, body):
+        root = Path(self.tmp.name) / "fake-package"
+        root.mkdir(exist_ok=True)
+        (root / "check.py").write_text(
+            'VERSION = "' + version + '"' + chr(10) + 'PAYLOAD = "' + body + '"' + chr(10),
+            encoding="utf-8",
+        )
+        return root
+
+    def test_upgrade_updates_only_unchanged_owned_files(self):
+        source = self._fake_package("1.0", "old")
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            first, first_code = bootstrap.apply_plan(self.target, ["check"])
+            self.assertEqual(first_code, 0)
+            (source / "check.py").write_text('VERSION = "2.0"' + chr(10) + 'PAYLOAD = "new"' + chr(10), encoding="utf-8")
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertEqual([a["action"] for a in plan["actions"]], ["update"])
+            plan_path = Path(self.tmp.name) / "upgrade-plan.json"
+            plan_path.write_text(json.dumps(plan), encoding="utf-8")
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"], str(plan_path))
+            self.assertEqual(code, 0)
+            self.assertEqual(result["updated"], ["check.py"])
+            self.assertIn('VERSION = "2.0"', (self.target / "check.py").read_text(encoding="utf-8"))
+            marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(marker["installed"][0]["sha256"], bootstrap.sha256_file(self.target / "check.py"))
+
+    def test_upgrade_preserves_modified_owned_file_as_conflict(self):
+        source = self._fake_package("1.0", "old")
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            _, first_code = bootstrap.apply_plan(self.target, ["check"])
+            self.assertEqual(first_code, 0)
+            (self.target / "check.py").write_text("user edit" + chr(10), encoding="utf-8")
+            (source / "check.py").write_text('VERSION = "2.0"' + chr(10) + 'PAYLOAD = "new"' + chr(10), encoding="utf-8")
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertEqual([a["action"] for a in plan["actions"]], ["conflict"])
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"])
+            self.assertEqual(code, 0)
+            self.assertEqual(result["conflicts_preserved"], ["check.py"])
+            self.assertEqual((self.target / "check.py").read_text(encoding="utf-8"), "user edit" + chr(10))
+            rollback, rollback_code = bootstrap.rollback_target(self.target)
+            self.assertEqual(rollback_code, 0)
+            self.assertEqual(rollback["removed"], [])
+            self.assertEqual((self.target / "check.py").read_text(encoding="utf-8"), "user edit" + chr(10))
+
+    def test_upgrade_does_not_claim_preexisting_identical_unowned_file(self):
+        source = self._fake_package("1.0", "same")
+        self.target.mkdir()
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            (self.target / "check.py").write_bytes((source / "check.py").read_bytes())
+            marker = {
+                "tool": bootstrap.TOOL,
+                "package_version": "0.9",
+                "package_digest": "0" * 64,
+                "capabilities": ["journal"],
+                "installed": [],
+            }
+            (self.target / bootstrap.MARKER_NAME).write_text(json.dumps(marker), encoding="utf-8")
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertEqual([a["action"] for a in plan["actions"]], ["identical"])
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"])
+            self.assertEqual(code, 0)
+            updated_marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(updated_marker["installed"], [])
+            rollback, rollback_code = bootstrap.rollback_target(self.target)
+            self.assertEqual(rollback_code, 0)
+            self.assertTrue((self.target / "check.py").is_file())
+
+    def test_upgrade_preserves_preexisting_unowned_conflicting_file(self):
+        source = self._fake_package("1.0", "package")
+        self.target.mkdir()
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            (self.target / "check.py").write_text("user-owned" + chr(10), encoding="utf-8")
+            marker = {
+                "tool": bootstrap.TOOL,
+                "package_version": "0.9",
+                "package_digest": "0" * 64,
+                "capabilities": ["journal"],
+                "installed": [],
+            }
+            (self.target / bootstrap.MARKER_NAME).write_text(json.dumps(marker), encoding="utf-8")
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertEqual([a["action"] for a in plan["actions"]], ["conflict"])
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"])
+            self.assertEqual(code, 0)
+            self.assertEqual(result["conflicts_preserved"], ["check.py"])
+            self.assertEqual((self.target / "check.py").read_text(encoding="utf-8"), "user-owned" + chr(10))
+            updated_marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(updated_marker["installed"], [])
+
+    def test_upgrade_requires_a_valid_existing_marker(self):
+        source = self._fake_package("1.0", "body")
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertIn("error", plan)
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"])
+            self.assertEqual(code, 2)
+            self.assertIn("marker", result["error"])
+
+    def test_upgrade_rejects_stale_marker_bound_plan(self):
+        source = self._fake_package("1.0", "old")
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            _, first_code = bootstrap.apply_plan(self.target, ["check"])
+            self.assertEqual(first_code, 0)
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            plan_path = Path(self.tmp.name) / "upgrade-plan.json"
+            plan_path.write_text(json.dumps(plan), encoding="utf-8")
+            marker_path = self.target / bootstrap.MARKER_NAME
+            marker = json.loads(marker_path.read_text(encoding="utf-8"))
+            marker["capabilities"] = ["check", "journal"]
+            marker_path.write_text(json.dumps(marker), encoding="utf-8")
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"], str(plan_path))
+            self.assertEqual(code, 2)
+            self.assertIn("stale", result["error"])
+
+    def test_cli_plan_then_upgrade_apply(self):
+        source = self._fake_package("1.0", "old")
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            _, first_code = bootstrap.apply_plan(self.target, ["check"])
+            self.assertEqual(first_code, 0)
+            (source / "check.py").write_text('VERSION = "2.0"' + chr(10) + 'PAYLOAD = "new"' + chr(10), encoding="utf-8")
+            plan_path = Path(self.tmp.name) / "cli-upgrade-plan.json"
+            with redirect_stdout(io.StringIO()):
+                plan_code = bootstrap.main(["plan", str(self.target), "--mode", "upgrade", "--capabilities", "check", "--out", str(plan_path)])
+                apply_code = bootstrap.main(["apply", str(self.target), "--mode", "upgrade", "--capabilities", "check", "--plan", str(plan_path)])
+            self.assertEqual((plan_code, apply_code), (0, 0))
+            self.assertIn('VERSION = "2.0"', (self.target / "check.py").read_text(encoding="utf-8"))
 
     def test_apply_preserves_conflicting_user_content(self):
         victim_dir = self.target / "docs" / "specifications"

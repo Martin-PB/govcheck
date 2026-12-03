@@ -7,17 +7,17 @@ Legacy mode (new, empty repository):
 
 Existing-repository contract (inspect -> plan -> apply -> rollback):
   python3 bootstrap.py inspect TARGET [--out report.json]
-  python3 bootstrap.py plan TARGET [--capabilities a,b] [--out plan.json]
-  python3 bootstrap.py apply TARGET [--capabilities a,b] [--plan plan.json] [--out result.json]
+  python3 bootstrap.py plan TARGET [--mode install|upgrade] [--capabilities a,b] [--out plan.json]
+  python3 bootstrap.py apply TARGET [--mode install|upgrade] [--capabilities a,b] [--plan plan.json] [--out result.json]
   python3 bootstrap.py rollback TARGET [--out result.json]
 
-inspect and plan never mutate the target. apply writes only missing files,
-never overwrites existing content (conflicts are preserved and reported), rejects
-symlink redirection and unsafe rollback paths, is idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
-the package version, the package digest and the installed files; rollback
-removes exactly the installed files whose content still matches the recorded
-digest. Existing ownership records are retained across capability updates; only files actually
-created by GovCheck are marked for rollback. Standard library only.
+inspect and plan never mutate the target. The default install apply writes only
+missing files. Explicit upgrade mode replaces only files previously installed
+by GovCheck whose current digest still matches the ownership marker. Both modes
+preserve user content, reject symlink redirection and unsafe rollback paths, and
+maintain a package-owned marker (.govcheck-bootstrap.json). Rollback removes
+only files actually created by GovCheck whose content still matches the recorded
+digest. Standard library only.
 """
 from __future__ import annotations
 
@@ -249,6 +249,144 @@ def _validated_marker_records(target: Path, entries):
     return records, None
 
 
+
+def build_upgrade_plan(target: Path, capabilities) -> dict:
+    """Plan a safe upgrade of files previously installed and still unmodified."""
+    if target.is_symlink() or (target.exists() and not target.is_dir()):
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "target root is a symlink or not a directory"}
+    marker_path = target / MARKER_NAME
+    if marker_path.is_symlink():
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "bootstrap marker is a symlink"}
+    marker = read_marker(target)
+    if not isinstance(marker, dict) or marker.get("unparsable") or marker.get("tool") != TOOL:
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "no valid GovCheck bootstrap marker; apply the package before upgrading"}
+    records, marker_error = _validated_marker_records(target, marker.get("installed"))
+    if marker_error:
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "bootstrap marker " + marker_error}
+    marker_capabilities = marker.get("capabilities", [])
+    if not isinstance(marker_capabilities, list) or any(not isinstance(item, str) for item in marker_capabilities):
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "bootstrap marker capabilities are malformed"}
+    actions = []
+    for relative in selected_files(capabilities):
+        source = PACKAGE_ROOT / relative
+        destination = target / relative
+        source_digest = sha256_file(source)
+        record = {"path": relative, "source_sha256": source_digest}
+        unsafe = _unsafe_target_component(target, relative)
+        if unsafe:
+            record["action"] = "conflict"
+            record["reason"] = unsafe
+        elif destination.exists() and not destination.is_file():
+            record["action"] = "conflict"
+            record["reason"] = "existing non-file path"
+        elif not destination.exists():
+            record["action"] = "create"
+        else:
+            existing_digest = sha256_file(destination)
+            record["existing_sha256"] = existing_digest
+            if relative in records:
+                record["previous_owned_sha256"] = records[relative]
+                if existing_digest != records[relative]:
+                    record["action"] = "conflict"
+                    record["reason"] = "owned file changed since the last GovCheck apply"
+                elif existing_digest == source_digest:
+                    record["action"] = "identical"
+                else:
+                    record["action"] = "update"
+            elif existing_digest == source_digest:
+                record["action"] = "identical"
+                record["reason"] = "pre-existing identical file is not GovCheck-owned"
+            else:
+                record["action"] = "conflict"
+                record["reason"] = "pre-existing file is not GovCheck-owned"
+        actions.append(record)
+    summary = {}
+    for action in actions:
+        summary[action["action"]] = summary.get(action["action"], 0) + 1
+    return {
+        "tool": TOOL,
+        "mode": "upgrade",
+        "package_version": package_version(),
+        "package_digest": package_digest(),
+        "target": str(target),
+        "capabilities": list(capabilities),
+        "marker_sha256": sha256_file(marker_path),
+        "actions": actions,
+        "summary": summary,
+    }
+
+
+def apply_upgrade_plan(target: Path, capabilities, plan_path=None):
+    """Apply only creates and updates authorized by an unchanged ownership marker."""
+    plan = build_upgrade_plan(target, capabilities)
+    if "error" in plan:
+        return plan, 2
+    if plan_path is not None:
+        try:
+            loaded = json.loads(Path(plan_path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            return {"tool": TOOL, "target": str(target), "error": "cannot read upgrade plan: " + str(exc)}, 2
+        expected = ("mode", "target", "package_digest", "marker_sha256", "capabilities", "actions")
+        if not isinstance(loaded, dict) or any(loaded.get(key) != plan.get(key) for key in expected):
+            return {"tool": TOOL, "target": str(target), "error": "stale or malformed upgrade plan; re-run plan --mode upgrade"}, 2
+
+    marker_path = target / MARKER_NAME
+    if target.is_symlink() or marker_path.is_symlink() or not marker_path.is_file():
+        return {"tool": TOOL, "target": str(target), "error": "target or bootstrap marker changed since upgrade planning"}, 2
+    if sha256_file(marker_path) != plan["marker_sha256"]:
+        return {"tool": TOOL, "target": str(target), "error": "stale upgrade plan: bootstrap marker changed; re-run plan --mode upgrade"}, 2
+    marker = read_marker(target)
+    if not isinstance(marker, dict) or marker.get("tool") != TOOL:
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is invalid or not owned by GovCheck"}, 2
+    records, marker_error = _validated_marker_records(target, marker.get("installed"))
+    if marker_error:
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker " + marker_error}, 2
+    old_capabilities = marker.get("capabilities", [])
+    if not isinstance(old_capabilities, list) or any(not isinstance(item, str) for item in old_capabilities):
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker capabilities are malformed"}, 2
+    created = []
+    updated = []
+    identical = 0
+    conflicts = []
+    for action in plan["actions"]:
+        relative = action["path"]
+        destination = target / relative
+        if action["action"] in ("create", "update"):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((PACKAGE_ROOT / relative).read_bytes())
+            records[relative] = action["source_sha256"]
+            if action["action"] == "create":
+                created.append(relative)
+            else:
+                updated.append(relative)
+        elif action["action"] == "identical":
+            identical += 1
+        else:
+            conflicts.append(relative)
+
+    updated_marker = {
+        "tool": TOOL,
+        "package_version": plan["package_version"],
+        "package_digest": plan["package_digest"],
+        "capabilities": sorted(set(old_capabilities) | set(plan["capabilities"])),
+        "installed": [{"path": path, "sha256": digest} for path, digest in sorted(records.items())],
+        "conflicts": sorted(conflicts),
+    }
+    (target / MARKER_NAME).write_text(json.dumps(updated_marker, indent=2, ensure_ascii=False) + chr(10), encoding="utf-8")
+    result = {
+        "tool": TOOL,
+        "mode": "upgrade",
+        "package_version": plan["package_version"],
+        "package_digest": plan["package_digest"],
+        "target": str(target),
+        "created": sorted(created),
+        "updated": sorted(updated),
+        "already_current": identical,
+        "conflicts_preserved": sorted(conflicts),
+        "marker": MARKER_NAME,
+    }
+    return result, 0
+
 def apply_plan(target: Path, capabilities, plan_path=None):
     if target.is_symlink():
         return {"tool": TOOL, "target": str(target), "error": "target root is a symlink; refusing to write through it"}, 2
@@ -390,12 +528,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python3 bootstrap.py " + command)
     parser.add_argument("target", type=Path, help="target repository root")
     if command in ("plan", "apply"):
+        parser.add_argument("--mode", choices=("install", "upgrade"), default="install", help="plan/apply mode; upgrade only replaces unchanged GovCheck-owned files")
         parser.add_argument("--capabilities", default=None, help="comma-separated subset of: " + ", ".join(DEFAULT_CAPABILITIES))
     if command == "apply":
         parser.add_argument("--plan", default=None, help="plan JSON produced by the plan subcommand; apply aborts if stale")
     parser.add_argument("--out", default=None, help="write the JSON report here")
     args = parser.parse_args(argv[1:])
-    target = args.target.resolve()
+    target = args.target.expanduser().absolute()
     caps = parse_capabilities(getattr(args, "capabilities", None))
     if command == "inspect":
         report = inspect_target(target)
@@ -410,24 +549,39 @@ def main(argv=None) -> int:
         emit(report, args.out, lines)
         return 0
     if command == "plan":
-        report = build_plan(target, caps)
+        mode = getattr(args, "mode", "install")
+        report = build_upgrade_plan(target, caps) if mode == "upgrade" else build_plan(target, caps)
+        if "error" in report:
+            print("plan aborted: " + report["error"])
+            return 2
         s = report["summary"]
         lines = [
-            "plan " + str(target) + " (package " + report["package_version"] + ", digest " + report["package_digest"][:12] + ")",
-            "  create=" + str(s.get("create", 0)) + " identical=" + str(s.get("identical", 0)) + " conflict=" + str(s.get("conflict", 0)),
+            "plan " + mode + " " + str(target) + " (package " + report["package_version"] + ", digest " + report["package_digest"][:12] + ")",
+            "  create=" + str(s.get("create", 0)) + " update=" + str(s.get("update", 0)) + " identical=" + str(s.get("identical", 0)) + " conflict=" + str(s.get("conflict", 0)),
         ]
         emit(report, args.out, lines)
         return 0
     if command == "apply":
-        report, code = apply_plan(target, caps, plan_path=getattr(args, "plan", None))
+        mode = getattr(args, "mode", "install")
+        if mode == "upgrade":
+            report, code = apply_upgrade_plan(target, caps, plan_path=getattr(args, "plan", None))
+        else:
+            report, code = apply_plan(target, caps, plan_path=getattr(args, "plan", None))
         if code != 0:
             print("apply aborted: " + str(report.get("error")))
             return code
-        lines = [
-            "apply " + str(target) + " (package " + report["package_version"] + ", digest " + report["package_digest"][:12] + ")",
-            "  created=" + str(report["created_count"]) + " already_present=" + str(report["already_present"]) + " conflicts_preserved=" + str(len(report["conflicts_preserved"])),
-            "  marker written: " + report["marker"],
-        ]
+        if mode == "upgrade":
+            lines = [
+                "apply upgrade " + str(target) + " (package " + report["package_version"] + ", digest " + report["package_digest"][:12] + ")",
+                "  created=" + str(len(report["created"])) + " updated=" + str(len(report["updated"])) + " already_current=" + str(report["already_current"]) + " conflicts_preserved=" + str(len(report["conflicts_preserved"])),
+                "  marker written: " + report["marker"],
+            ]
+        else:
+            lines = [
+                "apply install " + str(target) + " (package " + report["package_version"] + ", digest " + report["package_digest"][:12] + ")",
+                "  created=" + str(report["created_count"]) + " already_present=" + str(report["already_present"]) + " conflicts_preserved=" + str(len(report["conflicts_preserved"])),
+                "  marker written: " + report["marker"],
+            ]
         for c in report["conflicts_preserved"]:
             lines.append("    conflict preserved: " + c)
         emit(report, args.out, lines)

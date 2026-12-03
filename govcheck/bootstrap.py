@@ -12,8 +12,8 @@ Existing-repository contract (inspect -> plan -> apply -> rollback):
   python3 bootstrap.py rollback TARGET [--out result.json]
 
 inspect and plan never mutate the target. apply writes only missing files,
-never overwrites existing content (conflicts are preserved and reported), is
-idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
+never overwrites existing content (conflicts are preserved and reported), rejects
+symlink redirection and unsafe rollback paths, is idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
 the package version, the package digest and the installed files; rollback
 removes exactly the installed files whose content still matches the recorded
 digest. Standard library only.
@@ -25,7 +25,7 @@ import hashlib
 import json
 import shutil
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 SKIP_DIRS = {"__pycache__", ".git"}
@@ -117,15 +117,52 @@ def selected_files(capabilities) -> list:
     return out
 
 
+
+def _safe_relative_parts(relative: str):
+    """Return safe package-relative path parts, rejecting traversal and foreign separators."""
+    if not isinstance(relative, str) or not relative or "\\" in relative:
+        return None
+    if relative.startswith("/") or (len(relative) >= 2 and relative[1] == ":"):
+        return None
+    parts = relative.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        return None
+    if PurePosixPath(relative).is_absolute():
+        return None
+    return parts
+
+
+def _unsafe_target_component(target: Path, relative: str | None = None):
+    """Return a symlink/non-directory path component that would redirect a write."""
+    if target.is_symlink():
+        return "target root is a symlink"
+    if target.exists() and not target.is_dir():
+        return "target root is not a directory"
+    if relative is None:
+        return None
+    parts = _safe_relative_parts(relative)
+    if parts is None:
+        return "package path is not a safe relative path"
+    current = target
+    for index, part in enumerate(parts):
+        current = current / part
+        if current.is_symlink():
+            return "symlink path component: " + current.relative_to(target).as_posix()
+        if index < len(parts) - 1 and current.exists() and not current.is_dir():
+            return "non-directory parent component: " + current.relative_to(target).as_posix()
+    return None
+
+
 def compute_actions(target: Path, capabilities) -> list:
     actions = []
     for rel in selected_files(capabilities):
         src = PACKAGE_ROOT / rel
         dst = target / rel
         rec = {"path": rel, "source_sha256": sha256_file(src)}
-        if dst.is_symlink():
+        unsafe = _unsafe_target_component(target, rel)
+        if unsafe:
             rec["action"] = "conflict"
-            rec["reason"] = "symlink"
+            rec["reason"] = unsafe
         elif dst.exists() and not dst.is_file():
             rec["action"] = "conflict"
             rec["reason"] = "existing non-file path"
@@ -158,12 +195,15 @@ def build_plan(target: Path, capabilities) -> dict:
 
 def read_marker(target: Path):
     mp = target / MARKER_NAME
+    if mp.is_symlink():
+        return {"unparsable": True, "reason": "bootstrap marker is a symlink"}
     if not mp.is_file():
         return None
     try:
-        return json.loads(mp.read_text(encoding="utf-8"))
-    except ValueError:
-        return {"unparsable": True}
+        value = json.loads(mp.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        return {"unparsable": True, "reason": "bootstrap marker is unreadable or invalid"}
+    return value
 
 
 def inspect_target(target: Path) -> dict:
@@ -175,9 +215,10 @@ def inspect_target(target: Path) -> dict:
         "package_digest": package_digest(),
         "package_file_count": len(package_files()),
         "target": str(target),
-        "exists": target.exists(),
-        "empty": (not target.exists()) or (target.is_dir() and not any(target.iterdir())),
-        "is_git_repo": (target / ".git").exists(),
+        "exists": target.exists() or target.is_symlink(),
+        "target_is_symlink": target.is_symlink(),
+        "empty": (not target.exists()) or (not target.is_symlink() and target.is_dir() and not any(target.iterdir())),
+        "is_git_repo": not target.is_symlink() and (target / ".git").exists(),
         "present_top_level": present,
         "conflicts": conflicts,
         "marker": read_marker(target),
@@ -185,11 +226,25 @@ def inspect_target(target: Path) -> dict:
 
 
 def apply_plan(target: Path, capabilities, plan_path=None):
+    if target.is_symlink():
+        return {"tool": TOOL, "target": str(target), "error": "target root is a symlink; refusing to write through it"}, 2
+    if target.exists() and not target.is_dir():
+        return {"tool": TOOL, "target": str(target), "error": "target exists but is not a directory"}, 2
+    marker_path = target / MARKER_NAME
+    if marker_path.is_symlink():
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is a symlink; refusing to overwrite it"}, 2
+    if marker_path.exists():
+        existing_marker = read_marker(target)
+        if not isinstance(existing_marker, dict) or existing_marker.get("tool") != TOOL or not isinstance(existing_marker.get("installed"), list):
+            return {"tool": TOOL, "target": str(target), "error": "existing bootstrap marker is invalid or not owned by GovCheck; refusing to overwrite it"}, 2
     plan = build_plan(target, capabilities)
     if plan_path is not None:
-        loaded = json.loads(Path(plan_path).read_text(encoding="utf-8"))
-        if loaded.get("package_digest") != plan["package_digest"] or loaded.get("actions") != plan["actions"]:
-            return {"tool": TOOL, "target": str(target), "error": "stale plan: target or package changed since the plan was produced; run plan again"}, 2
+        try:
+            loaded = json.loads(Path(plan_path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            return {"tool": TOOL, "target": str(target), "error": "cannot read plan: " + str(exc)}, 2
+        if not isinstance(loaded, dict) or loaded.get("package_digest") != plan["package_digest"] or loaded.get("actions") != plan["actions"]:
+            return {"tool": TOOL, "target": str(target), "error": "stale or malformed plan: target or package changed since the plan was produced; run plan again"}, 2
     target.mkdir(parents=True, exist_ok=True)
     created = []
     conflicts = []
@@ -230,20 +285,42 @@ def apply_plan(target: Path, capabilities, plan_path=None):
 
 def rollback_target(target: Path):
     mp = target / MARKER_NAME
+    if target.is_symlink() or (target.exists() and not target.is_dir()):
+        return {"tool": TOOL, "target": str(target), "error": "target root is a symlink or not a directory; refusing rollback"}, 1
     marker = read_marker(target)
     if marker is None:
         return {"tool": TOOL, "target": str(target), "error": "no bootstrap marker " + MARKER_NAME + "; nothing to roll back"}, 1
+    if not isinstance(marker, dict) or marker.get("unparsable") or marker.get("tool") != TOOL or not isinstance(marker.get("installed"), list):
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is invalid or not owned by GovCheck; refusing rollback"}, 1
+
+    validated = []
+    seen = set()
+    for entry in marker["installed"]:
+        if not isinstance(entry, dict):
+            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains a malformed installed entry"}, 1
+        relative = entry.get("path")
+        digest = entry.get("sha256")
+        parts = _safe_relative_parts(relative)
+        if parts is None or relative == MARKER_NAME or not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains an unsafe path or digest"}, 1
+        if relative in seen:
+            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains a duplicate path"}, 1
+        seen.add(relative)
+        unsafe = _unsafe_target_component(target, relative)
+        if unsafe:
+            return {"tool": TOOL, "target": str(target), "error": "unsafe installed path " + relative + ": " + unsafe}, 1
+        validated.append((relative, target.joinpath(*parts), digest))
+
     removed = []
-    for entry in marker.get("installed", []):
-        p = target / str(entry.get("path", ""))
-        if p.is_file() and not p.is_symlink() and sha256_file(p) == entry.get("sha256"):
-            p.unlink()
-            removed.append(entry["path"])
-    dirs = sorted({target.joinpath(r).parent for r in removed}, key=lambda d: len(d.parts), reverse=True)
-    for d in dirs:
+    for relative, path, digest in validated:
+        if path.is_file() and not path.is_symlink() and sha256_file(path) == digest:
+            path.unlink()
+            removed.append(relative)
+    dirs = sorted({target.joinpath(*_safe_relative_parts(r)).parent for r in removed}, key=lambda d: len(d.parts), reverse=True)
+    for directory in dirs:
         try:
-            if d != target and d.is_dir() and not any(d.iterdir()):
-                d.rmdir()
+            if directory != target and directory.is_dir() and not directory.is_symlink() and not any(directory.iterdir()):
+                directory.rmdir()
         except OSError:
             pass
     mp.unlink()
@@ -262,9 +339,12 @@ def legacy_main(argv) -> int:
     parser = argparse.ArgumentParser(description="Generate the governance tree of a governed repository from the GovCheck package (empty targets only).")
     parser.add_argument("target", type=Path, help="target repository root (created if missing)")
     args = parser.parse_args(argv)
-    target = args.target.resolve()
-    if target.exists() and any(target.iterdir()):
-        print("Target " + str(target) + " is not empty; refusing to overwrite.")
+    target = args.target.expanduser().absolute()
+    if target.is_symlink():
+        print("Target " + str(target) + " is a symlink; refusing to write through it.")
+        return 1
+    if target.exists() and (not target.is_dir() or any(target.iterdir())):
+        print("Target " + str(target) + " is not empty or is not a directory; refusing to overwrite.")
         print("Use the inspect, plan and apply subcommands to adopt GovCheck in an existing repository.")
         return 1
     target.mkdir(parents=True, exist_ok=True)

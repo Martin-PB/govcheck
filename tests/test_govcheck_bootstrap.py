@@ -148,6 +148,61 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(list(real_target.iterdir()), [])
 
+    def test_apply_does_not_claim_preexisting_identical_files_as_owned(self):
+        self.target.mkdir()
+        existing = self.target / "check.py"
+        existing.write_bytes((bootstrap.PACKAGE_ROOT / "check.py").read_bytes())
+        result, code = bootstrap.apply_plan(self.target, ["check"])
+        self.assertEqual(code, 0)
+        marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(marker["installed"], [])
+        rollback, rollback_code = bootstrap.rollback_target(self.target)
+        self.assertEqual(rollback_code, 0)
+        self.assertEqual(rollback["removed"], [])
+        self.assertTrue(existing.is_file())
+
+    def test_apply_accumulates_owned_files_across_capability_updates(self):
+        first, first_code = bootstrap.apply_plan(self.target, ["check"])
+        self.assertEqual(first_code, 0)
+        second, second_code = bootstrap.apply_plan(self.target, ["journal"])
+        self.assertEqual(second_code, 0)
+        marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+        installed_paths = {entry["path"] for entry in marker["installed"]}
+        self.assertEqual(
+            installed_paths,
+            {
+                "check.py",
+                "journal.py",
+                "formal/schemas/journal-event-v1.schema.json",
+                "formal/schemas/journal-receipt-v1.schema.json",
+            },
+        )
+        self.assertEqual(set(marker["capabilities"]), {"check", "journal"})
+        rollback, rollback_code = bootstrap.rollback_target(self.target)
+        self.assertEqual(rollback_code, 0)
+        self.assertEqual(set(rollback["removed"]), installed_paths)
+        self.assertFalse((self.target / "check.py").exists())
+        self.assertFalse((self.target / "journal.py").exists())
+
+    def test_apply_refuses_existing_marker_with_unsafe_record(self):
+        self.target.mkdir()
+        outside = Path(self.tmp.name) / "outside.txt"
+        outside.write_text("keep" + chr(10), encoding="utf-8")
+        marker_path = self.target / bootstrap.MARKER_NAME
+        marker = {
+            "tool": bootstrap.TOOL,
+            "capabilities": ["check"],
+            "installed": [{"path": "../outside.txt", "sha256": bootstrap.sha256_file(outside)}],
+        }
+        original = json.dumps(marker)
+        marker_path.write_text(original, encoding="utf-8")
+        result, code = bootstrap.apply_plan(self.target, ["check"])
+        self.assertEqual(code, 2)
+        self.assertIn("unsafe path", result["error"])
+        self.assertEqual(marker_path.read_text(encoding="utf-8"), original)
+        self.assertEqual(outside.read_text(encoding="utf-8"), "keep" + chr(10))
+        self.assertFalse((self.target / "check.py").exists())
+
     def test_apply_preserves_conflicting_user_content(self):
         victim_dir = self.target / "docs" / "specifications"
         victim_dir.mkdir(parents=True)

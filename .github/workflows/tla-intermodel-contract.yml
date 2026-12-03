@@ -19,6 +19,9 @@ on:
       - '.github/workflows/tla-intermodel-contract.yml'
       - '.github/workflows/tla-model-reusable.yml'
 
+permissions:
+  contents: read
+
 jobs:
   intermodel-contract:
     uses: ./.github/workflows/tla-model-reusable.yml

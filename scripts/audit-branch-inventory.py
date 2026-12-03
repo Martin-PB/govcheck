@@ -63,7 +63,7 @@ def build_inventory(branches_snapshot: Any, pulls_snapshot: Any, default_branch:
             disposition = "retain-pending-diff-review"
         elif merged_prs and merged_head_matches:
             status = "merged-pr-head"
-            disposition = "owner-approved-cleanup-candidate"
+            disposition = "cleanup-candidate-pending-owner-approval"
         elif merged_prs:
             status = "merged-pr-branch-advanced"
             disposition = "retain-pending-diff-review"

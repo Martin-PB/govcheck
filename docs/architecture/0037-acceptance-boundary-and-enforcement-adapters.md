@@ -135,7 +135,8 @@ The privileged GitHub receipt adapter is implemented as a trusted workflow, but 
 
 - The workflow now separates PR lifecycle invalidation (`pull_request_target`) from maintainer-command receipt verification (`issue_comment`) into distinct jobs with event-specific conditions.
 - Both jobs check out the verifier from trusted `main`; the verification job may additionally fetch the candidate tree. Checkout credentials are not persisted, and candidate-controlled scripts are not executed.
-- The first event after this refactor must demonstrate that the `pull_request_target` job is actually created and completes. The refactor PR itself cannot demonstrate this because GitHub evaluates the base-branch workflow for its own `pull_request_target` event.
+- The first subsequent event, on PR #273, still ended as `startup_failure` with no jobs created. The split alone therefore did not resolve startup. The next diagnostic must remove event-specific object dereferences from job-level conditions and gate issue-comment commands inside a lightweight step.
+- The refactor PR itself cannot demonstrate its own new workflow because GitHub evaluates the base-branch workflow for that PR's `pull_request_target` event.
 - Until that live event succeeds and the active ruleset requires the resulting authenticated check, the receipt adapter is not an effective repository acceptance barrier. Ordinary CI results remain evidence only.
 
 This status is operational evidence, not adoption of a new normative governance rule. The maintainer retains authority over required checks, trust-policy variables and the ruleset.

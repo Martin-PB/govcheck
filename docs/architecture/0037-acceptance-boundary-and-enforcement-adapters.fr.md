@@ -135,7 +135,8 @@ L'adaptateur de reçu GitHub privilégié est implémenté sous forme de workflo
 
 - Le workflow sépare désormais l'invalidation du cycle de vie des PR (`pull_request_target`) et la vérification d'un reçu sur commande du mainteneur (`issue_comment`) en deux jobs distincts, avec des conditions propres à chaque événement.
 - Les deux jobs extraient le vérificateur depuis le `main` de confiance ; le job de vérification peut également extraire l'arbre candidat. Les identifiants de checkout ne sont pas persistés et aucun script contrôlé par le candidat n'est exécuté.
-- Le premier événement suivant ce refactoring doit démontrer que le job `pull_request_target` est effectivement créé et se termine. La PR de refactoring elle-même ne peut pas le démontrer, car GitHub évalue le workflow de la branche de base pour son propre événement `pull_request_target`.
+- Le premier événement ultérieur, sur la PR #273, s'est encore terminé en `startup_failure`, sans création de job. La séparation seule n'a donc pas résolu le démarrage. Le prochain diagnostic doit retirer les déréférencements d'objets propres à un événement des conditions au niveau des jobs et filtrer les commandes de commentaire dans une étape légère.
+- La PR de refactoring elle-même ne peut pas démontrer son propre nouveau workflow, car GitHub évalue le workflow de la branche de base pour son événement `pull_request_target`.
 - Tant que cet événement réel n'a pas réussi et que le ruleset actif n'exige pas le contrôle authentifié qui en résulte, l'adaptateur de reçu ne constitue pas une barrière d'acceptation effective du dépôt. Les résultats de la CI ordinaire restent des éléments de preuve uniquement.
 
 Cet état constitue une observation opérationnelle, pas l'adoption d'une nouvelle règle normative de gouvernance. Le mainteneur conserve l'autorité sur les contrôles requis, les variables de politique de confiance et le ruleset.

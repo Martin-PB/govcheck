@@ -33,6 +33,18 @@ Le plan de contrôle fournit un snapshot candidat et une requête d'exécution d
 
 La documentation GitHub décrit comment des commandes malveillantes sur un runner peuvent exposer des secrets ou `GITHUB_TOKEN` référencés, exfiltrer des données et modifier le contenu du dépôt ; les restrictions des forks en `pull_request` dépendent de l'événement et ne constituent pas une garantie générique de sandbox ([R-266](../references.fr.md#r-266)). Un workflow privilégié `pull_request_target` ne doit pas extraire ni exécuter du code contrôlé par la PR ([R-267](../references.fr.md#r-267)).
 
+
+## 2.1 État actuel des identifiants GitHub Actions (2026-12-03)
+
+Les 20 fichiers de workflow du dépôt ont été audités quant à la persistance des identifiants de checkout :
+
+- Les 15 étapes `actions/checkout` définissent `persist-credentials: false`, y compris les checkouts du code de confiance sur `main` et du snapshot candidat dans le workflow de reçu.
+- Chaque workflow qui extrait du code du dépôt déclare `permissions: contents: read`.
+- Les workflows CI ordinaires du candidat ne transmettent explicitement ni secrets du dépôt ni `GITHUB_TOKEN` aux commandes contrôlées par le candidat. Le workflow privilégié de reçu est le seul à référencer `secrets.GITHUB_TOKEN` ; il extrait le code de confiance et le snapshot candidat sans persister les identifiants, puis invoque uniquement le vérificateur de confiance sur ce snapshot.
+- `scripts/audit-ci-workflow-routing.py` signale désormais les permissions de contenu non limitées à la lecture et les checkouts qui persistent les identifiants. Il s'agit d'un signal de non-régression, pas d'une frontière de confiance indépendante : une PR peut modifier le workflow et le script d'audit exécutés par sa propre CI candidate.
+
+La voie d'acceptation privilégiée n'est pas encore opérationnelle. À cette date, GitHub signale le workflow `GovCheck authenticated PR receipt check` en `startup_failure` pour les événements `pull_request_target`, et le ruleset actif de `main` n'exige pas ce contrôle. La CI ordinaire `pull_request` reste donc une preuve/attestation, pas une décision d'acceptation GovCheck effectivement imposée. Le dépôt ne doit pas prétendre que le seul durcissement des checkouts comble cette lacune.
+
 ## 3. Mécanismes d'isolation et TCB résiduelle
 
 | Mécanisme | Contribution adaptée | Limite/TCB résiduel |

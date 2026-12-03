@@ -44,6 +44,8 @@ The repository's 20 workflow files have been audited for checkout credential per
 - All 15 directly hosted workflow jobs now have explicit wall-clock timeouts of 5–30 minutes; the CI audit enforces a ceiling of 45 minutes for every job with `runs-on`.
 - `scripts/audit-ci-workflow-routing.py` now reports missing read-only contents permissions, checkout steps that persist credentials, and unbounded/overlong hosted jobs. This is a regression signal, not an independent trust boundary: a PR can modify the workflow and audit script that its own candidate CI executes.
 
+These wall-clock bounds do not constrain memory, CPU intensity, subprocess trees or network egress.
+
 The privileged acceptance path is not yet operational. On this date, GitHub reports the `GovCheck authenticated PR receipt check` workflow as `startup_failure` for `pull_request_target` events, and the active main ruleset does not require the receipt check. Ordinary `pull_request` CI therefore remains evidence/testimony, not an enforced GovCheck acceptance decision. The system must not claim that checkout hardening alone closes this gap.
 
 ## 3. Isolation mechanisms and residual TCB

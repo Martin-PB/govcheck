@@ -1,6 +1,17 @@
 ---------------- MODULE GovCheckGovernanceApplicabilityAuthorityBoundary ----------------
 EXTENDS GovCheckAuthorityGovernanceComposition
 
+CONSTANTS
+  SuccessorPrincipal, SuccessorAuthorityRevision,
+  WitnessEvaluationId, WitnessCandidate, WitnessGovernanceRevision, WitnessDecisionId
+
+ASSUME SuccessorPrincipal \in Principals
+ASSUME SuccessorAuthorityRevision \in AuthorityRevisions
+ASSUME WitnessEvaluationId \in EvaluationIds
+ASSUME WitnessCandidate \in Candidates
+ASSUME WitnessGovernanceRevision \in GovernanceRevisions
+ASSUME WitnessDecisionId \in DecisionIds
+
 VARIABLE witnessPhase
 wvars == <<vars, witnessPhase>>
 
@@ -10,13 +21,13 @@ WitnessInit ==
 
 WitnessNext ==
   \/ /\ witnessPhase = 0
-     /\ AmendAuthority(RootPrincipal, bob, authority1)
+     /\ AmendAuthority(RootPrincipal, SuccessorPrincipal, SuccessorAuthorityRevision)
      /\ witnessPhase' = 1
   \/ /\ witnessPhase = 1
-     /\ Evaluate(eval0, candidate0, governance1)
+     /\ Evaluate(WitnessEvaluationId, WitnessCandidate, WitnessGovernanceRevision)
      /\ witnessPhase' = 2
   \/ /\ witnessPhase = 2
-     /\ Authorize(eval0, bob, decision0)
+     /\ Authorize(WitnessEvaluationId, SuccessorPrincipal, WitnessDecisionId)
      /\ witnessPhase' = 3
   \/ /\ witnessPhase = 3
      /\ PublishGovernance

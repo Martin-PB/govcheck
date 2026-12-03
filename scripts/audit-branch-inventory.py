@@ -43,7 +43,14 @@ def build_inventory(branches_snapshot: Any, pulls_snapshot: Any, default_branch:
             continue
         prs = by_head.get(name, [])
         open_prs = sorted(int(p["number"]) for p in prs if p.get("state") == "open" and isinstance(p.get("number"), int))
-        merged_prs = sorted(int(p["number"]) for p in prs if p.get("merged_at") and isinstance(p.get("number"), int))
+        merged = [p for p in prs if p.get("merged_at") and isinstance(p.get("number"), int)]
+        merged_prs = sorted(int(p["number"]) for p in merged)
+        merged_head_matches = sorted(
+            int(p["number"])
+            for p in merged
+            if isinstance(p.get("head"), dict) and p["head"].get("sha") == sha
+        )
+        merged_head_mismatches = sorted(set(merged_prs) - set(merged_head_matches))
         closed_unmerged = sorted(int(p["number"]) for p in prs if p.get("state") == "closed" and not p.get("merged_at") and isinstance(p.get("number"), int))
         if name == default_branch:
             status = "default-branch"
@@ -54,9 +61,12 @@ def build_inventory(branches_snapshot: Any, pulls_snapshot: Any, default_branch:
         elif merged_prs and closed_unmerged:
             status = "mixed-pr-history"
             disposition = "retain-pending-diff-review"
-        elif merged_prs:
+        elif merged_prs and merged_head_matches:
             status = "merged-pr-head"
             disposition = "owner-approved-cleanup-candidate"
+        elif merged_prs:
+            status = "merged-pr-branch-advanced"
+            disposition = "retain-pending-diff-review"
         elif closed_unmerged:
             status = "closed-unmerged-pr-head"
             disposition = "retain-pending-diff-review"
@@ -70,6 +80,8 @@ def build_inventory(branches_snapshot: Any, pulls_snapshot: Any, default_branch:
             "disposition": disposition,
             "openPullRequests": open_prs,
             "mergedPullRequests": merged_prs,
+            "mergedHeadMatches": merged_head_matches,
+            "mergedHeadMismatches": merged_head_mismatches,
             "closedUnmergedPullRequests": closed_unmerged,
             "deletionPerformed": False,
             "deletionAllowedByThisAudit": False,

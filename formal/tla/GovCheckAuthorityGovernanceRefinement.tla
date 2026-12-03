@@ -27,8 +27,6 @@ Bridge ==
 
 CompositionRefinesBridge == Bridge!Spec
 
-=============================================================================
-
 
 AuthorityHistoryView ==
   [i \in 1..Len(authorityHistory) |->

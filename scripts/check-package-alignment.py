@@ -61,6 +61,7 @@ META_ONLY_WORKFLOWS = {
     "reproduction-audit.yml",
     "open-ontologies-integration.yml",
     "tla-intermodel-contract.yml",
+    "pull-request-target-startup-probe.yml",
 }
 
 # Product-package workflow templates are intentionally not executable at the meta level.

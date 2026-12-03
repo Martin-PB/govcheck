@@ -41,7 +41,8 @@ The repository's 20 workflow files have been audited for checkout credential per
 - All 15 `actions/checkout` steps set `persist-credentials: false`, including both the trusted-main and candidate-snapshot checkouts in the receipt workflow.
 - Every workflow that checks out repository code declares `permissions: contents: read`.
 - The ordinary candidate CI workflows do not explicitly pass repository secrets or `GITHUB_TOKEN` to candidate-controlled commands. The privileged receipt workflow is the sole workflow that references `secrets.GITHUB_TOKEN`; it checks out trusted code and the candidate snapshot without persisting credentials and invokes only the trusted verifier against that snapshot.
-- `scripts/audit-ci-workflow-routing.py` now reports missing read-only contents permissions or checkout steps that persist credentials. This is a regression signal, not an independent trust boundary: a PR can modify the workflow and audit script that its own candidate CI executes.
+- All 15 directly hosted workflow jobs now have explicit wall-clock timeouts of 5–30 minutes; the CI audit enforces a ceiling of 45 minutes for every job with `runs-on`.
+- `scripts/audit-ci-workflow-routing.py` now reports missing read-only contents permissions, checkout steps that persist credentials, and unbounded/overlong hosted jobs. This is a regression signal, not an independent trust boundary: a PR can modify the workflow and audit script that its own candidate CI executes.
 
 The privileged acceptance path is not yet operational. On this date, GitHub reports the `GovCheck authenticated PR receipt check` workflow as `startup_failure` for `pull_request_target` events, and the active main ruleset does not require the receipt check. Ordinary `pull_request` CI therefore remains evidence/testimony, not an enforced GovCheck acceptance decision. The system must not claim that checkout hardening alone closes this gap.
 

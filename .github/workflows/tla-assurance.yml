@@ -19,6 +19,9 @@ on:
       - '.github/workflows/tla-assurance.yml'
       - '.github/workflows/tla-model-reusable.yml'
 
+permissions:
+  contents: read
+
 jobs:
   assurance:
     uses: ./.github/workflows/tla-model-reusable.yml

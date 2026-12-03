@@ -344,7 +344,7 @@ def legacy_main(argv) -> int:
         print("Target " + str(target) + " is a symlink; refusing to write through it.")
         return 1
     if target.exists() and (not target.is_dir() or any(target.iterdir())):
-        print("Target " + str(target) + " is not an empty directory; refusing to overwrite.")
+        print("Target " + str(target) + " is not empty or is not a directory; refusing to overwrite.")
         print("Use the inspect, plan and apply subcommands to adopt GovCheck in an existing repository.")
         return 1
     target.mkdir(parents=True, exist_ok=True)

@@ -347,6 +347,76 @@ def audit_category_policy(root: Path, reports: list[dict]) -> tuple[dict, list[d
     }, findings
 
 
+
+def audit_checkout_boundary(root: Path, workflow_paths: list[Path]) -> tuple[dict, list[dict]]:
+    """Require read-only contents access and non-persistent checkout credentials."""
+    findings = []
+    checked_out = []
+    for path in workflow_paths:
+        try:
+            text = (root / path).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise WorkflowParseError(f"{path}: {exc}") from exc
+        lines = text.splitlines()
+        checkout_steps = []
+        for index, line in enumerate(lines):
+            dash = re.match(r"^(\s*)-\s+uses:\s*actions/checkout@[^\s]+", line)
+            named = re.match(r"^(\s*)uses:\s*actions/checkout@[^\s]+", line)
+            if dash:
+                property_indent = len(dash.group(1)) + 2
+            elif named:
+                property_indent = len(named.group(1))
+            else:
+                continue
+            step_indent = property_indent - 2
+            end = len(lines)
+            for cursor in range(index + 1, len(lines)):
+                candidate = lines[cursor]
+                if not candidate.strip():
+                    continue
+                spaces = len(candidate) - len(candidate.lstrip(" "))
+                if spaces <= step_indent and candidate.strip().startswith("- "):
+                    end = cursor
+                    break
+                if spaces < step_indent:
+                    end = cursor
+                    break
+            block = lines[index:end]
+            checkout_steps.append(index + 1)
+            if not any(re.match(r"^\s+persist-credentials:\s*false\s*(?:#.*)?$", item) for item in block):
+                findings.append({
+                    "kind": "checkout-credentials-persisted",
+                    "workflow": path.as_posix(),
+                    "line": index + 1,
+                    "message": "Every checkout step must set persist-credentials: false before candidate-controlled code can run.",
+                })
+        if checkout_steps:
+            checked_out.append(path.as_posix())
+            permission_lines = []
+            for index, line in enumerate(lines):
+                if line == "permissions:":
+                    for candidate in lines[index + 1:]:
+                        if candidate and not candidate.startswith(" "):
+                            break
+                        if candidate.startswith("  "):
+                            permission_lines.append(candidate.strip())
+                    break
+            if "contents: read" not in permission_lines:
+                findings.append({
+                    "kind": "checkout-workflow-not-read-only",
+                    "workflow": path.as_posix(),
+                    "message": "A workflow that checks out repository code must explicitly restrict GITHUB_TOKEN contents permission to read.",
+                })
+    return {
+        "workflows_with_checkout": sorted(checked_out),
+        "checkout_step_count": sum(
+            len(re.findall(r"^\s*(?:-\s+)?uses:\s*actions/checkout@", (root / path).read_text(encoding="utf-8"), re.MULTILINE))
+            for path in workflow_paths
+        ),
+        "credential_persistence": "false-required",
+        "contents_permission": "read-required-for-checkout-workflows",
+    }, findings
+
 def audit_workflows(root: str | Path) -> dict:
     root = Path(root).resolve()
     directory = root / WORKFLOW_DIR
@@ -356,6 +426,8 @@ def audit_workflows(root: str | Path) -> dict:
     for path in sorted(directory.glob("*.yml")) + sorted(directory.glob("*.yaml")):
         reports.append(inspect_workflow(path.relative_to(root), root))
     findings = []
+    checkout_boundary_report, checkout_findings = audit_checkout_boundary(root, [path.relative_to(root) for path in sorted(directory.glob("*.yml")) + sorted(directory.glob("*.yaml"))])
+    findings.extend(checkout_findings)
     workflow_globs = {
         path_pattern
         for report in reports
@@ -410,6 +482,7 @@ def audit_workflows(root: str | Path) -> dict:
         "workflow_globs": sorted(workflow_globs),
         "justified_globs": sorted(policy_globs),
         "category_policy": category_policy_report,
+        "checkout_boundary": checkout_boundary_report,
         "workflows": reports,
         "scope": [
             "GitHub Actions pull_request/push paths symmetry",
@@ -417,12 +490,14 @@ def audit_workflows(root: str | Path) -> dict:
             "exact-pattern justification for wildcard path filters",
             "TLA+ category inventory and declared source/config/semantics-to-workflow routing",
             "explicit PR/push path inventory for additional model workflows",
+            "non-persistent checkout credentials and read-only contents token permission",
         ],
         "limitations": [
             "This is a constrained parser, not a general YAML implementation.",
             "Path-filter symmetry is a review signal; intentional asymmetry may require an explicit policy exception.",
             "The category policy is manually maintained and does not prove semantic dependencies beyond declared paths.",
             "Required-check liveness and model-to-required-status-check configuration are not yet evaluated.",
+            "This audit is a regression signal inside candidate CI, not an independent trusted enforcement boundary against a PR that changes its own workflows or audit script.",
         ],
     }
 

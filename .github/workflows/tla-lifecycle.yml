@@ -23,6 +23,9 @@ on:
       - '.github/workflows/tla-lifecycle.yml'
       - '.github/workflows/tla-model-reusable.yml'
 
+permissions:
+  contents: read
+
 jobs:
   lifecycle:
     uses: ./.github/workflows/tla-model-reusable.yml

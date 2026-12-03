@@ -35,6 +35,9 @@ on:
       - '.github/workflows/tla-authority.yml'
       - '.github/workflows/tla-model-reusable.yml'
 
+permissions:
+  contents: read
+
 jobs:
   authority:
     uses: ./.github/workflows/tla-model-reusable.yml

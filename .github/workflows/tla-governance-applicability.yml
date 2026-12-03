@@ -35,6 +35,9 @@ on:
       - '.github/workflows/tla-governance-applicability.yml'
       - '.github/workflows/tla-model-reusable.yml'
 
+permissions:
+  contents: read
+
 jobs:
   governance-applicability:
     uses: ./.github/workflows/tla-model-reusable.yml

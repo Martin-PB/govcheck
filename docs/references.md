@@ -16,6 +16,7 @@
 | Formal inter-model synchronization and logical journal | R-270 |
 | Integrated authority/governance transition models | R-271 |
 | Formal refinement mappings and simulation checks | R-272 |
+| Authority succession boundary witnesses | R-273 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -1955,3 +1956,11 @@
 - **Use:** defines state projections from the integrated authority/governance model to the position-bound bridge and the existing Authority component; TLC checks both temporal refinement properties.
 - **Limit:** only relates the two abstract GovCheck models in this PR stack; it does not establish refinement from the existing component modules, the inter-model adapter or repository implementation.
 - **Cited by:** [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md); [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md).
+
+<a id="r-273"></a>
+### R-273 — GovernanceApplicability authority-boundary reachability witness
+- **Type:** Internal executable formal witness and source specification.
+- **Primary sources:** [TLA+ witness](https://github.com/Martin-PB/govcheck/blob/formal/governance-applicability-authority-boundary-2026-12-01/formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/governance-applicability-authority-boundary-2026-12-01/formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.cfg).
+- **Use:** bounded deterministic reachability witness showing that the integrated authority/governance candidate permits authority succession followed by successor authorization/publication, while the legacy GovernanceApplicability component retains a fixed genesis authority.
+- **Limit:** does not prove implementation behavior or invalidate the component under its fixed-authority assumptions; it identifies a model boundary requiring an explicit extension before claiming component composition/refinement.
+- **Cited by:** [GovernanceApplicability authority-boundary witness dossier](research/governance-applicability-authority-boundary-2026-12-01.md).

@@ -1,6 +1,6 @@
 # 0024 — Project bootstrap, governance choices and domain capability profiles
 
-**Status:** proposed product and architecture design for review; no interactive bootstrapper, profile schema, template engine or repository mutation command is implemented by this record.  
+**Status:** proposed product and architecture design for review. A constrained local `inspect → plan → apply → rollback` CLI exists in `govcheck/bootstrap.py`; it is an adoption primitive, not the guided decision bootstrap described here. No versioned project-profile schema, interactive decision assistant, template engine or automatic package-upgrade command is implemented. See §1.1.  
 **Language:** English is the default; see the [French counterpart](0024-project-bootstrap-and-assurance-profiles.fr.md).
 
 ## 1. Purpose
@@ -14,6 +14,29 @@ The bootstrap experience has three responsibilities:
 3. **Apply:** create only the selected structure, without overwriting existing content or silently changing normative policy.
 
 This is an assistant for project formation, not merely a directory generator and not a maturity-scoring questionnaire.
+
+
+## 1.1 Current executable baseline (2026-12-03)
+
+The repository currently provides a standard-library-only local command with these forms:
+
+```sh
+python3 govcheck/bootstrap.py inspect TARGET
+python3 govcheck/bootstrap.py plan TARGET [--capabilities readme,check,journal]
+python3 govcheck/bootstrap.py apply TARGET [--capabilities readme,check,journal] [--plan plan.json]
+python3 govcheck/bootstrap.py rollback TARGET
+```
+
+Its implemented contract is deliberately narrower than this architecture:
+
+- `inspect` and `plan` do not mutate the target. Plans bind the package digest and the computed action list; stale or malformed plans are rejected.
+- `apply` creates missing files only. Existing identical files are left untouched and are not claimed as GovCheck-owned; conflicting content is preserved and reported.
+- Capability selection currently comes from the executable's built-in `CAPABILITIES` mapping. It is not yet a versioned, repository-owned project profile or semantic capability schema.
+- The package-owned `.govcheck-bootstrap.json` marker records only files actually created by GovCheck. Repeated applications accumulate ownership records rather than discarding earlier ones.
+- Symlinked target roots, symlinked destination ancestors and symlinked/foreign/malformed markers are rejected. Rollback validates every recorded relative path and digest before deletion, rejects traversal and symlink ancestors, and removes a file only while its current digest still matches the recorded digest.
+- The legacy one-command form is restricted to an empty target and refuses a symlinked root.
+
+The current command does **not** overwrite or upgrade an installed file when the package version changes. Modified or differing files remain conflicts for explicit human reconciliation. There is no automatic migration, template generation from project decisions, profile serialization, interactive questionnaire, crash-atomic multi-file transaction, or protection against a hostile concurrent process racing filesystem path replacement. Those are separate design and implementation obligations; the current CLI must not be described as satisfying them.
 
 ## 2. Relationship to existing foundations
 

@@ -280,6 +280,28 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(rollback_code, 0)
             self.assertTrue((self.target / "check.py").is_file())
 
+    def test_upgrade_preserves_preexisting_unowned_conflicting_file(self):
+        source = self._fake_package("1.0", "package")
+        self.target.mkdir()
+        with patch.object(bootstrap, "PACKAGE_ROOT", source):
+            (self.target / "check.py").write_text("user-owned" + chr(10), encoding="utf-8")
+            marker = {
+                "tool": bootstrap.TOOL,
+                "package_version": "0.9",
+                "package_digest": "0" * 64,
+                "capabilities": ["journal"],
+                "installed": [],
+            }
+            (self.target / bootstrap.MARKER_NAME).write_text(json.dumps(marker), encoding="utf-8")
+            plan = bootstrap.build_upgrade_plan(self.target, ["check"])
+            self.assertEqual([a["action"] for a in plan["actions"]], ["conflict"])
+            result, code = bootstrap.apply_upgrade_plan(self.target, ["check"])
+            self.assertEqual(code, 0)
+            self.assertEqual(result["conflicts_preserved"], ["check.py"])
+            self.assertEqual((self.target / "check.py").read_text(encoding="utf-8"), "user-owned" + chr(10))
+            updated_marker = json.loads((self.target / bootstrap.MARKER_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(updated_marker["installed"], [])
+
     def test_upgrade_requires_a_valid_existing_marker(self):
         source = self._fake_package("1.0", "body")
         with patch.object(bootstrap, "PACKAGE_ROOT", source):

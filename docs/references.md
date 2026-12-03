@@ -14,6 +14,8 @@
 | Assurance regimes and goal-oriented requirements | R-35–R-36, R-44, R-92 |
 | Model checking and program-verification alternatives | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
 | Formal inter-model synchronization and logical journal | R-270 |
+| Integrated authority/governance transition models | R-271 |
+| Formal refinement mappings and simulation checks | R-272 |
 | Evidence provenance, interoperable attestations and software supply chain | R-06–R-08, R-227–R-229 |
 | Local durable journal storage and canonical JSON | R-230–R-231 |
 | Detached DSSE signature verification and Ed25519 | R-232–R-233 |
@@ -1936,4 +1938,20 @@
 - **Primary sources:** [TLA+ model](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
 - **Use:** bounded exploration of authority succession, decision-time authority/revision binding, publication invalidation after succession, cancellation, and a shared append-only logical journal.
 - **Limit:** an abstract bridge model only; it is not a composition or refinement of the existing Authority/GovernanceApplicability models and does not establish concrete repository behavior.
-- **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md); [Integration migration sequence](research/authority-governance-integration-migration-2026-12-01.md).
+- **Cited by:** [Position-bound authority/governance research dossier](research/authority-governance-position-binding-2026-12-01.md); [Integration migration sequence](research/authority-governance-integration-migration-2026-12-01.md); [Integrated model dossier](research/authority-governance-integrated-model-2026-12-01.md); [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md).
+
+<a id="r-271"></a>
+### R-271 — Integrated authority/governance transition model
+- **Type:** Internal executable formal model and source specification.
+- **Primary sources:** [TLA+ model](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceComposition.cfg).
+- **Use:** bounded exploration of the combined authority-amendment, governance-evaluation, authorization, publication and cancellation path under a shared logical journal.
+- **Limit:** standalone integrated candidate only; it does not instantiate/refine the existing Authority and GovernanceApplicability modules and omits assurance/evidence and Lifecycle application semantics.
+- **Cited by:** [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md); [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md).
+
+<a id="r-272"></a>
+### R-272 — Composition-to-bridge and Authority refinement mappings
+- **Type:** Internal executable refinement specification and TLC configuration.
+- **Primary sources:** [Refinement module](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.tla) · [TLC configuration](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-composition-2026-12-01/formal/tla/GovCheckAuthorityGovernanceRefinement.cfg).
+- **Use:** defines state projections from the integrated authority/governance model to the position-bound bridge and the existing Authority component; TLC checks both temporal refinement properties.
+- **Limit:** only relates the two abstract GovCheck models in this PR stack; it does not establish refinement from the existing component modules, the inter-model adapter or repository implementation.
+- **Cited by:** [Refinement mapping dossier](research/authority-governance-refinement-map-2026-12-01.md); [Integrated authority/governance model dossier](research/authority-governance-integrated-model-2026-12-01.md).

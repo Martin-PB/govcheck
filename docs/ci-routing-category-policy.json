@@ -192,6 +192,46 @@
       "workflows": [
         ".github/workflows/tla-authority.yml"
       ]
+    },
+    {
+      "name": "AuthorityGovernanceCompositionSource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceComposition.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "AuthorityGovernanceCompositionConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceComposition.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "AuthorityGovernanceRefinementSource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceRefinement.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "AuthorityGovernanceRefinementConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernanceRefinement.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
     }
   ],
   "inputSets": {

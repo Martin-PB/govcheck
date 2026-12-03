@@ -1,0 +1,611 @@
+[
+  {
+    "name": "assurance/typed-justification-contract-2026-11-30",
+    "commit": {
+      "sha": "3603f97462830eedaee18e65ff250b621300eeb3"
+    },
+    "protected": false
+  },
+  {
+    "name": "audit/refresh-live-ruleset-observation-2026-11-30",
+    "commit": {
+      "sha": "323cb83d1348897b6bf07566fae1c65175ebc82d"
+    },
+    "protected": false
+  },
+  {
+    "name": "design/aggregate-ci-gate-architecture-2026-11-29",
+    "commit": {
+      "sha": "94676faa141c8a59bcbc74218fc74e0a0d27a0ca"
+    },
+    "protected": false
+  },
+  {
+    "name": "diagnostic/pull-request-target-startup-probe-2026-12-03",
+    "commit": {
+      "sha": "1120757110e82fa0c04ca54dddc96e75ce9df918"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/bootstrap-current-implementation-2026-12-03",
+    "commit": {
+      "sha": "e1482558c3e8104ac675f56dd6d7bd7ee1cf020e"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/portfolio-refresh-assurance-security-2026-11-30",
+    "commit": {
+      "sha": "46f51f81b3382d75d944c17f9a7fe008b36a33bc"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/pull-request-target-probe-retest-2026-12-03",
+    "commit": {
+      "sha": "4493c529503018a53b8efc99979e801d1d1faa14"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/receipt-workflow-event-boundary-2026-12-03",
+    "commit": {
+      "sha": "711e3ce292e059113fd7ce0328795c7ce4ea4189"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/receipt-workflow-startup-retest-2026-12-03",
+    "commit": {
+      "sha": "cf11bb9c9684fb11f147ca47a0252096ceffcdab"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/record-scoped-hosted-ci-authorization",
+    "commit": {
+      "sha": "f271cab610be59bec830f2a3285b7a1162c8ec4d"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/refresh-adversarial-corpus-1.3.0",
+    "commit": {
+      "sha": "96faea028dc6707f0195bfae8414dbdaf9e66fa2"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs/unit-vs-bundle-validation-contract",
+    "commit": {
+      "sha": "7f0c58acb13d020771fddd00effda7ddb5f1b469"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/audit-governance-model-workflow-routing",
+    "commit": {
+      "sha": "4c55aedb7bc60bc1038b0ad6d3919a5aabb53bf1"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/bootstrap-safe-upgrade-2026-12-03",
+    "commit": {
+      "sha": "3fc207f7c2f7dd7a0536121478880e1cbb03d93a"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/ci-routing-glob-justifications",
+    "commit": {
+      "sha": "18b733500d069e8e9735aefa3d4de3a762f9f978"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/ci-routing-model-category-audit",
+    "commit": {
+      "sha": "3e74d00dea8984bb466f18f389236568a2ff9afe"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/ci-routing-model-dependency-audit",
+    "commit": {
+      "sha": "891129ce74a43973ebc8bd0045c5c287c2a36899"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/read-only-github-ruleset-audit",
+    "commit": {
+      "sha": "c3826e7d121c1a5938bebd5ead71446ceaee3706"
+    },
+    "protected": false
+  },
+  {
+    "name": "feat/validate-package-formal-schemas",
+    "commit": {
+      "sha": "6abf4749f3c36af05e144da27fc2198b27ad3e4a"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/bootstrap-ownership-marker-merge-2026-12-03",
+    "commit": {
+      "sha": "e11a522de394c6bda01e1fe9c1a245bfe9509918"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/ci-routing-audit-unsupported-filters",
+    "commit": {
+      "sha": "2880fdda0672ce12523313e8a9894676dd7aa122"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/execution-envelope-malformed-types-2026-11-30",
+    "commit": {
+      "sha": "1b99baae36ed080170772a577aca1604c215aabe"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/pijul-provenance-change-set-digest",
+    "commit": {
+      "sha": "5f6091a8fae1fae2eb4d2762ace8eeca0423f861"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/receipt-workflow-safe-comment-gating-2026-12-03",
+    "commit": {
+      "sha": "ab362b4aab11d414079df8723bc98892fb78f4be"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/reproduction-audit-validation-dependency",
+    "commit": {
+      "sha": "91dc0cd7f5671edd81f4d4fcb4b7720db32682ec"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/ruleset-audit-fail-closed-2026-11-29",
+    "commit": {
+      "sha": "d16c054568e659842c3bd0ecbe1fc848795300a6"
+    },
+    "protected": false
+  },
+  {
+    "name": "fix/split-authenticated-receipt-workflow-jobs-2026-12-03",
+    "commit": {
+      "sha": "57694254869d3ffbc1519df634d41c8935dc94db"
+    },
+    "protected": false
+  },
+  {
+    "name": "formal/adapter-ci-routing-2026-11-30",
+    "commit": {
+      "sha": "cfd22aa5d072a925fdf31ac0ab1dd41c72f20510"
+    },
+    "protected": false
+  },
+  {
+    "name": "formal/authority-governance-composition-2026-12-01",
+    "commit": {
+      "sha": "2e39e4064025604d7d15692ed1270f82cf38a806"
+    },
+    "protected": false
+  },
+  {
+    "name": "formal/authority-governance-position-binding-2026-12-01",
+    "commit": {
+      "sha": "1c765efedfbd0d2ac88c1c6f45c91ec163818390"
+    },
+    "protected": false
+  },
+  {
+    "name": "formal/concrete-intermodel-composition-2026-12-01",
+    "commit": {
+      "sha": "acfdf40e3dfbed0c2ba9364fb30d1a73bd47dff2"
+    },
+    "protected": false
+  },
+  {
+    "name": "formal/governance-applicability-authority-boundary-2026-12-01",
+    "commit": {
+      "sha": "1c20ef4b1a5224e0a83ff38e17b6aa950ac7249b"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/assurance-method-admissibility-tla-2026-11-30",
+    "commit": {
+      "sha": "d9ab7a29740f62caf6ca9d0554ac5894e99b97fd"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/candidate-relation-profile-schema-2026-11-29",
+    "commit": {
+      "sha": "8ac430fafdaa3e81ebebf2e4ba22eb909e68f6f2"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/intermodel-assurance-authority-contract-2026-11-30",
+    "commit": {
+      "sha": "8683679077d94ae49bd89f16cf3cbf92cf43ab61"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/intermodel-refinement-map-2026-11-30",
+    "commit": {
+      "sha": "9aefaccd4dc51a3245a8edee6c241c3749007f33"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/justification-chain-record-contract-2026-11-29",
+    "commit": {
+      "sha": "2dd60be3748dbfa46b83a7e9f778eece3680c2e9"
+    },
+    "protected": false
+  },
+  {
+    "name": "formalize/partial-mapping-encoding-options-2026-11-29",
+    "commit": {
+      "sha": "681d7903ebe3976ddf38ad5eca1af73ba4dde545"
+    },
+    "protected": false
+  },
+  {
+    "name": "integrate/open-ontologies-reasoner-2026-11-30",
+    "commit": {
+      "sha": "f5a4b4ada12f4308cf60552625313e1ca3c45511"
+    },
+    "protected": false
+  },
+  {
+    "name": "main",
+    "commit": {
+      "sha": "3441c64d475e3fb008d8912e9b709f376181afa0"
+    },
+    "protected": true
+  },
+  {
+    "name": "maintenance/adversarial-corpus-provenance-parity-2026-11-30",
+    "commit": {
+      "sha": "322a919af8c911ec55ba630779cf33f4339667c6"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/branch-audit-2026-11-29",
+    "commit": {
+      "sha": "94d2cb7ec46eef3e8033065b4e86069c1c0f2764"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/branch-inventory-merged-head-check-2026-12-03",
+    "commit": {
+      "sha": "3176bb564ae8f57c3c717f01be53e33dfd9e36a3"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/events-execution-isolation-corpus-2026-11-28",
+    "commit": {
+      "sha": "dfd22f9e6720776dd94a82b8a09c72a8320585ba"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/portfolio-sync-2026-11-28",
+    "commit": {
+      "sha": "e650f6f1a90a76d9b456380a386b871ec6dafff0"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/portfolio-sync-acceptance-and-mapping-2026-11-29",
+    "commit": {
+      "sha": "2c058f8629b7382177dacd2a1ae66c5bef715e48"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/refresh-branch-audit-2026-11-29",
+    "commit": {
+      "sha": "f9eeac45c3ee1610c1fae9f848534a1690ca7f85"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/refresh-branch-audit-2026-11-30",
+    "commit": {
+      "sha": "cf5110da70201766b9a3dd2318d0b084b3de0ddb"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/remove-failed-pull-request-target-probe-2026-12-03",
+    "commit": {
+      "sha": "6dac71eb86de47e8bedd506c126c29704992b46d"
+    },
+    "protected": false
+  },
+  {
+    "name": "maintenance/semantic-audit-event-2026-11-28",
+    "commit": {
+      "sha": "5c19f402868e7b4d9d56f6822ff812444c252823"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/assurance-chain-examples-2026-11-29",
+    "commit": {
+      "sha": "8c2407211a7d48a51129f99c5492b0dfc7c9ff71"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/check-execution-isolation-2026-11-28",
+    "commit": {
+      "sha": "65506fc9dedd0e9d956e3b6a93b13c91f2b31332"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/complete-critique-findings-matrix",
+    "commit": {
+      "sha": "b10c5d144205ccd016ed43ef506960ba72014b1b"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/privateerproj-assessment-2026-11-29",
+    "commit": {
+      "sha": "bc961f56ece469cc93393172f77518e1da8b7f41"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/reference-status-profile-2026-11-29",
+    "commit": {
+      "sha": "679d21ed8d2919cbb646b25490b8f52737121037"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/refresh-historical-and-privateer-2026-11-29",
+    "commit": {
+      "sha": "1fb1c55464c268bb07039acc1b2ac635334483ae"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/reproduce-critique-129-current-main",
+    "commit": {
+      "sha": "e9f1f33d5fc68136e2522b69946504463ff34ab3"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/semantic-mapping-audit-2026-11-28",
+    "commit": {
+      "sha": "39f8012bb9e452a63ba592b993b616d51390c378"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/source-grounded-ontology-crosswalk",
+    "commit": {
+      "sha": "309949e019150629b5b6aa936dbf33adb18ade64"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/source-identification-issues-64-66-2026-11-29",
+    "commit": {
+      "sha": "a3fefa243d579ba8f1cd5ec68ffd75fc16675052"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/threat-model-coverage-audit-2026-11-28",
+    "commit": {
+      "sha": "afc4f0b08f48cf0c9efc28f6f7a1b86c13aabada"
+    },
+    "protected": false
+  },
+  {
+    "name": "research/typed-metamodel-relation-candidate",
+    "commit": {
+      "sha": "d81e03c24e2bf44620a80d8bf1d58bf7427d62be"
+    },
+    "protected": false
+  },
+  {
+    "name": "security/bootstrap-symlink-and-rollback-path-safety-2026-12-03",
+    "commit": {
+      "sha": "d32f044720f830af5a92015f00aad8ae71182be3"
+    },
+    "protected": false
+  },
+  {
+    "name": "security/candidate-ci-time-limits-2026-12-03",
+    "commit": {
+      "sha": "5cc39d4c585d1d1f67fb0fdb5c6f9c83ed012812"
+    },
+    "protected": false
+  },
+  {
+    "name": "security/candidate-execution-envelope-2026-11-30",
+    "commit": {
+      "sha": "c4f75197885c114b411ec342d585ce7aefa7ff27"
+    },
+    "protected": false
+  },
+  {
+    "name": "security/no-persisted-checkout-credentials-2026-12-03",
+    "commit": {
+      "sha": "c89d0cbd697fcbeda055ea044c7c25a657e31e01"
+    },
+    "protected": false
+  },
+  {
+    "name": "security/untrusted-check-execution-contract-2026-11-30",
+    "commit": {
+      "sha": "64365c5b56dcc6f6608475606c1eebd3488c323a"
+    },
+    "protected": false
+  },
+  {
+    "name": "sync/intermodel-contract-2026-11-30",
+    "commit": {
+      "sha": "ecae925f23dc3efba6e42f4a80519df6ddb04d98"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/acceptance-and-forge-identity-fixtures",
+    "commit": {
+      "sha": "893a3780e0f1564fcb036e5904bf9e6c16d940f3"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/adversarial-corpus-execution-envelope-coverage-2026-11-30",
+    "commit": {
+      "sha": "90ad23dbad3b2fd157c09be44f70f115370863a2"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/assurance-evaluation-schema-fixture",
+    "commit": {
+      "sha": "6cb90e3b49d492375e78ead274f436173caf4b17"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/attestation-trust-policy-fixture",
+    "commit": {
+      "sha": "9b682d04348f233dd5489fecf622d286722f81b0"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/independent-review-schema-fixture",
+    "commit": {
+      "sha": "739d00926af142848f72ff64dce11c705be4e04b"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/journal-event-schema-fixture",
+    "commit": {
+      "sha": "2a3c91902d0d0f91cbde30b7228f722a830ef42f"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/journal-receipt-schema-fixtures",
+    "commit": {
+      "sha": "331eda393f8884cf510dcb19df0dccdab34c2f00"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/validate-package-schema-fixtures",
+    "commit": {
+      "sha": "d282bc3c50b2ab113a634d385d8bacd267c3dd91"
+    },
+    "protected": false
+  },
+  {
+    "name": "test/vcs-provenance-schema-fixture",
+    "commit": {
+      "sha": "0a0722c32bd775bb8d6fd0994c81e3ebe8e07486"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/adversarial-candidate-corpus-v1",
+    "commit": {
+      "sha": "b67ff68ccc0c7e03b04fb05fbf8f4129ec51a8f2"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/adversarial-workflow-routing-cases",
+    "commit": {
+      "sha": "887951231bcbf67eef61d3a085e554437cc5ef16"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/complete-lean-axiom-report-inventory-2026-11-30",
+    "commit": {
+      "sha": "755e5cf15f18ccf15d199b1a48949c7654536d1d"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/lean-axiom-injection-fixtures-2026-11-28",
+    "commit": {
+      "sha": "524f42ae6014ade509e9c96884c5c901cabdb7e1"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/partial-mapping-composition-counterexample-2026-11-29",
+    "commit": {
+      "sha": "a8179442aa7ebee977bc398d457ec4d08e78a798"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/pijul-remote-boundary-corpus-1.5.0",
+    "commit": {
+      "sha": "cde34dde5cfb545d3130be3238ec2fa3a10a9498"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/ruleset-gap-corpus-1.4.0",
+    "commit": {
+      "sha": "3077a27ac8b6996b1a84078e6e743bf1ff17e258"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/tlc-report-provenance-2026-11-28",
+    "commit": {
+      "sha": "b9494edff620c5fc123e844e8af56b2ba52d91af"
+    },
+    "protected": false
+  },
+  {
+    "name": "verification/tlc-report-replay-binding-2026-11-29",
+    "commit": {
+      "sha": "97e1761cb230e9bbef3517ca4af5e6a6e9ddf156"
+    },
+    "protected": false
+  },
+  {
+    "name": "verify/open-ontologies-live-2026-11-30",
+    "commit": {
+      "sha": "53a809f1e01f17d59e45df4eddc8ee6237b32f06"
+    },
+    "protected": false
+  }
+]

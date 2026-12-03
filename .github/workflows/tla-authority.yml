@@ -11,6 +11,8 @@ on:
       - 'formal/tla/GovCheckAuthorityGovernanceComposition.cfg'
       - 'formal/tla/GovCheckAuthorityGovernanceRefinement.tla'
       - 'formal/tla/GovCheckAuthorityGovernanceRefinement.cfg'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.tla'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.cfg'
       - 'docs/architecture/0023-bootstrap-governance-authority.md'
       - 'docs/architecture/0023-bootstrap-governance-authority.fr.md'
       - '.github/workflows/tla-authority.yml'
@@ -26,6 +28,8 @@ on:
       - 'formal/tla/GovCheckAuthorityGovernanceComposition.cfg'
       - 'formal/tla/GovCheckAuthorityGovernanceRefinement.tla'
       - 'formal/tla/GovCheckAuthorityGovernanceRefinement.cfg'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.tla'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.cfg'
       - 'docs/architecture/0023-bootstrap-governance-authority.md'
       - 'docs/architecture/0023-bootstrap-governance-authority.fr.md'
       - '.github/workflows/tla-authority.yml'
@@ -51,3 +55,8 @@ jobs:
     uses: ./.github/workflows/tla-model-reusable.yml
     with:
       model: GovCheckAuthorityGovernanceRefinement
+
+  governance-applicability-authority-boundary:
+    uses: ./.github/workflows/tla-model-reusable.yml
+    with:
+      model: GovCheckGovernanceApplicabilityAuthorityBoundary

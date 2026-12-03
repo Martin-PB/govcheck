@@ -232,6 +232,26 @@
       "workflows": [
         ".github/workflows/tla-authority.yml"
       ]
+    },
+    {
+      "name": "GovernanceAuthorityBoundarySource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "GovernanceAuthorityBoundaryConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
     }
   ],
   "inputSets": {

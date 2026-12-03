@@ -13,13 +13,9 @@ permissions:
   checks: write
 
 jobs:
-  receipt-check:
-    if: >-
-      (github.event_name == 'pull_request_target') ||
-      (github.event_name == 'issue_comment' &&
-       vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' &&
-       github.event.issue.pull_request &&
-       contains(github.event.comment.body, '/govcheck-receipt'))
+  invalidate-receipt:
+    name: Invalidate or disable receipt check on PR events
+    if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted GovCheck verifier from main
@@ -35,7 +31,7 @@ jobs:
           python-version: '3.12'
 
       - name: Invalidate acceptance check when PR head/base changes
-        if: github.event_name == 'pull_request_target' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' && github.event.action != 'closed'
+        if: vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' && github.event.action != 'closed'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -47,7 +43,7 @@ jobs:
             --trusted-root trusted
 
       - name: Clear stale pending receipt check while feature is disabled
-        if: github.event_name == 'pull_request_target' && (vars.GOVCHECK_RECEIPT_CHECK_ENABLED != 'true' || github.event.action == 'closed')
+        if: vars.GOVCHECK_RECEIPT_CHECK_ENABLED != 'true' || github.event.action == 'closed'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -58,8 +54,24 @@ jobs:
             --event-path "$GITHUB_EVENT_PATH" \
             --trusted-root trusted
 
+  verify-receipt:
+    name: Verify receipt on maintainer command
+    if: github.event_name == 'issue_comment' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' && github.event.issue.pull_request && contains(github.event.comment.body, '/govcheck-receipt')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted GovCheck verifier from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Fetch current PR head metadata
-        if: github.event_name == 'issue_comment' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true'
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -70,7 +82,7 @@ jobs:
           echo "head_sha=$(jq -r '.head.sha' "$RUNNER_TEMP/pr.json")" >> "$GITHUB_OUTPUT"
 
       - name: Checkout candidate tree without credentials
-        if: github.event_name == 'issue_comment' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' && steps.pr.outputs.head_repo == github.repository
+        if: steps.pr.outputs.head_repo == github.repository
         uses: actions/checkout@v4
         with:
           repository: ${{ steps.pr.outputs.head_repo }}
@@ -80,7 +92,6 @@ jobs:
           persist-credentials: false
 
       - name: Verify signed receipt and update required check
-        if: github.event_name == 'issue_comment' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}

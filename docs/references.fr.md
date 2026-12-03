@@ -16,6 +16,7 @@
 | Synchronisation intermodèle et journal logique formel | R-270 |
 | Modèles intégrés et transitions synchronisées autorité/gouvernance | R-271 |
 | Mappings de raffinement formels et vérification de simulation | R-272 |
+| Témoins de la limite de succession d'autorité | R-273 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |
@@ -1956,3 +1957,11 @@
 - **Utilité :** définit des projections d'état du modèle intégré autorité/gouvernance vers le modèle-pont positionné et le composant Authority existant ; TLC vérifie les deux propriétés temporelles de raffinement.
 - **Limite :** ne relie que les deux modèles abstraits GovCheck de cette pile de PR ; n'établit pas le raffinement depuis les modules composants existants, l'adaptateur intermodèle ou l'implémentation du dépôt.
 - **Cité par :** [Dossier de mapping de raffinement](research/authority-governance-refinement-map-2026-12-01.fr.md) ; [Dossier du modèle intégré autorité/gouvernance](research/authority-governance-integrated-model-2026-12-01.fr.md).
+
+<a id="r-273"></a>
+### R-273 — Témoin d'accessibilité de la limite d'autorité de GovernanceApplicability
+- **Type :** Témoin formel exécutable interne et spécification source.
+- **Sources primaires :** [Témoin TLA+](https://github.com/Martin-PB/govcheck/blob/formal/governance-applicability-authority-boundary-2026-12-01/formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/governance-applicability-authority-boundary-2026-12-01/formal/tla/GovCheckGovernanceApplicabilityAuthorityBoundary.cfg).
+- **Utilité :** témoin d'accessibilité déterministe borné montrant que le candidat intégré autorité/gouvernance permet une succession d'autorité suivie d'une autorisation/publication par le successeur, tandis que le composant historique GovernanceApplicability conserve une autorité fixe à la genèse.
+- **Limite :** ne prouve pas le comportement de l'implémentation et n'invalide pas le composant sous ses hypothèses d'autorité fixe ; il identifie une limite de modèle à traiter avant toute revendication de composition/raffinement du composant.
+- **Cité par :** [Dossier du témoin de la limite d'autorité de GovernanceApplicability](research/governance-applicability-authority-boundary-2026-12-01.fr.md).

@@ -18,12 +18,14 @@ class BranchInventoryTests(unittest.TestCase):
             {"name":"closed-unmerged","commit":{"sha":"d"*40}},
             {"name":"unassociated","commit":{"sha":"e"*40}},
             {"name":"mixed","commit":{"sha":"f"*40}},
+            {"name":"merged-advanced","commit":{"sha":"g"*40}},
         ]
         self.pulls = [
-            {"number":1,"state":"closed","merged_at":"2026-11-30T10:00:00Z","head":{"ref":"merged"}},
+            {"number":1,"state":"closed","merged_at":"2026-11-30T10:00:00Z","head":{"ref":"merged","sha":"b"*40}},
             {"number":2,"state":"open","merged_at":None,"head":{"ref":"open"}},
             {"number":3,"state":"closed","merged_at":None,"head":{"ref":"closed-unmerged"}},
-            {"number":4,"state":"closed","merged_at":"2026-11-30T10:00:00Z","head":{"ref":"mixed"}},
+            {"number":4,"state":"closed","merged_at":"2026-11-30T10:00:00Z","head":{"ref":"mixed","sha":"f"*40}},
+            {"number":6,"state":"closed","merged_at":"2026-11-30T10:00:00Z","head":{"ref":"merged-advanced","sha":"h"*40}},
             {"number":5,"state":"closed","merged_at":None,"head":{"ref":"mixed"}},
         ]
 
@@ -36,6 +38,9 @@ class BranchInventoryTests(unittest.TestCase):
         self.assertEqual(by_name["closed-unmerged"]["status"], "closed-unmerged-pr-head")
         self.assertEqual(by_name["unassociated"]["status"], "unassociated")
         self.assertEqual(by_name["mixed"]["status"], "mixed-pr-history")
+        self.assertEqual(by_name["merged-advanced"]["status"], "merged-pr-branch-advanced")
+        self.assertEqual(by_name["merged-advanced"]["disposition"], "retain-pending-diff-review")
+        self.assertEqual(by_name["merged"]["mergedHeadMatches"], [1])
         self.assertTrue(all(not item["deletionPerformed"] for item in report["branches"]))
         self.assertTrue(all(not item["deletionAllowedByThisAudit"] for item in report["branches"]))
 

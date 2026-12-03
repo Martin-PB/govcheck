@@ -417,6 +417,69 @@ def audit_checkout_boundary(root: Path, workflow_paths: list[Path]) -> tuple[dic
         "contents_permission": "read-required-for-checkout-workflows",
     }, findings
 
+
+def audit_job_time_limits(root: Path, workflow_paths: list[Path], maximum_minutes: int = 45) -> tuple[dict, list[dict]]:
+    """Require bounded wall-clock time for every directly hosted workflow job."""
+    findings = []
+    bounded_jobs = []
+    for path in workflow_paths:
+        try:
+            lines = (root / path).read_text(encoding="utf-8").splitlines()
+        except OSError as exc:
+            raise WorkflowParseError(f"{path}: {exc}") from exc
+        jobs_index = next((i for i, line in enumerate(lines) if line == "jobs:"), None)
+        if jobs_index is None:
+            continue
+        index = jobs_index + 1
+        while index < len(lines):
+            match = re.match(r"^  ([A-Za-z0-9_-]+):\s*$", lines[index])
+            if not match:
+                index += 1
+                continue
+            job_name = match.group(1)
+            start = index
+            end = len(lines)
+            for cursor in range(start + 1, len(lines)):
+                if re.match(r"^  [A-Za-z0-9_-]+:\s*$", lines[cursor]) or (lines[cursor] and not lines[cursor].startswith(" ")):
+                    end = cursor
+                    break
+            block = lines[start:end]
+            if any(re.match(r"^\s{4}runs-on:", line) for line in block):
+                timeout_line = next((line for line in block if re.match(r"^\s{4}timeout-minutes:", line)), None)
+                if timeout_line is None:
+                    findings.append({
+                        "kind": "job-timeout-missing",
+                        "workflow": path.as_posix(),
+                        "job": job_name,
+                        "message": f"Hosted job must declare timeout-minutes between 1 and {maximum_minutes}.",
+                    })
+                else:
+                    value = timeout_line.split(":", 1)[1].strip()
+                    try:
+                        minutes = int(value)
+                    except ValueError:
+                        minutes = None
+                    if minutes is None or minutes < 1 or minutes > maximum_minutes:
+                        findings.append({
+                            "kind": "job-timeout-out-of-range",
+                            "workflow": path.as_posix(),
+                            "job": job_name,
+                            "value": value,
+                            "message": f"Hosted job timeout must be an integer between 1 and {maximum_minutes} minutes.",
+                        })
+                    else:
+                        bounded_jobs.append({
+                            "workflow": path.as_posix(),
+                            "job": job_name,
+                            "timeout_minutes": minutes,
+                        })
+            index = end
+    return {
+        "bounded_jobs": bounded_jobs,
+        "bounded_job_count": len(bounded_jobs),
+        "maximum_minutes": maximum_minutes,
+    }, findings
+
 def audit_workflows(root: str | Path) -> dict:
     root = Path(root).resolve()
     directory = root / WORKFLOW_DIR
@@ -426,8 +489,11 @@ def audit_workflows(root: str | Path) -> dict:
     for path in sorted(directory.glob("*.yml")) + sorted(directory.glob("*.yaml")):
         reports.append(inspect_workflow(path.relative_to(root), root))
     findings = []
-    checkout_boundary_report, checkout_findings = audit_checkout_boundary(root, [path.relative_to(root) for path in sorted(directory.glob("*.yml")) + sorted(directory.glob("*.yaml"))])
+    workflow_paths = [path.relative_to(root) for path in sorted(directory.glob("*.yml")) + sorted(directory.glob("*.yaml"))]
+    checkout_boundary_report, checkout_findings = audit_checkout_boundary(root, workflow_paths)
     findings.extend(checkout_findings)
+    job_time_limits_report, job_time_limit_findings = audit_job_time_limits(root, workflow_paths)
+    findings.extend(job_time_limit_findings)
     workflow_globs = {
         path_pattern
         for report in reports
@@ -483,6 +549,7 @@ def audit_workflows(root: str | Path) -> dict:
         "justified_globs": sorted(policy_globs),
         "category_policy": category_policy_report,
         "checkout_boundary": checkout_boundary_report,
+        "job_time_limits": job_time_limits_report,
         "workflows": reports,
         "scope": [
             "GitHub Actions pull_request/push paths symmetry",
@@ -491,6 +558,7 @@ def audit_workflows(root: str | Path) -> dict:
             "TLA+ category inventory and declared source/config/semantics-to-workflow routing",
             "explicit PR/push path inventory for additional model workflows",
             "non-persistent checkout credentials and read-only contents token permission",
+            "bounded wall-clock execution time for directly hosted workflow jobs",
         ],
         "limitations": [
             "This is a constrained parser, not a general YAML implementation.",
@@ -498,6 +566,7 @@ def audit_workflows(root: str | Path) -> dict:
             "The category policy is manually maintained and does not prove semantic dependencies beyond declared paths.",
             "Required-check liveness and model-to-required-status-check configuration are not yet evaluated.",
             "This audit is a regression signal inside candidate CI, not an independent trusted enforcement boundary against a PR that changes its own workflows or audit script.",
+            "A wall-clock timeout limits runner consumption but is not an operating-system sandbox or network-egress policy.",
         ],
     }
 

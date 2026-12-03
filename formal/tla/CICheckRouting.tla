@@ -8,6 +8,7 @@ Categories ==
    "AuthorityGovernanceBindingSource", "AuthorityGovernanceBindingConfig",
    "AuthorityGovernanceCompositionSource", "AuthorityGovernanceCompositionConfig",
    "AuthorityGovernanceRefinementSource", "AuthorityGovernanceRefinementConfig",
+   "GovernanceAuthorityBoundarySource", "GovernanceAuthorityBoundaryConfig",
    "LifecycleWorkflow", "AssuranceWorkflow", "AuthorityWorkflow",
    "SharedTLCWorkflow", "AdapterSource", "AdapterConfig", "UnrelatedArchitecture", "OrdinaryDocumentation"}
 

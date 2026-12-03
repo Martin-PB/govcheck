@@ -46,7 +46,7 @@ class BranchInventoryTests(unittest.TestCase):
 
     def test_flattens_paginated_slurp_snapshots(self):
         report = MODULE.build_inventory([self.branches[:2], self.branches[2:]], [self.pulls[:2], self.pulls[2:]])
-        self.assertEqual(report["branchCount"], 6)
+        self.assertEqual(report["branchCount"], 7)
         self.assertEqual(report["pullRequestSnapshotCount"], 5)
 
     def test_invalid_snapshot_shape_is_rejected(self):

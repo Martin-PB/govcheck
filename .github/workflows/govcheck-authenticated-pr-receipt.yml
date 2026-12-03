@@ -56,10 +56,23 @@ jobs:
 
   verify-receipt:
     name: Verify receipt on maintainer command
-    if: github.event_name == 'issue_comment' && vars.GOVCHECK_RECEIPT_CHECK_ENABLED == 'true' && github.event.issue.pull_request && contains(github.event.comment.body, '/govcheck-receipt')
+    if: github.event_name == 'issue_comment'
     runs-on: ubuntu-latest
     steps:
+      - name: Determine whether this is an enabled maintainer receipt command
+        id: command
+        env:
+          GOVCHECK_RECEIPT_CHECK_ENABLED: ${{ vars.GOVCHECK_RECEIPT_CHECK_ENABLED }}
+        run: |
+          if [ "$GOVCHECK_RECEIPT_CHECK_ENABLED" = "true" ] && \
+             jq -e '.issue.pull_request != null and (.comment.body | contains("/govcheck-receipt"))' "$GITHUB_EVENT_PATH" >/dev/null; then
+            echo "should_verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_verify=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout trusted GovCheck verifier from main
+        if: steps.command.outputs.should_verify == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
@@ -67,11 +80,13 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
+        if: steps.command.outputs.should_verify == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Fetch current PR head metadata
+        if: steps.command.outputs.should_verify == 'true'
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,7 +97,7 @@ jobs:
           echo "head_sha=$(jq -r '.head.sha' "$RUNNER_TEMP/pr.json")" >> "$GITHUB_OUTPUT"
 
       - name: Checkout candidate tree without credentials
-        if: steps.pr.outputs.head_repo == github.repository
+        if: steps.command.outputs.should_verify == 'true' && steps.pr.outputs.head_repo == github.repository
         uses: actions/checkout@v4
         with:
           repository: ${{ steps.pr.outputs.head_repo }}
@@ -92,6 +107,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify signed receipt and update required check
+        if: steps.command.outputs.should_verify == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}

@@ -61,6 +61,93 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(r2["already_present"], r1["created_count"])
         self.assertEqual(r2["conflicts_preserved"], [])
 
+    def test_apply_refuses_symlink_target_root(self):
+        real_target = Path(self.tmp.name) / "real-target"
+        real_target.mkdir()
+        self.target.symlink_to(real_target, target_is_directory=True)
+        result, code = bootstrap.apply_plan(self.target, ["check"])
+        self.assertEqual(code, 2)
+        self.assertIn("symlink", result["error"])
+        self.assertFalse((real_target / "check.py").exists())
+
+    def test_apply_marks_symlinked_parent_as_conflict_without_writing_through_it(self):
+        self.target.mkdir()
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        (self.target / "docs").symlink_to(outside, target_is_directory=True)
+        plan = bootstrap.build_plan(self.target, ["docs"])
+        self.assertTrue(plan["actions"])
+        self.assertTrue(all(a["action"] == "conflict" for a in plan["actions"]))
+        self.assertTrue(all("symlink" in a.get("reason", "") for a in plan["actions"]))
+        result, code = bootstrap.apply_plan(self.target, ["docs"])
+        self.assertEqual(code, 0)
+        self.assertEqual(list(outside.iterdir()), [])
+        self.assertTrue((self.target / bootstrap.MARKER_NAME).is_file())
+
+    def test_apply_refuses_symlinked_marker(self):
+        self.target.mkdir()
+        outside_marker = Path(self.tmp.name) / "outside-marker.json"
+        outside_marker.write_text("keep" + chr(10), encoding="utf-8")
+        (self.target / bootstrap.MARKER_NAME).symlink_to(outside_marker)
+        result, code = bootstrap.apply_plan(self.target, ["check"])
+        self.assertEqual(code, 2)
+        self.assertIn("marker is a symlink", result["error"])
+        self.assertEqual(outside_marker.read_text(encoding="utf-8"), "keep" + chr(10))
+        self.assertFalse((self.target / "check.py").exists())
+
+    def test_rollback_rejects_path_traversal_in_marker(self):
+        self.target.mkdir()
+        outside = Path(self.tmp.name) / "outside.txt"
+        outside.write_text("keep" + chr(10), encoding="utf-8")
+        marker = {
+            "tool": bootstrap.TOOL,
+            "installed": [{"path": "../outside.txt", "sha256": bootstrap.sha256_file(outside)}],
+        }
+        (self.target / bootstrap.MARKER_NAME).write_text(json.dumps(marker), encoding="utf-8")
+        result, code = bootstrap.rollback_target(self.target)
+        self.assertEqual(code, 1)
+        self.assertIn("unsafe path", result["error"])
+        self.assertEqual(outside.read_text(encoding="utf-8"), "keep" + chr(10))
+        self.assertTrue((self.target / bootstrap.MARKER_NAME).is_file())
+
+    def test_rollback_refuses_symlinked_parent(self):
+        self.target.mkdir()
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        victim = outside / "victim.txt"
+        victim.write_text("keep" + chr(10), encoding="utf-8")
+        (self.target / "docs").symlink_to(outside, target_is_directory=True)
+        marker = {
+            "tool": bootstrap.TOOL,
+            "installed": [{"path": "docs/victim.txt", "sha256": bootstrap.sha256_file(victim)}],
+        }
+        (self.target / bootstrap.MARKER_NAME).write_text(json.dumps(marker), encoding="utf-8")
+        result, code = bootstrap.rollback_target(self.target)
+        self.assertEqual(code, 1)
+        self.assertIn("symlink", result["error"])
+        self.assertEqual(victim.read_text(encoding="utf-8"), "keep" + chr(10))
+        self.assertTrue((self.target / bootstrap.MARKER_NAME).is_file())
+
+    def test_rollback_refuses_symlinked_marker(self):
+        self.target.mkdir()
+        outside_marker = Path(self.tmp.name) / "outside-marker.json"
+        outside_marker.write_text(json.dumps({"tool": bootstrap.TOOL, "installed": []}), encoding="utf-8")
+        (self.target / bootstrap.MARKER_NAME).symlink_to(outside_marker)
+        result, code = bootstrap.rollback_target(self.target)
+        self.assertEqual(code, 1)
+        self.assertIn("invalid", result["error"])
+        self.assertTrue((self.target / bootstrap.MARKER_NAME).is_symlink())
+        self.assertEqual(json.loads(outside_marker.read_text(encoding="utf-8"))["installed"], [])
+
+    def test_legacy_init_refuses_symlink_target_root(self):
+        real_target = Path(self.tmp.name) / "real-target"
+        real_target.mkdir()
+        self.target.symlink_to(real_target, target_is_directory=True)
+        with redirect_stdout(io.StringIO()):
+            code = bootstrap.main([str(self.target)])
+        self.assertEqual(code, 1)
+        self.assertEqual(list(real_target.iterdir()), [])
+
     def test_apply_preserves_conflicting_user_content(self):
         victim_dir = self.target / "docs" / "specifications"
         victim_dir.mkdir(parents=True)

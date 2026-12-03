@@ -1,6 +1,6 @@
 # 0024 — Bootstrap de projet, choix de gouvernance et profils de capacités métier
 
-**Statut :** proposition de conception produit et architecture soumise à revue. Une CLI locale restreinte `inspect → plan → apply → rollback` existe dans `govcheck/bootstrap.py` ; elle constitue une primitive d'adoption, pas l'assistant de décision guidé décrit ici. Aucun schéma de profil de projet versionné, assistant interactif de décision, moteur de modèles ni commande de mise à niveau automatique du paquet n'est implémenté. Voir §1.1.  
+**Statut :** proposition de conception produit et architecture soumise à revue. Une CLI locale restreinte `inspect → plan → apply → rollback` existe dans `govcheck/bootstrap.py` ; elle constitue une primitive d'adoption, pas l'assistant de décision guidé décrit ici. Aucun schéma de profil de projet versionné, assistant interactif de décision ni moteur de modèles n'est implémenté. Un mode explicite de mise à niveau, protégé par digest, existe pour les fichiers GovCheck précédemment installés et restés inchangés ; il ne constitue pas un moteur général de migration. Voir §1.1.  
 **Langue :** l'anglais est la langue par défaut ; voir le [document anglais](0024-project-bootstrap-and-assurance-profiles.md).
 
 ## 1. Objectif
@@ -30,13 +30,14 @@ python3 govcheck/bootstrap.py rollback TARGET
 Son contrat implémenté est volontairement plus restreint que cette architecture :
 
 - `inspect` et `plan` ne modifient pas la cible. Les plans sont liés au digest du paquet et à la liste d'actions calculée ; les plans périmés ou mal formés sont rejetés.
-- `apply` crée uniquement les fichiers absents. Les fichiers identiques déjà présents restent intacts et ne sont pas revendiqués comme appartenant à GovCheck ; les contenus conflictuels sont préservés et signalés.
+- `apply` en mode `install` par défaut crée uniquement les fichiers absents. Les fichiers identiques déjà présents restent intacts et ne sont pas revendiqués comme appartenant à GovCheck ; les contenus conflictuels sont préservés et signalés.
+- `plan --mode upgrade` / `apply --mode upgrade` peut remplacer un fichier uniquement si le marqueur établit sa propriété par GovCheck et si le digest courant correspond toujours au digest enregistré. Le plan de mise à niveau est lié au digest du paquet et à celui du marqueur. Les fichiers non détenus ou modifiés restent conflictuels.
 - La sélection des capacités provient actuellement de la table `CAPABILITIES` intégrée à l'exécutable. Ce n'est pas encore un profil de projet versionné, détenu par le dépôt, ni un schéma sémantique de capacités.
 - Le marqueur `.govcheck-bootstrap.json` appartenant au paquet n'enregistre que les fichiers réellement créés par GovCheck. Les applications successives accumulent les enregistrements de propriété au lieu de perdre les précédents.
 - Les racines cibles symlinkées, les ancêtres de destination symlinkés et les marqueurs symlinkés, étrangers ou mal formés sont refusés. Avant toute suppression, le rollback valide chaque chemin relatif et digest enregistré, rejette les traversées et les ancêtres symlinkés, et ne supprime un fichier que si son digest courant correspond toujours au digest enregistré.
 - La forme historique en une commande est limitée à une cible vide et refuse une racine symlinkée.
 
-La commande actuelle ne **remplace ni ne met à niveau** un fichier installé lorsque la version du paquet évolue. Les fichiers modifiés ou différents restent des conflits à réconcilier explicitement par une personne. Il n'existe pas de migration automatique, de génération de modèles à partir des décisions du projet, de sérialisation de profil, de questionnaire interactif, de transaction multi-fichiers atomique en cas de panne, ni de protection contre un processus concurrent hostile remplaçant les chemins entre vérification et écriture. Ce sont des obligations de conception et d'implémentation distinctes ; la CLI actuelle ne doit pas être présentée comme les satisfaisant.
+Le mode `install` ne **remplace ni ne met à niveau** un fichier installé lorsque la version du paquet évolue ; le mode `upgrade` doit être demandé explicitement et se limite aux fichiers inchangés détenus par GovCheck. Les fichiers modifiés ou non détenus restent conflictuels et nécessitent une réconciliation humaine explicite. Il n'existe pas de moteur général de migration, de génération de modèles à partir des décisions du projet, de sérialisation de profil, de questionnaire interactif, de transaction multi-fichiers atomique en cas de panne, ni de protection contre un processus concurrent hostile remplaçant les chemins entre vérification et écriture. Ce sont des obligations de conception et d'implémentation distinctes ; la CLI actuelle ne doit pas être présentée comme les satisfaisant.
 
 ## 2. Relation avec les fondations existantes
 

@@ -11,13 +11,13 @@ Existing-repository contract (inspect -> plan -> apply -> rollback):
   python3 bootstrap.py apply TARGET [--mode install|upgrade] [--capabilities a,b] [--plan plan.json] [--out result.json]
   python3 bootstrap.py rollback TARGET [--out result.json]
 
-inspect and plan never mutate the target. apply writes only missing files,
-never overwrites existing content (conflicts are preserved and reported), rejects
-symlink redirection and unsafe rollback paths, is idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
-the package version, the package digest and the installed files; rollback
-removes exactly the installed files whose content still matches the recorded
-digest. Existing ownership records are retained across capability updates; only files actually
-created by GovCheck are marked for rollback. Standard library only.
+inspect and plan never mutate the target. The default install apply writes only
+missing files. Explicit upgrade mode replaces only files previously installed
+by GovCheck whose current digest still matches the ownership marker. Both modes
+preserve user content, reject symlink redirection and unsafe rollback paths, and
+maintain a package-owned marker (.govcheck-bootstrap.json). Rollback removes
+only files actually created by GovCheck whose content still matches the recorded
+digest. Standard library only.
 """
 from __future__ import annotations
 
@@ -263,6 +263,9 @@ def build_upgrade_plan(target: Path, capabilities) -> dict:
     records, marker_error = _validated_marker_records(target, marker.get("installed"))
     if marker_error:
         return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "bootstrap marker " + marker_error}
+    marker_capabilities = marker.get("capabilities", [])
+    if not isinstance(marker_capabilities, list) or any(not isinstance(item, str) for item in marker_capabilities):
+        return {"tool": TOOL, "mode": "upgrade", "target": str(target), "error": "bootstrap marker capabilities are malformed"}
     actions = []
     for relative in selected_files(capabilities):
         source = PACKAGE_ROOT / relative

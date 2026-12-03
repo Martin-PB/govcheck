@@ -16,7 +16,8 @@ never overwrites existing content (conflicts are preserved and reported), reject
 symlink redirection and unsafe rollback paths, is idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
 the package version, the package digest and the installed files; rollback
 removes exactly the installed files whose content still matches the recorded
-digest. Standard library only.
+digest. Existing ownership records are retained across capability updates; only files actually
+created by GovCheck are marked for rollback. Standard library only.
 """
 from __future__ import annotations
 
@@ -225,18 +226,49 @@ def inspect_target(target: Path) -> dict:
     }
 
 
+
+def _validated_marker_records(target: Path, entries):
+    """Validate marker ownership records before reusing them for apply/rollback."""
+    if not isinstance(entries, list):
+        return None, "installed records must be an array"
+    records = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return None, "marker contains a malformed installed entry"
+        relative = entry.get("path")
+        digest = entry.get("sha256")
+        parts = _safe_relative_parts(relative)
+        if parts is None or relative == MARKER_NAME or not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+            return None, "marker contains an unsafe path or digest"
+        if relative in records:
+            return None, "marker contains a duplicate installed path"
+        unsafe = _unsafe_target_component(target, relative)
+        if unsafe:
+            return None, "unsafe installed path " + relative + ": " + unsafe
+        records[relative] = digest
+    return records, None
+
+
 def apply_plan(target: Path, capabilities, plan_path=None):
     if target.is_symlink():
         return {"tool": TOOL, "target": str(target), "error": "target root is a symlink; refusing to write through it"}, 2
     if target.exists() and not target.is_dir():
         return {"tool": TOOL, "target": str(target), "error": "target exists but is not a directory"}, 2
     marker_path = target / MARKER_NAME
+    existing_installed = {}
+    existing_capabilities = []
     if marker_path.is_symlink():
         return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is a symlink; refusing to overwrite it"}, 2
     if marker_path.exists():
         existing_marker = read_marker(target)
-        if not isinstance(existing_marker, dict) or existing_marker.get("tool") != TOOL or not isinstance(existing_marker.get("installed"), list):
+        if not isinstance(existing_marker, dict) or existing_marker.get("tool") != TOOL:
             return {"tool": TOOL, "target": str(target), "error": "existing bootstrap marker is invalid or not owned by GovCheck; refusing to overwrite it"}, 2
+        existing_installed, marker_error = _validated_marker_records(target, existing_marker.get("installed"))
+        if marker_error:
+            return {"tool": TOOL, "target": str(target), "error": "existing bootstrap marker " + marker_error + "; refusing to overwrite it"}, 2
+        existing_capabilities = existing_marker.get("capabilities", [])
+        if not isinstance(existing_capabilities, list) or any(not isinstance(item, str) for item in existing_capabilities):
+            return {"tool": TOOL, "target": str(target), "error": "existing bootstrap marker capabilities are malformed"}, 2
     plan = build_plan(target, capabilities)
     if plan_path is not None:
         try:
@@ -259,12 +291,16 @@ def apply_plan(target: Path, capabilities, plan_path=None):
             identical += 1
         else:
             conflicts.append(a["path"])
-    installed = [{"path": a["path"], "sha256": a["source_sha256"]} for a in plan["actions"] if a["action"] in ("create", "identical")]
+    installed_by_path = dict(existing_installed)
+    for action in plan["actions"]:
+        if action["action"] == "create":
+            installed_by_path[action["path"]] = action["source_sha256"]
+    installed = [{"path": path, "sha256": digest} for path, digest in sorted(installed_by_path.items())]
     marker = {
         "tool": TOOL,
         "package_version": plan["package_version"],
         "package_digest": plan["package_digest"],
-        "capabilities": plan["capabilities"],
+        "capabilities": sorted(set(existing_capabilities) | set(plan["capabilities"])),
         "installed": installed,
         "conflicts": sorted(conflicts),
     }
@@ -293,23 +329,13 @@ def rollback_target(target: Path):
     if not isinstance(marker, dict) or marker.get("unparsable") or marker.get("tool") != TOOL or not isinstance(marker.get("installed"), list):
         return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is invalid or not owned by GovCheck; refusing rollback"}, 1
 
-    validated = []
-    seen = set()
-    for entry in marker["installed"]:
-        if not isinstance(entry, dict):
-            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains a malformed installed entry"}, 1
-        relative = entry.get("path")
-        digest = entry.get("sha256")
-        parts = _safe_relative_parts(relative)
-        if parts is None or relative == MARKER_NAME or not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
-            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains an unsafe path or digest"}, 1
-        if relative in seen:
-            return {"tool": TOOL, "target": str(target), "error": "bootstrap marker contains a duplicate path"}, 1
-        seen.add(relative)
-        unsafe = _unsafe_target_component(target, relative)
-        if unsafe:
-            return {"tool": TOOL, "target": str(target), "error": "unsafe installed path " + relative + ": " + unsafe}, 1
-        validated.append((relative, target.joinpath(*parts), digest))
+    records, marker_error = _validated_marker_records(target, marker["installed"])
+    if marker_error:
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker " + marker_error}, 1
+    validated = [
+        (relative, target.joinpath(*_safe_relative_parts(relative)), digest)
+        for relative, digest in sorted(records.items())
+    ]
 
     removed = []
     for relative, path, digest in validated:

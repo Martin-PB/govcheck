@@ -12,8 +12,8 @@ Existing-repository contract (inspect -> plan -> apply -> rollback):
   python3 bootstrap.py rollback TARGET [--out result.json]
 
 inspect and plan never mutate the target. apply writes only missing files,
-never overwrites existing content (conflicts are preserved and reported), is
-idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
+never overwrites existing content (conflicts are preserved and reported), rejects
+symlink redirection and unsafe rollback paths, is idempotent, and records a package-owned marker (.govcheck-bootstrap.json) with
 the package version, the package digest and the installed files; rollback
 removes exactly the installed files whose content still matches the recorded
 digest. Standard library only.

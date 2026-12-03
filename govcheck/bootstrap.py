@@ -327,10 +327,20 @@ def apply_upgrade_plan(target: Path, capabilities, plan_path=None):
         if not isinstance(loaded, dict) or any(loaded.get(key) != plan.get(key) for key in expected):
             return {"tool": TOOL, "target": str(target), "error": "stale or malformed upgrade plan; re-run plan --mode upgrade"}, 2
 
+    marker_path = target / MARKER_NAME
+    if target.is_symlink() or marker_path.is_symlink() or not marker_path.is_file():
+        return {"tool": TOOL, "target": str(target), "error": "target or bootstrap marker changed since upgrade planning"}, 2
+    if sha256_file(marker_path) != plan["marker_sha256"]:
+        return {"tool": TOOL, "target": str(target), "error": "stale upgrade plan: bootstrap marker changed; re-run plan --mode upgrade"}, 2
     marker = read_marker(target)
-    records, marker_error = _validated_marker_records(target, marker.get("installed") if isinstance(marker, dict) else None)
+    if not isinstance(marker, dict) or marker.get("tool") != TOOL:
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker is invalid or not owned by GovCheck"}, 2
+    records, marker_error = _validated_marker_records(target, marker.get("installed"))
     if marker_error:
         return {"tool": TOOL, "target": str(target), "error": "bootstrap marker " + marker_error}, 2
+    old_capabilities = marker.get("capabilities", [])
+    if not isinstance(old_capabilities, list) or any(not isinstance(item, str) for item in old_capabilities):
+        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker capabilities are malformed"}, 2
     created = []
     updated = []
     identical = 0
@@ -351,9 +361,6 @@ def apply_upgrade_plan(target: Path, capabilities, plan_path=None):
         else:
             conflicts.append(relative)
 
-    old_capabilities = marker.get("capabilities", [])
-    if not isinstance(old_capabilities, list) or any(not isinstance(item, str) for item in old_capabilities):
-        return {"tool": TOOL, "target": str(target), "error": "bootstrap marker capabilities are malformed"}, 2
     updated_marker = {
         "tool": TOOL,
         "package_version": plan["package_version"],

@@ -33,7 +33,7 @@ class BranchInventoryTests(unittest.TestCase):
         report = MODULE.build_inventory(self.branches, self.pulls)
         by_name = {item["branch"]: item for item in report["branches"]}
         self.assertEqual(by_name["main"]["status"], "default-branch")
-        self.assertEqual(by_name["merged"]["disposition"], "owner-approved-cleanup-candidate")
+        self.assertEqual(by_name["merged"]["disposition"], "cleanup-candidate-pending-owner-approval")
         self.assertEqual(by_name["open"]["status"], "open-pr-head")
         self.assertEqual(by_name["closed-unmerged"]["status"], "closed-unmerged-pr-head")
         self.assertEqual(by_name["unassociated"]["status"], "unassociated")

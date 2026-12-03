@@ -13,6 +13,7 @@
 | Assurance 2.0, évolution de SACM et audits d'implémentation | R-71, R-73, R-128, R-197–R-199 |
 | Régimes d'assurance et exigences orientées objectifs | R-35–R-36, R-44, R-92 |
 | Model checking et vérification de programmes candidates | R-05, R-20, R-37–R-43, R-89–R-91, R-259, R-268–R-269 |
+| Synchronisation intermodèle et journal logique formel | R-270 |
 | Provenance des preuves, attestations interopérables et chaîne d'approvisionnement logicielle | R-06–R-08, R-227–R-229 |
 | Stockage local durable du journal et JSON canonique | R-230–R-231 |
 | Vérification des signatures DSSE détachées et Ed25519 | R-232–R-233 |
@@ -1929,3 +1930,11 @@
 - **Utilité :** établit la distinction entre spécification abstraite et implémentation concrète, au moyen d'un mapping de raffinement reliant les états concrets aux états abstraits et d'une obligation de preuve selon laquelle les étapes concrètes implémentent les étapes abstraites (ou stuttering).
 - **Limite :** la méthode générale n'établit aucun mapping, invariant ou résultat de correction propre à GovCheck. Chaque fonction d'abstraction, restriction de domaine et hypothèse doit être énoncée et prouvée pour les modèles concernés.
 - **Cité par :** [Carte de raffinement intermodèles concrète](research/intermodel-refinement-map-2026-11-30.fr.md).
+
+<a id="r-270"></a>
+### R-270 — Modèle-pont positionné autorité/gouvernance
+- **Type :** Modèle formel exécutable interne et spécification source.
+- **Sources primaires :** [Modèle TLA+](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.tla) · [Configuration TLC](https://github.com/Martin-PB/govcheck/blob/formal/authority-governance-position-binding-2026-12-01/formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg).
+- **Utilité :** exploration bornée de la succession d'autorité, de la liaison principal/révision au moment de la décision, de l'invalidation de publication après succession, de l'annulation et d'un journal logique append-only partagé.
+- **Limite :** modèle-pont abstrait uniquement ; ce n'est ni une composition ni un raffinement des modèles Authority/GovernanceApplicability existants et il n'établit pas le comportement concret du dépôt.
+- **Cité par :** [Dossier de recherche sur la liaison positionnée autorité/gouvernance](research/authority-governance-position-binding-2026-12-01.fr.md) ; [Séquence de migration d'intégration](research/authority-governance-integration-migration-2026-12-01.fr.md).

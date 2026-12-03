@@ -172,6 +172,26 @@
       "workflows": [
         ".github/workflows/tla-lifecycle.yml"
       ]
+    },
+    {
+      "name": "AuthorityGovernanceBindingSource",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernancePositionBinding.tla"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
+    },
+    {
+      "name": "AuthorityGovernanceBindingConfig",
+      "modelSpecific": true,
+      "paths": [
+        "formal/tla/GovCheckAuthorityGovernancePositionBinding.cfg"
+      ],
+      "workflows": [
+        ".github/workflows/tla-authority.yml"
+      ]
     }
   ],
   "inputSets": {

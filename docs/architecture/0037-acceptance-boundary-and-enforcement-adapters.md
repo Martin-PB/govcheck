@@ -128,6 +128,18 @@ Pijul is not to be forced into Git commit semantics. The documented local record
 - Administrators who control branch rules, hooks, server files or the verifier remain trusted/bypass-capable actors. Their actions must be visible as bypass/override events, not silently described as successful verification.
 - Local-only and client-side enforcement cannot be called mandatory when the repository owner can bypass the client.
 
+
+## 8.1 Current GitHub receipt-workflow state (2026-12-03)
+
+The privileged GitHub receipt adapter is implemented as a trusted workflow, but its operational status must be established separately from its source code:
+
+- The workflow now separates PR lifecycle invalidation (`pull_request_target`) from maintainer-command receipt verification (`issue_comment`) into distinct jobs with event-specific conditions.
+- Both jobs check out the verifier from trusted `main`; the verification job may additionally fetch the candidate tree. Checkout credentials are not persisted, and candidate-controlled scripts are not executed.
+- The first event after this refactor must demonstrate that the `pull_request_target` job is actually created and completes. The refactor PR itself cannot demonstrate this because GitHub evaluates the base-branch workflow for its own `pull_request_target` event.
+- Until that live event succeeds and the active ruleset requires the resulting authenticated check, the receipt adapter is not an effective repository acceptance barrier. Ordinary CI results remain evidence only.
+
+This status is operational evidence, not adoption of a new normative governance rule. The maintainer retains authority over required checks, trust-policy variables and the ruleset.
+
 ## 9. Formalization and verification plan
 
 The acceptance-boundary model should check:

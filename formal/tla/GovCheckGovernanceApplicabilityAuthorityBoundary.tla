@@ -42,8 +42,8 @@ WitnessSpec ==
 
 LegacyGovernanceAuthorityMismatchReachable ==
   <> (currentAuthority # RootPrincipal
-      /\ \E i \in 1..Len(decisions) : decisions[i].actor # RootPrincipal
-      /\ \E i \in 2..Len(governanceHistory) :
-           governanceHistory[i].authority # RootPrincipal)
+      /\ \E decisionIndex \in 1..Len(decisions) : decisions[decisionIndex].actor # RootPrincipal
+      /\ \E publicationIndex \in 2..Len(governanceHistory) :
+           governanceHistory[publicationIndex].authority # RootPrincipal)
 
 =============================================================================

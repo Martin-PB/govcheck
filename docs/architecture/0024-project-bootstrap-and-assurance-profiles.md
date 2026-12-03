@@ -1,6 +1,6 @@
 # 0024 — Project bootstrap, governance choices and domain capability profiles
 
-**Status:** proposed product and architecture design for review. A constrained local `inspect → plan → apply → rollback` CLI exists in `govcheck/bootstrap.py`; it is an adoption primitive, not the guided decision bootstrap described here. No versioned project-profile schema, interactive decision assistant, template engine or automatic package-upgrade command is implemented. See §1.1.  
+**Status:** proposed product and architecture design for review. A constrained local `inspect → plan → apply → rollback` CLI exists in `govcheck/bootstrap.py`; it is an adoption primitive, not the guided decision bootstrap described here. No versioned project-profile schema, interactive decision assistant or template engine is implemented. An explicit digest-guarded upgrade mode exists for previously installed, unchanged GovCheck-owned files; it is not a general migration engine. See §1.1.  
 **Language:** English is the default; see the [French counterpart](0024-project-bootstrap-and-assurance-profiles.fr.md).
 
 ## 1. Purpose
@@ -30,13 +30,14 @@ python3 govcheck/bootstrap.py rollback TARGET
 Its implemented contract is deliberately narrower than this architecture:
 
 - `inspect` and `plan` do not mutate the target. Plans bind the package digest and the computed action list; stale or malformed plans are rejected.
-- `apply` creates missing files only. Existing identical files are left untouched and are not claimed as GovCheck-owned; conflicting content is preserved and reported.
+- `apply` in its default `install` mode creates missing files only. Existing identical files are left untouched and are not claimed as GovCheck-owned; conflicting content is preserved and reported.
+- Explicit `plan --mode upgrade` / `apply --mode upgrade` can replace a file only when the marker records GovCheck ownership and the current file digest still equals the recorded digest. The upgrade plan is bound to the package digest and marker digest. Unowned or modified files remain conflicts.
 - Capability selection currently comes from the executable's built-in `CAPABILITIES` mapping. It is not yet a versioned, repository-owned project profile or semantic capability schema.
 - The package-owned `.govcheck-bootstrap.json` marker records only files actually created by GovCheck. Repeated applications accumulate ownership records rather than discarding earlier ones.
 - Symlinked target roots, symlinked destination ancestors and symlinked/foreign/malformed markers are rejected. Rollback validates every recorded relative path and digest before deletion, rejects traversal and symlink ancestors, and removes a file only while its current digest still matches the recorded digest.
 - The legacy one-command form is restricted to an empty target and refuses a symlinked root.
 
-The current command does **not** overwrite or upgrade an installed file when the package version changes. Modified or differing files remain conflicts for explicit human reconciliation. There is no automatic migration, template generation from project decisions, profile serialization, interactive questionnaire, crash-atomic multi-file transaction, or protection against a hostile concurrent process racing filesystem path replacement. Those are separate design and implementation obligations; the current CLI must not be described as satisfying them.
+Install mode does **not** overwrite or upgrade an installed file when the package version changes; upgrade mode must be requested explicitly and is limited to unchanged GovCheck-owned files. Modified or unowned files remain conflicts for explicit human reconciliation. There is no general migration engine, template generation from project decisions, profile serialization, interactive questionnaire, crash-atomic multi-file transaction, or protection against a hostile concurrent process racing filesystem path replacement. Those are separate design and implementation obligations; the current CLI must not be described as satisfying them.
 
 ## 2. Relationship to existing foundations
 

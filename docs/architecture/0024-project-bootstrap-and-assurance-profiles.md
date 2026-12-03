@@ -24,6 +24,8 @@ The repository currently provides a standard-library-only local command with the
 python3 govcheck/bootstrap.py inspect TARGET
 python3 govcheck/bootstrap.py plan TARGET [--capabilities readme,check,journal]
 python3 govcheck/bootstrap.py apply TARGET [--capabilities readme,check,journal] [--plan plan.json]
+python3 govcheck/bootstrap.py plan TARGET --mode upgrade [--capabilities readme,check,journal] [--out upgrade-plan.json]
+python3 govcheck/bootstrap.py apply TARGET --mode upgrade [--capabilities readme,check,journal] [--plan upgrade-plan.json]
 python3 govcheck/bootstrap.py rollback TARGET
 ```
 

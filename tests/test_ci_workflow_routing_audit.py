@@ -55,6 +55,55 @@ class CIWorkflowRoutingAuditTests(unittest.TestCase):
         path.write_text(content, encoding="utf-8")
         return path
 
+    def test_checkout_requires_non_persistent_credentials_and_read_only_contents(self):
+        self.write("checkout.yml", """name: checkout
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - run: python3 -m unittest
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertIn("checkout-credentials-persisted", {item["kind"] for item in report["findings"]})
+        self.assertEqual(report["checkout_boundary"]["checkout_step_count"], 1)
+
+    def test_hardened_checkout_passes_boundary_audit(self):
+        self.write("checkout.yml", """name: checkout
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertEqual(report["checkout_boundary"]["workflows_with_checkout"], [".github/workflows/checkout.yml"])
+        self.assertNotIn("checkout-credentials-persisted", {item["kind"] for item in report["findings"]})
+        self.assertNotIn("checkout-workflow-not-read-only", {item["kind"] for item in report["findings"]})
+
+    def test_checkout_without_read_only_token_permission_is_reported(self):
+        self.write("checkout.yml", """name: checkout
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertIn("checkout-workflow-not-read-only", {item["kind"] for item in report["findings"]})
+
     def test_symmetric_event_paths_pass(self):
         self.write("shared.yml", """name: shared
 on:

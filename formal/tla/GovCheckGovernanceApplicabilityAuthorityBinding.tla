@@ -7,14 +7,11 @@ CONSTANTS
   InitialGovernanceRevision, GovernanceRevisions, Candidates,
   EvaluationIds, DecisionIds, GovernanceHistoryLimit
 
-VARIABLES authorityCurrent, authorityCurrentRevision, authorityHistory,
-  governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
-  govHistory, governanceEvaluations, governanceDecisions, governancePendingPublication
+VARIABLES currentAuthority, currentRevision, history,
+  currentGovernance, position, governanceHistory, evaluations, decisions,
+  pendingPublication
 
 AuthorityModel == INSTANCE GovCheckAuthority WITH
-  currentAuthority <- authorityCurrent,
-  currentRevision <- authorityCurrentRevision,
-  history <- authorityHistory,
   Principals <- Principals,
   RootPrincipal <- RootPrincipal,
   InitialRevision <- InitialAuthorityRevision,
@@ -32,18 +29,11 @@ GovernanceModel == INSTANCE GovCheckGovernanceApplicability WITH
   EvaluationIds <- EvaluationIds,
   DecisionIds <- DecisionIds,
   InitialAuthorityRevision <- InitialAuthorityRevision,
-  HistoryLimit <- GovernanceHistoryLimit,
-  currentAuthority <- governanceCurrentAuthority,
-  currentGovernance <- governanceCurrentRevision,
-  position <- governancePosition,
-  governanceHistory <- govHistory,
-  evaluations <- governanceEvaluations,
-  decisions <- governanceDecisions,
-  pendingPublication <- governancePendingPublication
+  HistoryLimit <- GovernanceHistoryLimit
 
-vars == <<authorityCurrent, authorityCurrentRevision, authorityHistory,
-  governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
-  govHistory, governanceEvaluations, governanceDecisions, governancePendingPublication>>
+vars == <<currentAuthority, currentRevision, history,
+  currentGovernance, position, governanceHistory, evaluations, decisions,
+  pendingPublication>>
 
 Init ==
   /\ AuthorityModel!Init
@@ -51,24 +41,24 @@ Init ==
 
 Next ==
   /\ GovernanceModel!Next
-  /\ UNCHANGED AuthorityModel!vars
+  /\ UNCHANGED <<currentAuthority, currentRevision, history>>
 
 TypeOK ==
   /\ AuthorityModel!TypeOK
   /\ GovernanceModel!TypeOK
 
 AuthorityFrozen ==
-  /\ authorityCurrent = RootPrincipal
-  /\ authorityCurrentRevision = InitialAuthorityRevision
-  /\ authorityHistory = <<AuthorityModel!GenesisRecord>>
+  /\ currentAuthority = RootPrincipal
+  /\ currentRevision = InitialAuthorityRevision
+  /\ history = <<AuthorityModel!GenesisRecord>>
 
 DecisionAuthorityRevisionBinding ==
-  \A i \in 1..Len(governanceDecisions) :
-    governanceDecisions[i].authorityRevision = authorityCurrentRevision
+  \A i \in 1..Len(decisions) :
+    decisions[i].authorityRevision = currentRevision
 
 PublicationAuthorityRevisionBinding ==
-  \A i \in 1..Len(govHistory) :
-    govHistory[i].authorityRevision = authorityCurrentRevision
+  \A i \in 1..Len(governanceHistory) :
+    governanceHistory[i].authorityRevision = currentRevision
 
 Spec == Init /\ [][Next]_vars
 

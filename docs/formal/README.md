@@ -50,7 +50,7 @@ The authority model is a bounded transition model for the initial single-root re
 - [TLA+ module](../../formal/tla/GovCheckGovernanceApplicability.tla)
 - [TLC configuration](../../formal/tla/GovCheckGovernanceApplicability.cfg)
 
-This separate bounded model links each evaluation to the governance revision effective at its event position, requires authorization by the authority recorded for that position, and permits publication only at a later position. It preserves historical decision bindings and rejects stale evaluations at authorization. It does not yet model authority changes/delegation, distributed consensus, cryptographic identity, full multi-writer concurrency or implementation refinement. Its TLC run is evidence about this finite abstraction only.
+This separate bounded model links each evaluation to the governance revision effective at its event position, requires authorization by the authority recorded for that position, and permits publication only at a later position. It preserves historical decision bindings and rejects stale evaluations at authorization. The component's authority is intentionally immutable (`AuthorityIsImmutable` is checked by TLC); authority succession/delegation is outside this model and must be composed through a separately specified authority-history contract. It also does not model distributed consensus, cryptographic identity, full multi-writer concurrency or implementation refinement. Its TLC run is evidence about this finite abstraction only.
 
 ## Canonical governance publication
 

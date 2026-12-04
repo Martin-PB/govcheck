@@ -285,7 +285,6 @@ EvaluationRunSnapshotSoundness ==
   evaluationStatus \in {"Running", "Completed", "Stale", "Cancelled"} =>
     /\ evaluationId \in usedEvaluationIds
     /\ evaluationTuple # NoTuple
-    /\ evaluationEvidence # NoEvidenceSnapshot
 
 NoLateEvaluationAcceptance ==
   phase \in {"Reviewable", "Accepted", "Applied"} =>

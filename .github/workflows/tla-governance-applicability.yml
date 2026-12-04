@@ -28,6 +28,8 @@ on:
       - 'formal/tla/GovCheckGovernanceApplicability.cfg'
       - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.tla'
       - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.cfg'
+      - 'formal/tla/GovCheckAuthorityGovernanceLegacyApplicabilityRefinement.tla'
+      - 'formal/tla/GovCheckAuthorityGovernanceLegacyApplicabilityRefinement.cfg'
       - 'formal/tla/GovCheckGovernanceContextBinding.tla'
       - 'formal/tla/GovCheckGovernanceContextBinding.cfg'
       - 'formal/tla/GovCheckCanonicalPublication.tla'

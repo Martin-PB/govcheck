@@ -23,6 +23,7 @@ La [version anglaise du registre](work-items.md) contient l'inventaire détaill�
 - #33 reste un candidat atomique, sans décomposition artificielle.
 - #46 est considéré terminé à la suite de la PR #39 fusionnée et de l'ADR 0005 ; sa clôture GitHub est différée jusqu'à l'acceptation de la migration du registre.
 - #61 est un doublon historique remplacé par #62.
+- **#62 — Bootstrap des dépôts existants :** les PR #267 et #268 ont renforcé la sécurité des chemins et la propriété des fichiers suivis au rollback ; la PR #270 a ajouté une mise à niveau explicite, limitée aux fichiers GovCheck non modifiés ; la PR #282 lie aussi le plan d'installation à sa cible et à ses capacités. Restent les migrations de schéma/profil, les fixtures multi-versions sur dépôts hétérogènes, la reprise après panne partielle et des garanties transactionnelles plus fortes. L'issue reste ouverte.
 - #75 reste ouvert jusqu'à la décision formelle d'adoption de l'architecture 0028 et du registre.
 - Les issues historiques #23, #26, #30, #35 et #37 restent liées comme provenance. Leur fermeture antérieure ne signifie pas que toutes leurs recommandations ont été adoptées.
 

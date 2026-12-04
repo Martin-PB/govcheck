@@ -114,10 +114,11 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 - Architecture 0042 EN/FR et profil machine-vérifiable proposés : schéma du graphe, fixture mixte synthétique, auditeur sémantique et tests adversariaux. PR #250 ajoute un invariant TLC vérifiant la même correspondance méthode/type pour le fixture à deux revendications ; SANY/TLC et les autres checks passent. Les rattachements directs sont vérifiés, sans réinterpréter le test de la sous-revendication comme preuve de la revendication parente. Le profil reste non normatif ; l'équivalence pour des graphes JSON arbitraires et l'arbitrage du contrat restent ouverts.
 
 
-### Avancement — corpus adversarial v1.8.0 (#72)
+### Avancement — corpus adversarial v1.9.0 (#72)
 
 - **AC-019 / AC-024 — rapports d'axiomes Lean :** l'auditeur vérifie que chaque directive `#print axioms` des rapports sélectionnés a exactement une entrée dans la sortie capturée ; il rejette les déclarations absentes, ambiguës, dupliquées ou non demandées. Le workflow audite le rapport principal, les rapports de composition, de risque, le mapping indexé par instance et le fixture hostile. La complétude reste relative aux directives explicites, pas à l'inventaire automatique de tous les modules importés.
 - **AC-022 — enveloppe d'exécution :** corpus v1.8.0 épinglé sur `9a519db4a65bea115994435898ea70296984900a` ; les tests ajoutent le rejet structuré des types de profil malformés et des limites de scratch booléennes. Cela reste une validation d'enveloppe, pas un test de sandbox.
+- **AC-025 — délais des jobs CI :** PR #284 fusionnée ; l'audit rejette désormais les déclarations `timeout-minutes` dupliquées, y compris lorsqu'une première valeur respecte la limite et qu'une seconde la dépasse. Le corpus v1.9.0 lie ce cas à un test de régression. Cela corrige une ambiguïté du parseur contraint, sans authentifier la CI ni isoler les processus.
 
 
 ### Avancement — isolation des contrôles candidats (#218)

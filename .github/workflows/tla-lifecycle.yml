@@ -7,6 +7,10 @@ on:
       - 'formal/tla/GovCheckLifecycle.cfg'
       - 'formal/tla/GovCheckIntermodelAdapter.tla'
       - 'formal/tla/GovCheckIntermodelAdapter.cfg'
+      - 'formal/tla/GovCheckLifecycleAsync.tla'
+      - 'formal/tla/GovCheckLifecycleAsync.cfg'
+      - 'docs/research/lifecycle-async-evaluation-2026-12-04.md'
+      - 'docs/research/lifecycle-async-evaluation-2026-12-04.fr.md'
       - 'docs/formal/lifecycle-model.md'
       - 'docs/formal/lifecycle-model.fr.md'
       - '.github/workflows/tla-lifecycle.yml'
@@ -18,6 +22,10 @@ on:
       - 'formal/tla/GovCheckLifecycle.cfg'
       - 'formal/tla/GovCheckIntermodelAdapter.tla'
       - 'formal/tla/GovCheckIntermodelAdapter.cfg'
+      - 'formal/tla/GovCheckLifecycleAsync.tla'
+      - 'formal/tla/GovCheckLifecycleAsync.cfg'
+      - 'docs/research/lifecycle-async-evaluation-2026-12-04.md'
+      - 'docs/research/lifecycle-async-evaluation-2026-12-04.fr.md'
       - 'formal/tla/GovCheckLifecycleAsync.tla'
       - 'formal/tla/GovCheckLifecycleAsync.cfg'
       - 'docs/research/lifecycle-async-evaluation-2026-12-04.md'
@@ -40,3 +48,8 @@ jobs:
     uses: ./.github/workflows/tla-model-reusable.yml
     with:
       model: GovCheckIntermodelAdapter
+
+  lifecycle-async:
+    uses: ./.github/workflows/tla-model-reusable.yml
+    with:
+      model: GovCheckLifecycleAsync

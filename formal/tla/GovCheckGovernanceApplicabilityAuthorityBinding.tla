@@ -9,7 +9,7 @@ CONSTANTS
 
 VARIABLES authorityCurrent, authorityCurrentRevision, authorityHistory,
   governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
-  governanceHistory, governanceEvaluations, governanceDecisions, governancePendingPublication
+  govHistory, governanceEvaluations, governanceDecisions, governancePendingPublication
 
 AuthorityModel == INSTANCE GovCheckAuthority WITH
   currentAuthority <- authorityCurrent,
@@ -36,14 +36,14 @@ GovernanceModel == INSTANCE GovCheckGovernanceApplicability WITH
   currentAuthority <- governanceCurrentAuthority,
   currentGovernance <- governanceCurrentRevision,
   position <- governancePosition,
-  governanceHistory <- governanceHistory,
+  govHistory <- govHistory,
   evaluations <- governanceEvaluations,
   decisions <- governanceDecisions,
   pendingPublication <- governancePendingPublication
 
 vars == <<authorityCurrent, authorityCurrentRevision, authorityHistory,
   governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
-  governanceHistory, governanceEvaluations, governanceDecisions, governancePendingPublication>>
+  govHistory, governanceEvaluations, governanceDecisions, governancePendingPublication>>
 
 Init ==
   /\ AuthorityModel!Init
@@ -64,11 +64,11 @@ AuthorityFrozen ==
 
 DecisionAuthorityRevisionBinding ==
   \A i \in 1..Len(governanceDecisions) :
-    GovernanceModel!decisions[i].authorityRevision = AuthorityModel!currentRevision
+    governanceDecisions[i].authorityRevision = authorityCurrentRevision
 
 PublicationAuthorityRevisionBinding ==
-  \A i \in 1..Len(governanceHistory) :
-    GovernanceModel!governanceHistory[i].authorityRevision = AuthorityModel!currentRevision
+  \A i \in 1..Len(govHistory) :
+    govHistory[i].authorityRevision = authorityCurrentRevision
 
 Spec == Init /\ [][Next]_vars
 

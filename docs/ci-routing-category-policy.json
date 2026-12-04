@@ -6,7 +6,8 @@
       "name": "LifecycleSource",
       "modelSpecific": true,
       "paths": [
-        "formal/tla/GovCheckLifecycle.tla"
+        "formal/tla/GovCheckLifecycle.tla",
+        "formal/tla/GovCheckLifecycleAsync.tla"
       ],
       "workflows": [
         ".github/workflows/tla-lifecycle.yml"
@@ -16,7 +17,8 @@
       "name": "LifecycleConfig",
       "modelSpecific": true,
       "paths": [
-        "formal/tla/GovCheckLifecycle.cfg"
+        "formal/tla/GovCheckLifecycle.cfg",
+        "formal/tla/GovCheckLifecycleAsync.cfg"
       ],
       "workflows": [
         ".github/workflows/tla-lifecycle.yml"
@@ -27,7 +29,9 @@
       "modelSpecific": true,
       "paths": [
         "docs/formal/lifecycle-model.md",
-        "docs/formal/lifecycle-model.fr.md"
+        "docs/formal/lifecycle-model.fr.md",
+        "docs/research/lifecycle-async-evaluation-2026-12-04.md",
+        "docs/research/lifecycle-async-evaluation-2026-12-04.fr.md"
       ],
       "workflows": [
         ".github/workflows/tla-lifecycle.yml"

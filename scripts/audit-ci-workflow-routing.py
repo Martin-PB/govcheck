@@ -445,7 +445,16 @@ def audit_job_time_limits(root: Path, workflow_paths: list[Path], maximum_minute
                     break
             block = lines[start:end]
             if any(re.match(r"^\s{4}runs-on:", line) for line in block):
-                timeout_line = next((line for line in block if re.match(r"^\s{4}timeout-minutes:", line)), None)
+                timeout_lines = [line for line in block if re.match(r"^\s{4}timeout-minutes:", line)]
+                if len(timeout_lines) > 1:
+                    findings.append({
+                        "kind": "job-timeout-duplicate",
+                        "workflow": path.as_posix(),
+                        "job": job_name,
+                        "count": len(timeout_lines),
+                        "message": "Hosted job must declare timeout-minutes exactly once; duplicate YAML keys are ambiguous across parsers.",
+                    })
+                timeout_line = timeout_lines[0] if timeout_lines else None
                 if timeout_line is None:
                     findings.append({
                         "kind": "job-timeout-missing",

@@ -413,8 +413,9 @@ def apply_plan(target: Path, capabilities, plan_path=None):
             loaded = json.loads(Path(plan_path).read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, ValueError) as exc:
             return {"tool": TOOL, "target": str(target), "error": "cannot read plan: " + str(exc)}, 2
-        if not isinstance(loaded, dict) or loaded.get("package_digest") != plan["package_digest"] or loaded.get("actions") != plan["actions"]:
-            return {"tool": TOOL, "target": str(target), "error": "stale or malformed plan: target or package changed since the plan was produced; run plan again"}, 2
+        expected = ("tool", "target", "capabilities", "package_digest", "actions")
+        if not isinstance(loaded, dict) or any(loaded.get(key) != plan.get(key) for key in expected):
+            return {"tool": TOOL, "target": str(target), "error": "stale or malformed plan: target, capabilities or package changed since the plan was produced; run plan again"}, 2
     target.mkdir(parents=True, exist_ok=True)
     created = []
     conflicts = []

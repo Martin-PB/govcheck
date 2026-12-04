@@ -361,6 +361,21 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual((self.target / "check.py").read_text(encoding="utf-8"), "tampered" + chr(10))
         self.assertFalse((self.target / bootstrap.MARKER_NAME).exists())
 
+    def test_apply_rejects_plan_created_for_a_different_target(self):
+        planned_target = Path(self.tmp.name) / "planned-repository"
+        other_target = Path(self.tmp.name) / "other-repository"
+        plan_path = Path(self.tmp.name) / "plan.json"
+        plan = bootstrap.build_plan(planned_target, ["check"])
+        plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+        result, code = bootstrap.apply_plan(other_target, ["check"], plan_path=str(plan_path))
+
+        self.assertEqual(code, 2)
+        self.assertIn("target", result["error"])
+        self.assertFalse(other_target.exists())
+        self.assertFalse((other_target / "check.py").exists())
+        self.assertFalse((other_target / bootstrap.MARKER_NAME).exists())
+
     def test_apply_with_matching_plan_applies(self):
         plan_path = Path(self.tmp.name) / "plan.json"
         plan = bootstrap.build_plan(self.target, ALL)

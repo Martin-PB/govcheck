@@ -1,7 +1,7 @@
-# Adversarial candidate corpus — version 1.8.0
+# Adversarial candidate corpus — version 1.9.0
 
-**Status:** version 1.8.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
-**Snapshot:** corpus v1.8.0 audited against source revision `9a519db4a65bea115994435898ea70296984900a`; this refresh supersedes the v1.4.0 snapshot at `89e80cc43ecd9b955a948f1f2818fb1c98391d67`.  
+**Status:** version 1.9.0 corpus catalogue with executable-test pointers; not a claim that every attack has a runnable fixture or that the acceptance boundary is deployed.  
+**Snapshot:** corpus v1.9.0 audited against source revision `ecb415c1838e1490a587a3b416e7138e1a78ef90`; this refresh adds duplicate job-timeout-key rejection to AC-025.  
 **Parent:** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **French:** [Corpus de candidats adversariaux](adversarial-candidate-corpus-v1.fr.md).  
 **Machine-readable manifest:** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -40,7 +40,7 @@ There is deliberately no shared production trust-policy digest in this corpus. E
 | AC-019 | Lean `sorry`/unapproved-axiom injection and explicit report inventory completeness | Isolated Lean fixture, axiom report auditor and report-inventory auditor/tests | Integration-tested in CI; synthetic hostile fixture; inventory complete relative to explicit directives |
 | AC-020 | Real GitHub protected-ref rejection and bypass | Acceptance-boundary research and live configuration still need verification | Not demonstrated; tracked by #45 |
 | AC-023 | Report-only workflow is not a mandatory acceptance check under the live ruleset | Synthetic live-shape ruleset fixture; read-only audit test | Unit-tested configuration finding; deployment gate not demonstrated; tracked by #45 |
-| AC-024 | Omitted, duplicate or unrequested Lean axiom-report declaration | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Unit-tested report completeness relative to explicit directives |
+| AC-024 | Omitted, duplicate or unrequested Lean axiom-report declaration | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Unit-tested report completeness relative to explicit directives |\n| AC-025 | Duplicate `timeout-minutes` YAML keys in a hosted job, including a safe first value followed by an excessive value | `scripts/audit-ci-workflow-routing.py`, `tests/test_ci_workflow_routing_audit.py` | Unit-tested ambiguity rejection; no sandbox or trusted CI claim |
 | AC-021 | Pijul remote/Nest enforcement bypass | Local observer rejects remote-acceptance claims (`test_remote_acceptance_claim_is_not_a_supported_observation_kind`) | Unit-tested unsupported boundary; actual remote enforcement not demonstrated |
 | AC-022 | Malicious repository-controlled check execution, secret exfiltration and resource exhaustion | Architecture 0006; candidate issue #218 | Planned; no sandbox selected |
 
@@ -81,3 +81,8 @@ This changes AC-022 from planned to `tested-unit`, not to sandbox-tested. No hos
 ## 8. Version 1.8.0 update — malformed execution-envelope inputs
 
 AC-022 now also records negative tests for non-string/list/object/boolean/null profile values and boolean scratch-size limits. The auditor returns structured findings for malformed profile types rather than raising a Python type error, and does not treat `true` as a positive integer budget. These tests improve robustness of the declarative request auditor only; they do not execute candidate code or demonstrate a sandbox/backend. The corpus source snapshot is pinned to `9a519db4a65bea115994435898ea70296984900a`.
+
+
+## 9. Version 1.9.0 update — duplicate hosted-job timeout keys
+
+AC-025 records a parser-ambiguity case discovered while reviewing the new wall-clock timeout audit. A job that declared `timeout-minutes: 30` followed by `timeout-minutes: 999` was not rejected: the audit selected only the first matching key. The audit now reports duplicate timeout declarations even when the first value is within bounds, and a regression test exercises that exact adversarial shape. This closes only the duplicate-key blind spot in the constrained text audit; it does not make candidate-controlled CI an independent trust boundary or provide OS-level resource isolation.

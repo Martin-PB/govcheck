@@ -1,7 +1,7 @@
-# Corpus de candidats adversariaux — version 1.8.0
+# Corpus de candidats adversariaux — version 1.9.0
 
-**Statut :** catalogue versionné 1.8.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
-**Instantané source :** corpus v1.8.0 audité sur la révision source `9a519db4a65bea115994435898ea70296984900a` ; la base v1.1.0 avait été auditée sur `d25e417f41eb67619cc6a9df285cdb89b317dd70`.  
+**Statut :** catalogue versionné 1.9.0 avec pointeurs vers les tests existants ; il ne prétend ni que chaque attaque possède une fixture exécutable, ni que la frontière d'acceptation est déployée.  
+**Instantané source :** corpus v1.9.0 audité sur la révision source `ecb415c1838e1490a587a3b416e7138e1a78ef90` ; cet incrément ajoute le rejet des clés de délai dupliquées pour AC-025.  
 **Parent :** [Issue #72](https://github.com/Martin-PB/govcheck/issues/72).  
 **English:** [Adversarial candidate corpus](adversarial-candidate-corpus-v1.md).  
 **Manifeste lisible par machine :** [`formal/adversarial-candidate-corpus-v1.json`](../../formal/adversarial-candidate-corpus-v1.json).
@@ -40,7 +40,7 @@ Ce corpus ne contient volontairement aucun digest partagé de politique de confi
 | AC-019 | Injection de `sorry`/axiome non autorisé et complétude de l'inventaire de rapports | Fixture Lean isolée, auditeur d'axiomes et auditeur d'inventaire | Intégration CI ; fixture hostile synthétique ; inventaire complet par rapport aux directives explicites |
 | AC-020 | Rejet réel d'une référence protégée GitHub et bypass | Recherche sur la frontière d'acceptation ; vérification de la configuration réelle encore requise | Non démontré ; suivi par #45 |
 | AC-023 | Workflow report-only non obligatoire comme check d'acceptation dans le ruleset réel | Fixture synthétique du ruleset ; test de l'auditeur en lecture seule | Constat de configuration testé en unitaire ; gate de déploiement non démontré ; suivi par #45 |
-| AC-024 | Déclaration Lean omise, dupliquée ou non demandée dans un rapport d'axiomes | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Complétude du rapport testée en unitaire par rapport aux directives explicites |
+| AC-024 | Déclaration Lean omise, dupliquée ou non demandée dans un rapport d'axiomes | `scripts/audit-lean-axiom-inventory.py`, `tests/test_lean_axiom_inventory.py` | Complétude du rapport testée en unitaire par rapport aux directives explicites |\n| AC-025 | Clés YAML `timeout-minutes` dupliquées pour un job hébergé, avec une première valeur sûre puis une valeur excessive | `scripts/audit-ci-workflow-routing.py`, `tests/test_ci_workflow_routing_audit.py` | Rejet de l'ambiguïté testé en unitaire ; aucune revendication de sandbox ou de CI de confiance |
 | AC-021 | Bypass de l'enforcement distant Pijul/Nest | L'observateur local rejette les déclarations d'acceptation distante (`test_remote_acceptance_claim_is_not_a_supported_observation_kind`) | Frontière d'indisponibilité testée en unitaire ; enforcement distant réel non démontré |
 | AC-022 | Exécution hostile de contrôles fournis par le dépôt, exfiltration de secrets et épuisement de ressources | Architecture 0006 ; issue candidate #218 | Planifié ; aucun sandbox sélectionné |
 
@@ -81,3 +81,8 @@ AC-022 passe de planned à `tested-unit`, pas à sandbox-tested. Aucun code host
 ## 8. Mise à jour v1.8.0 — entrées malformées de l'enveloppe d'exécution
 
 AC-022 référence désormais aussi les tests négatifs des valeurs de profil non textuelles (liste, objet, booléen, null) et des limites de scratch booléennes. L'auditeur retourne des constats structurés pour les types de profil malformés au lieu de lever une erreur de type Python, et ne traite plus `true` comme un budget entier positif. Ces tests améliorent uniquement la robustesse de l'auditeur d'enveloppe déclarative ; ils n'exécutent pas de code candidat et ne démontrent aucun sandbox/backend. L'instantané source du corpus est épinglé sur `9a519db4a65bea115994435898ea70296984900a`.
+
+
+## 9. Mise à jour v1.9.0 — clés de délai dupliquées dans les jobs hébergés
+
+AC-025 consigne une ambiguïté découverte lors de la revue de l'audit des délais muraux. Un job déclarant `timeout-minutes: 30`, puis `timeout-minutes: 999`, n'était pas rejeté : l'audit ne retenait que la première clé. L'audit signale désormais toute déclaration multiple, même lorsque la première valeur respecte la limite, et un test de régression couvre cette forme adversariale exacte. Cette correction ferme uniquement l'angle mort des clés dupliquées dans l'audit textuel contraint ; elle ne transforme pas la CI contrôlée par le candidat en frontière de confiance indépendante et ne fournit aucun confinement système.

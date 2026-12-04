@@ -26,6 +26,7 @@ La [version anglaise du registre](work-items.md) contient l'inventaire détaill�
 - **#62 — Bootstrap des dépôts existants :** les PR #267 et #268 ont renforcé la sécurité des chemins et la propriété des fichiers suivis au rollback ; la PR #270 a ajouté une mise à niveau explicite, limitée aux fichiers GovCheck non modifiés ; la PR #282 lie aussi le plan d'installation à sa cible et à ses capacités. Restent les migrations de schéma/profil, les fixtures multi-versions sur dépôts hétérogènes, la reprise après panne partielle et des garanties transactionnelles plus fortes. L'issue reste ouverte.
 - #75 reste ouvert jusqu'à la décision formelle d'adoption de l'architecture 0028 et du registre.
 - Les issues historiques #23, #26, #30, #35 et #37 restent liées comme provenance. Leur fermeture antérieure ne signifie pas que toutes leurs recommandations ont été adoptées.
+- **#50 — Évaluations asynchrones et courses :** la PR #289 ajoute le modèle candidat `GovCheckLifecycleAsync`, avec démarrage/fin/annulation distincts, instantanés exacts du tuple et des preuves, rejet d'une fin tardive et séparation des rôles auteur/évaluateur/réviseur. TLC 1.7.4 explore 5 858 états distincts sans contre-exemple. Le périmètre reste borné à une exécution active, une obligation et un historique limité ; aucun raffinement du modèle atomique n'est revendiqué. La [note de recherche bilingue](../research/lifecycle-async-evaluation-2026-12-04.fr.md) consigne les limites et la suite prévue ; #50 reste ouverte.
 
 ## Règles de migration
 

@@ -50,7 +50,6 @@ META_ONLY_WORKFLOWS = {
     "tla-governance-applicability.yml",
     "tla-authority.yml",
     "tla-lifecycle.yml",
-    "tla-lifecycle-async.yml",
     "tla-model-reusable.yml",
     "tla-pijul-remote-boundary.yml",
     "govcheck-authenticated-pr-receipt.yml",

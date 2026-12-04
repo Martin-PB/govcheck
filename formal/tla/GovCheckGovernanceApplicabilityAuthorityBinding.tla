@@ -36,7 +36,7 @@ GovernanceModel == INSTANCE GovCheckGovernanceApplicability WITH
   currentAuthority <- governanceCurrentAuthority,
   currentGovernance <- governanceCurrentRevision,
   position <- governancePosition,
-  govHistory <- govHistory,
+  governanceHistory <- govHistory,
   evaluations <- governanceEvaluations,
   decisions <- governanceDecisions,
   pendingPublication <- governancePendingPublication

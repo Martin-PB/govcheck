@@ -108,3 +108,10 @@ Le modèle distingue l'état volatil en attente du journal durable append-only. 
 Le nouveau modèle TLA+ borné `GovCheckPijulRemoteBoundary` distingue les valeurs de modèle représentant la version du canal Pijul et l'identité native du change-set. Il vérifie qu'une mise à jour appliquée est liée au candidat/base/politique exacts et à une décision acceptée authentifiée en mode enforced ; le risque accepté reste distinct de PASS ; les bypass advisory/administrateur sont explicitement marqués ; et l'échec du reçu post-receive ne peut pas annuler une mise à jour déjà appliquée.
 
 Trois configurations TLC (enforced, advisory, bypass administrateur) sont raccordées au workflow dédié. Il s'agit d'un modèle de conception uniquement, pas d'une implémentation Nest/serveur ni d'une preuve d'interception des transports. Voir [R-226](../references.md#r-226) et l'entrée du catalogue d'artefacts formels `govcheck.pijul-remote-acceptance-boundary`.
+
+## Applicabilité de la gouvernance et frontière d'autorité
+
+- [Modèle d'applicabilité de la gouvernance](../../formal/tla/GovCheckGovernanceApplicability.tla)
+- [Modèle produit de liaison à l'autorité](../../formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.tla)
+
+Le composant historique d'applicabilité enregistre un principal et une révision d'autorité immuables. Le modèle produit compose sa véritable relation de transition avec l'état initial de `GovCheckAuthority`, tout en gelant volontairement les amendements d'autorité. Il vérifie la liaison des révisions aux décisions/publications dans ce seul périmètre restreint ; il ne constitue pas un raffinement en présence d'une succession d'autorité.

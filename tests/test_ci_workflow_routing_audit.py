@@ -62,6 +62,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -104,6 +105,44 @@ jobs:
         report = AUDIT.audit_workflows(self.root)
         self.assertIn("checkout-workflow-not-read-only", {item["kind"] for item in report["findings"]})
 
+    def test_hosted_job_requires_bounded_timeout(self):
+        self.write("timeout.yml", """name: timeout
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo check
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertIn("job-timeout-missing", {item["kind"] for item in report["findings"]})
+
+    def test_hosted_job_timeout_must_be_within_limit(self):
+        self.write("timeout.yml", """name: timeout
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: echo check
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertIn("job-timeout-out-of-range", {item["kind"] for item in report["findings"]})
+
+    def test_hosted_job_within_timeout_limit_passes(self):
+        self.write("timeout.yml", """name: timeout
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: echo check
+""")
+        report = AUDIT.audit_workflows(self.root)
+        self.assertNotIn("job-timeout-missing", {item["kind"] for item in report["findings"]})
+        self.assertNotIn("job-timeout-out-of-range", {item["kind"] for item in report["findings"]})
+        self.assertEqual(report["job_time_limits"]["maximum_minutes"], 45)
+        self.assertEqual(report["job_time_limits"]["bounded_job_count"], 1)
+
     def test_symmetric_event_paths_pass(self):
         self.write("shared.yml", """name: shared
 on:
@@ -119,6 +158,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps: []
 """)
         report = AUDIT.audit_workflows(self.root)

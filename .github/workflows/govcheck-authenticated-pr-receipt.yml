@@ -17,6 +17,7 @@ jobs:
     name: Invalidate or disable receipt check on PR events
     if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout trusted GovCheck verifier from main
         uses: actions/checkout@v4
@@ -58,6 +59,7 @@ jobs:
     name: Verify receipt on maintainer command
     if: github.event_name == 'issue_comment'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Determine whether this is an enabled maintainer receipt command
         id: command

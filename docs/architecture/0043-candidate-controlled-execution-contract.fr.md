@@ -41,7 +41,10 @@ Les 20 fichiers de workflow du dépôt ont été audités quant à la persistanc
 - Les 15 étapes `actions/checkout` définissent `persist-credentials: false`, y compris les checkouts du code de confiance sur `main` et du snapshot candidat dans le workflow de reçu.
 - Chaque workflow qui extrait du code du dépôt déclare `permissions: contents: read`.
 - Les workflows CI ordinaires du candidat ne transmettent explicitement ni secrets du dépôt ni `GITHUB_TOKEN` aux commandes contrôlées par le candidat. Le workflow privilégié de reçu est le seul à référencer `secrets.GITHUB_TOKEN` ; il extrait le code de confiance et le snapshot candidat sans persister les identifiants, puis invoque uniquement le vérificateur de confiance sur ce snapshot.
-- `scripts/audit-ci-workflow-routing.py` signale désormais les permissions de contenu non limitées à la lecture et les checkouts qui persistent les identifiants. Il s'agit d'un signal de non-régression, pas d'une frontière de confiance indépendante : une PR peut modifier le workflow et le script d'audit exécutés par sa propre CI candidate.
+- Les 15 jobs directement hébergés ont désormais des délais explicites de 5 à 30 minutes ; l'audit CI impose un plafond de 45 minutes à chaque job utilisant `runs-on`.
+- `scripts/audit-ci-workflow-routing.py` signale désormais les permissions de contenu non limitées à la lecture, les checkouts qui persistent les identifiants et les jobs hébergés sans délai borné ou trop long. Il s'agit d'un signal de non-régression, pas d'une frontière de confiance indépendante : une PR peut modifier le workflow et le script d'audit exécutés par sa propre CI candidate.
+
+Ces bornes temporelles ne limitent ni la mémoire, ni l'intensité CPU, ni les arbres de sous-processus, ni les sorties réseau.
 
 La voie d'acceptation privilégiée n'est pas encore opérationnelle. À cette date, GitHub signale le workflow `GovCheck authenticated PR receipt check` en `startup_failure` pour les événements `pull_request_target`, et le ruleset actif de `main` n'exige pas ce contrôle. La CI ordinaire `pull_request` reste donc une preuve/attestation, pas une décision d'acceptation GovCheck effectivement imposée. Le dépôt ne doit pas prétendre que le seul durcissement des checkouts comble cette lacune.
 

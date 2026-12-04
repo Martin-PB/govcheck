@@ -133,6 +133,9 @@ TypeOK ==
 (* This component intentionally has one immutable authority; succession is modeled elsewhere. *)
 AuthorityIsImmutable == currentAuthority = RootPrincipal
 
+GovernanceHistoryAuthorityIsImmutable ==
+  \A i \in 1..Len(governanceHistory) : governanceHistory[i].authority = RootPrincipal
+
 UniqueGovernanceRevisions ==
   \A i, j \in 1..Len(governanceHistory) : i # j => governanceHistory[i].revision # governanceHistory[j].revision
 GovernanceChainIsContinuous ==
@@ -173,6 +176,7 @@ Spec == Init /\ [][Next]_vars
 
 THEOREM Spec => []TypeOK
 THEOREM Spec => []AuthorityIsImmutable
+THEOREM Spec => []GovernanceHistoryAuthorityIsImmutable
 THEOREM Spec => []UniqueGovernanceRevisions
 THEOREM Spec => []GovernanceChainIsContinuous
 THEOREM Spec => []OnlyApplicableAuthorityCanAuthorize

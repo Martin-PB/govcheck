@@ -7,7 +7,14 @@ CONSTANTS
   InitialGovernanceRevision, GovernanceRevisions, Candidates,
   EvaluationIds, DecisionIds, GovernanceHistoryLimit
 
+VARIABLES authorityCurrent, authorityCurrentRevision, authorityHistory,
+  governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
+  governanceHistory, governanceEvaluations, governanceDecisions, governancePendingPublication
+
 AuthorityModel == INSTANCE GovCheckAuthority WITH
+  currentAuthority <- authorityCurrent,
+  currentRevision <- authorityCurrentRevision,
+  history <- authorityHistory,
   Principals <- Principals,
   RootPrincipal <- RootPrincipal,
   InitialRevision <- InitialAuthorityRevision,
@@ -25,9 +32,18 @@ GovernanceModel == INSTANCE GovCheckGovernanceApplicability WITH
   EvaluationIds <- EvaluationIds,
   DecisionIds <- DecisionIds,
   InitialAuthorityRevision <- InitialAuthorityRevision,
-  HistoryLimit <- GovernanceHistoryLimit
+  HistoryLimit <- GovernanceHistoryLimit,
+  currentAuthority <- governanceCurrentAuthority,
+  currentGovernance <- governanceCurrentRevision,
+  position <- governancePosition,
+  governanceHistory <- governanceHistory,
+  evaluations <- governanceEvaluations,
+  decisions <- governanceDecisions,
+  pendingPublication <- governancePendingPublication
 
-vars == <<AuthorityModel!vars, GovernanceModel!vars>>
+vars == <<authorityCurrent, authorityCurrentRevision, authorityHistory,
+  governanceCurrentAuthority, governanceCurrentRevision, governancePosition,
+  governanceHistory, governanceEvaluations, governanceDecisions, governancePendingPublication>>
 
 Init ==
   /\ AuthorityModel!Init
@@ -42,16 +58,16 @@ TypeOK ==
   /\ GovernanceModel!TypeOK
 
 AuthorityFrozen ==
-  /\ AuthorityModel!currentAuthority = RootPrincipal
-  /\ AuthorityModel!currentRevision = InitialAuthorityRevision
-  /\ AuthorityModel!history = <<AuthorityModel!GenesisRecord>>
+  /\ authorityCurrent = RootPrincipal
+  /\ authorityCurrentRevision = InitialAuthorityRevision
+  /\ authorityHistory = <<AuthorityModel!GenesisRecord>>
 
 DecisionAuthorityRevisionBinding ==
-  \A i \in 1..Len(GovernanceModel!decisions) :
+  \A i \in 1..Len(governanceDecisions) :
     GovernanceModel!decisions[i].authorityRevision = AuthorityModel!currentRevision
 
 PublicationAuthorityRevisionBinding ==
-  \A i \in 1..Len(GovernanceModel!governanceHistory) :
+  \A i \in 1..Len(governanceHistory) :
     GovernanceModel!governanceHistory[i].authorityRevision = AuthorityModel!currentRevision
 
 Spec == Init /\ [][Next]_vars

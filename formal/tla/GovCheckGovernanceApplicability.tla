@@ -130,6 +130,9 @@ TypeOK ==
   /\ governanceHistory[Len(governanceHistory)].authority = currentAuthority
   /\ governanceHistory[Len(governanceHistory)].effectivePosition <= position
 
+(* This component intentionally has one immutable authority; succession is modeled elsewhere. *)
+AuthorityIsImmutable == currentAuthority = RootPrincipal
+
 UniqueGovernanceRevisions ==
   \A i, j \in 1..Len(governanceHistory) : i # j => governanceHistory[i].revision # governanceHistory[j].revision
 GovernanceChainIsContinuous ==
@@ -169,6 +172,7 @@ AppendOnly == [][HistoriesAreAppendOnly]_vars
 Spec == Init /\ [][Next]_vars
 
 THEOREM Spec => []TypeOK
+THEOREM Spec => []AuthorityIsImmutable
 THEOREM Spec => []UniqueGovernanceRevisions
 THEOREM Spec => []GovernanceChainIsContinuous
 THEOREM Spec => []OnlyApplicableAuthorityCanAuthorize

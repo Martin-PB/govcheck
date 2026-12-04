@@ -128,7 +128,7 @@ L'Architecture 0013 EN/FR présente un chemin de traçabilité sans décision te
 
 ### Avancement — audit des branches (#76)
 
-- Snapshot 2026-11-30 : 56 refs observées (branche de travail d'audit exclue), 55 classifiées, 0 PR ouverte. 49 têtes de PR fusionnées sont seulement des candidates à revue : une fusion squash ne prouve pas l'absence de commits uniques. Trois branches de PR fermées non fusionnées sont conservées ; deux branches sans association sont documentées, dont le replay TLC (+8/-87) à préserver. L'auditeur stdlib-only `scripts/audit-branch-inventory.py` et ses tests n'effectuent aucune suppression. Voir [inventaire EN](../maintenance/branch-audit-2026-11-30.md) / [FR](../maintenance/branch-audit-2026-11-30.fr.md). Approbation propriétaire requise avant tout nettoyage.
+- Snapshot 2026-12-04 : 94 refs observées, 0 PR ouverte parmi les 100 derniers enregistrements consultés. 85 refs associées à des PR fusionnées restent en revue seulement ; 4 branches de PR fermées sans fusion sont conservées (7 à 26 commits en avance) ; 4 branches sans association sont classifiées individuellement. Les comparaisons exactes identifient le travail unique à préserver sur le replay TLC (+8/−263), l'instantané d'inventaire (+3/−6) et les quatre têtes de PR non fusionnées. Deux refs sans association ont 0 commit en avance, mais nécessitent encore une décision propriétaire et une vérification finale de l'arbre/des références. Nouvel inventaire [EN](../maintenance/branch-audit-2026-12-04.md) / [FR](../maintenance/branch-audit-2026-12-04.fr.md). Aucune suppression ; approbation explicite du propriétaire toujours requise.
 
 
 ### Avancement — enveloppe d'exécution candidate (#218 / AC-022)

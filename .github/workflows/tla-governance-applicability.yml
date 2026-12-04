@@ -24,6 +24,8 @@ on:
     paths:
       - 'formal/tla/GovCheckGovernanceApplicability.tla'
       - 'formal/tla/GovCheckGovernanceApplicability.cfg'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.tla'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.cfg'
       - 'formal/tla/GovCheckGovernanceContextBinding.tla'
       - 'formal/tla/GovCheckGovernanceContextBinding.cfg'
       - 'formal/tla/GovCheckCanonicalPublication.tla'

@@ -128,6 +128,26 @@ jobs:
         report = AUDIT.audit_workflows(self.root)
         self.assertIn("job-timeout-out-of-range", {item["kind"] for item in report["findings"]})
 
+    def test_duplicate_timeout_keys_are_reported_even_when_first_value_is_safe(self):
+        self.write("timeout.yml", """name: timeout
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    timeout-minutes: 999
+    steps:
+      - run: echo check
+""")
+        report = AUDIT.audit_workflows(self.root)
+        findings = [item for item in report["findings"] if item["kind"] == "job-timeout-duplicate"]
+        self.assertEqual(findings, [{
+            "kind": "job-timeout-duplicate",
+            "workflow": ".github/workflows/timeout.yml",
+            "job": "verify",
+            "count": 2,
+            "message": "Hosted job must declare timeout-minutes exactly once; duplicate YAML keys are ambiguous across parsers.",
+        }])
+
     def test_hosted_job_within_timeout_limit_passes(self):
         self.write("timeout.yml", """name: timeout
 jobs:

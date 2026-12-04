@@ -5,6 +5,8 @@ on:
     paths:
       - 'formal/tla/GovCheckGovernanceApplicability.tla'
       - 'formal/tla/GovCheckGovernanceApplicability.cfg'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.tla'
+      - 'formal/tla/GovCheckGovernanceApplicabilityAuthorityBinding.cfg'
       - 'formal/tla/GovCheckGovernanceContextBinding.tla'
       - 'formal/tla/GovCheckGovernanceContextBinding.cfg'
       - 'formal/tla/GovCheckCanonicalPublication.tla'
@@ -39,6 +41,11 @@ permissions:
   contents: read
 
 jobs:
+  governance-applicability-authority-binding:
+    uses: ./.github/workflows/tla-model-reusable.yml
+    with:
+      model: GovCheckGovernanceApplicabilityAuthorityBinding
+
   governance-applicability:
     uses: ./.github/workflows/tla-model-reusable.yml
     with:

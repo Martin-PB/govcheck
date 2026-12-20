@@ -117,6 +117,8 @@
     "docs/specifications/0009-independent-review-attestations.md": {},
     "docs/specifications/0009-independent-review-attestations.fr.md": {},
     "docs/specifications/0010-authenticated-acceptance-decisions.md": {},
-    "docs/specifications/0010-authenticated-acceptance-decisions.fr.md": {}
+    "docs/specifications/0010-authenticated-acceptance-decisions.fr.md": {},
+    "docs/formal/tlc-run-records.md": {},
+    "docs/formal/tlc-run-records.fr.md": {}
   }
 }

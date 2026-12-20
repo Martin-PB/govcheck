@@ -51,9 +51,24 @@ class GitHubAcceptanceBoundaryAuditTests(unittest.TestCase):
             {"type": "pull_request", "parameters": {"required_approving_review_count": 1}},
             {"type": "required_status_checks", "parameters": {"required_status_checks": [{"context": "GovCheck / authenticated receipt"}]}}]
         report = AUDIT.build_report(self.repository, [configured])
-        self.assertEqual(report["assessment"], "partial-or-configured-enforcement-review-full-policy")
+        self.assertEqual(report["assessment"], "required-controls-observed-policy-not-fully-assessed")
         self.assertEqual(report["rulesetEvidence"]["requiredApprovingReviews"], 1)
         self.assertEqual(report["rulesetEvidence"]["requiredStatusChecks"], ["GovCheck / authenticated receipt"])
+
+    def test_null_branch_protection_contexts_are_an_empty_observed_list(self):
+        protection = {"required_status_checks": {"contexts": None}}
+        report = AUDIT.build_report(self.repository, self.rulesets, protection)
+        self.assertEqual(report["branchProtectionEvidence"]["requiredStatusChecks"], [])
+
+    def test_checks_without_approval_do_not_claim_independent_review(self):
+        configured = dict(self.rulesets[0])
+        configured["rules"] = [
+            {"type": "pull_request", "parameters": {"required_approving_review_count": 0}},
+            {"type": "required_status_checks", "parameters": {
+                "required_status_checks": [{"context": "GovCheck / test"}]}}
+        ]
+        report = AUDIT.build_report(self.repository, [configured])
+        self.assertEqual(report["assessment"], "required-status-checks-observed-independent-review-not-required")
 
     def test_invalid_snapshot_shapes_fail_closed(self):
         with self.assertRaises(ValueError): AUDIT.build_report(self.repository, {"not": "an array"})

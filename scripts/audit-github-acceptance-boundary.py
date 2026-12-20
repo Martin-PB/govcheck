@@ -73,7 +73,8 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
         bp_approval = reviews.get("required_approving_review_count", 0) if isinstance(reviews, dict) else 0
         bp_code_owner = reviews.get("require_code_owner_reviews") is True if isinstance(reviews, dict) else False
         raw_checks = branch_protection.get("required_status_checks") or {}
-        bp_checks = sorted(set(raw_checks.get("contexts", []))) if isinstance(raw_checks, dict) else []
+        contexts = raw_checks.get("contexts", []) if isinstance(raw_checks, dict) else []
+        bp_checks = sorted(set(contexts)) if isinstance(contexts, list) else []
         if not isinstance(bp_approval, int): bp_approval = 0
         if not isinstance(bp_checks, list): bp_checks = []
     elif branch_protection_error:
@@ -82,15 +83,16 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
     effective_reviews = max([approval_count] + ([bp_approval] if isinstance(bp_approval, int) else []))
     effective_code_owner = code_owner or bp_code_owner is True
     effective_checks = sorted(set(required_checks) | set(bp_checks or []))
-    pr_required = bool(pull)
-    if not applicable: assessment = "unknown-no-applicable-active-ruleset"
-    elif not pr_required: assessment = "ruleset-does-not-require-pull-requests"
+    branch_protection_reviews = branch_protection.get("required_pull_request_reviews") if isinstance(branch_protection, dict) else None
+    pr_required = bool(pull) or (isinstance(branch_protection_reviews, dict) and bool(branch_protection_reviews))
+    if not applicable and bp_state != "inspected": assessment = "unknown-no-applicable-active-ruleset"
+    elif not pr_required: assessment = "no-pull-request-requirement-observed"
     elif effective_reviews == 0 and not effective_code_owner and not effective_checks:
         assessment = "pull-requests-required-but-no-independent-review-or-required-checks"
     elif effective_reviews == 0 and not effective_code_owner:
-        assessment = "pull-requests-required-but-independent-review-not-required"
+        assessment = "required-status-checks-observed-independent-review-not-required"
     elif not effective_checks: assessment = "pull-requests-and-review-required-but-no-required-status-checks"
-    else: assessment = "partial-or-configured-enforcement-review-full-policy"
+    else: assessment = "required-controls-observed-policy-not-fully-assessed"
     return {
         "format": "govcheck.github-acceptance-boundary-audit/v1", "repository": full_name, "defaultBranch": default_branch,
         "applicableActiveRulesets": [{"id": x.get("id"), "name": x.get("name")} for x in applicable],
@@ -101,7 +103,7 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
         "branchProtectionEvidence": {"inspection": bp_state,
             "inspectionError": branch_protection_error if bp_state == "unavailable" else None,
             "requiredApprovingReviews": bp_approval, "codeOwnerReviewRequired": bp_code_owner, "requiredStatusChecks": bp_checks},
-        "combinedObservedControls": {"pullRequestsRequiredByRuleset": pr_required,
+        "combinedObservedControls": {"pullRequestsRequiredObserved": pr_required,
             "minimumApprovingReviewsObserved": effective_reviews, "codeOwnerReviewRequiredObserved": effective_code_owner,
             "requiredStatusChecksObserved": effective_checks, "bypassActorsObserved": bypass},
         "assessment": assessment,

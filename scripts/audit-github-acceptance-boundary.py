@@ -40,10 +40,13 @@ def _rule_parameters(ruleset: dict, rule_type: str) -> list[dict]:
             for r in rules if isinstance(r, dict) and r.get("type") == rule_type]
 
 def _status_check_names(parameters: dict) -> list[str]:
-    names = set()
-    for item in parameters.get("required_status_checks", []) or []:
-        if isinstance(item, dict) and isinstance(item.get("context"), str) and item["context"]:
-            names.add(item["context"])
+    items = parameters.get("required_status_checks", []) or []
+    if not isinstance(items, list):
+        return []
+    names = {
+        item["context"] for item in items
+        if isinstance(item, dict) and isinstance(item.get("context"), str) and item["context"]
+    }
     return sorted(names)
 
 def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: Any = None,
@@ -58,8 +61,10 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
     pull = [p for x in applicable for p in _rule_parameters(x, "pull_request")]
     checks = [p for x in applicable for p in _rule_parameters(x, "required_status_checks")]
     required_checks = sorted({n for p in checks for n in _status_check_names(p)})
-    approval_count = max((p.get("required_approving_review_count", 0) for p in pull
-                          if isinstance(p.get("required_approving_review_count", 0), int)), default=0)
+    review_counts = [p["required_approving_review_count"] for p in pull
+                     if isinstance(p.get("required_approving_review_count"), int)
+                     and not isinstance(p.get("required_approving_review_count"), bool)]
+    approval_count = max(review_counts) if review_counts else None
     code_owner = any(p.get("require_code_owner_review") is True for p in pull)
     extra_unattributed = any(p.get("require_extra_approval_for_unattributed_changes") is True for p in pull)
     bypass = []
@@ -74,19 +79,22 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
         bp_code_owner = reviews.get("require_code_owner_reviews") is True if isinstance(reviews, dict) else False
         raw_checks = branch_protection.get("required_status_checks") or {}
         contexts = raw_checks.get("contexts", []) if isinstance(raw_checks, dict) else []
-        bp_checks = sorted(set(contexts)) if isinstance(contexts, list) else []
+        bp_checks = sorted({x for x in contexts if isinstance(x, str) and x}) if isinstance(contexts, list) else []
         if not isinstance(bp_approval, int): bp_approval = 0
         if not isinstance(bp_checks, list): bp_checks = []
     elif branch_protection_error:
         bp_state, bp_approval, bp_code_owner, bp_checks = "unavailable", None, None, None
     else: bp_state, bp_approval, bp_code_owner, bp_checks = "not-supplied", None, None, None
-    effective_reviews = max([approval_count] + ([bp_approval] if isinstance(bp_approval, int) else []))
+    observed_review_counts = [x for x in (approval_count, bp_approval) if isinstance(x, int) and not isinstance(x, bool)]
+    effective_reviews = max(observed_review_counts) if observed_review_counts else None
     effective_code_owner = code_owner or bp_code_owner is True
     effective_checks = sorted(set(required_checks) | set(bp_checks or []))
     branch_protection_reviews = branch_protection.get("required_pull_request_reviews") if isinstance(branch_protection, dict) else None
     pr_required = bool(pull) or (isinstance(branch_protection_reviews, dict) and bool(branch_protection_reviews))
     if not applicable and bp_state != "inspected": assessment = "unknown-no-applicable-active-ruleset"
     elif not pr_required: assessment = "no-pull-request-requirement-observed"
+    elif effective_reviews is None and not effective_code_owner:
+        assessment = "approval-requirement-unknown"
     elif effective_reviews == 0 and not effective_code_owner and not effective_checks:
         assessment = "pull-requests-required-but-no-independent-review-or-required-checks"
     elif effective_reviews == 0 and not effective_code_owner:

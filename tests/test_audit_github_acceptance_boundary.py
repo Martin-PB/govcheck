@@ -1,4 +1,8 @@
 import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -69,6 +73,29 @@ class GitHubAcceptanceBoundaryAuditTests(unittest.TestCase):
         ]
         report = AUDIT.build_report(self.repository, [configured])
         self.assertEqual(report["assessment"], "required-status-checks-observed-independent-review-not-required")
+
+    def test_missing_approval_parameter_is_not_misreported_as_zero(self):
+        configured = dict(self.rulesets[0])
+        configured["rules"] = [{"type": "pull_request", "parameters": {}}]
+        report = AUDIT.build_report(self.repository, [configured])
+        self.assertIsNone(report["rulesetEvidence"]["requiredApprovingReviews"])
+        self.assertEqual(report["assessment"], "approval-requirement-unknown")
+
+    def test_cli_reads_snapshots_and_emits_machine_readable_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repository_path = root / "repository.json"
+            rulesets_path = root / "rulesets.json"
+            repository_path.write_text(json.dumps(self.repository), encoding="utf-8")
+            rulesets_path.write_text(json.dumps(self.rulesets), encoding="utf-8")
+            completed = subprocess.run(
+                [sys.executable, str(SCRIPT), "--repository", str(repository_path),
+                 "--rulesets", str(rulesets_path), "--branch-protection-error", "403", "--pretty"],
+                check=False, capture_output=True, text=True,
+            )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(json.loads(completed.stdout)["assessment"],
+                         "pull-requests-required-but-no-independent-review-or-required-checks")
 
     def test_invalid_snapshot_shapes_fail_closed(self):
         with self.assertRaises(ValueError): AUDIT.build_report(self.repository, {"not": "an array"})

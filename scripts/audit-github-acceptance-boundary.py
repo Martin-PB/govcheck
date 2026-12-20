@@ -107,7 +107,7 @@ def build_report(repository: dict, rulesets_snapshot: Any, branch_protection: An
         "rulesetEvidence": {"pullRequestsRequired": pr_required,
             "requiredApprovingReviews": approval_count if pull else None,
             "codeOwnerReviewRequired": code_owner if pull else None, "requiredStatusChecks": required_checks,
-            "extraApprovalForUnattributedChanges": extra_unattributed, "bypassActors": bypass},
+            "extraApprovalForUnattributedChanges": extra_unattributed, "bypassActors": bypass,\n            "currentUserBypassCapabilities": [\n                {"rulesetId": x.get("id"), "present": "current_user_can_bypass" in x,\n                 "value": x.get("current_user_can_bypass")} for x in applicable],\n        },
         "branchProtectionEvidence": {"inspection": bp_state,
             "inspectionError": branch_protection_error if bp_state == "unavailable" else None,
             "requiredApprovingReviews": bp_approval, "codeOwnerReviewRequired": bp_code_owner, "requiredStatusChecks": bp_checks},

@@ -30,6 +30,22 @@ class GitHubAcceptanceBoundaryAuditTests(unittest.TestCase):
         self.assertEqual(report["branchProtectionEvidence"]["inspection"], "unavailable")
         self.assertIsNone(report["branchProtectionEvidence"]["requiredApprovingReviews"])
 
+    def test_current_user_bypass_capability_is_preserved_per_applicable_ruleset(self):
+        second = dict(self.rulesets[0], id=28251665, name="Second")
+        second["current_user_can_bypass"] = "pull_request"
+        self.rulesets[0]["current_user_can_bypass"] = "never"
+        report = AUDIT.build_report(self.repository, [self.rulesets[0], second])
+        self.assertEqual(report["rulesetEvidence"]["currentUserBypassCapabilities"], [
+            {"rulesetId": 28251664, "present": True, "value": "never"},
+            {"rulesetId": 28251665, "present": True, "value": "pull_request"},
+        ])
+
+    def test_missing_current_user_bypass_capability_is_not_inferred(self):
+        report = AUDIT.build_report(self.repository, self.rulesets)
+        self.assertEqual(report["rulesetEvidence"]["currentUserBypassCapabilities"], [
+            {"rulesetId": 28251664, "present": False, "value": None},
+        ])
+
     def test_missing_branch_protection_snapshot_remains_unknown(self):
         report = AUDIT.build_report(self.repository, self.rulesets)
         self.assertEqual(report["branchProtectionEvidence"]["inspection"], "not-supplied")

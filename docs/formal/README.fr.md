@@ -108,3 +108,10 @@ Le modèle distingue l'état volatil en attente du journal durable append-only. 
 Le nouveau modèle TLA+ borné `GovCheckPijulRemoteBoundary` distingue les valeurs de modèle représentant la version du canal Pijul et l'identité native du change-set. Il vérifie qu'une mise à jour appliquée est liée au candidat/base/politique exacts et à une décision acceptée authentifiée en mode enforced ; le risque accepté reste distinct de PASS ; les bypass advisory/administrateur sont explicitement marqués ; et l'échec du reçu post-receive ne peut pas annuler une mise à jour déjà appliquée.
 
 Trois configurations TLC (enforced, advisory, bypass administrateur) sont raccordées au workflow dédié. Il s'agit d'un modèle de conception uniquement, pas d'une implémentation Nest/serveur ni d'une preuve d'interception des transports. Voir [R-226](../references.md#r-226) et l'entrée du catalogue d'artefacts formels `govcheck.pijul-remote-acceptance-boundary`.
+
+
+## Enregistrements d'exécution TLA+/TLC
+
+- [Manifeste versionné, schéma, contrôles d'intégrité et politique de rétention](tlc-run-records.fr.md) · [English](tlc-run-records.md)
+
+Le workflow réutilisable produit un manifeste v2 lié aux sources et les rapports bruts. Les artefacts CI sont conservés 90 jours ; les résultats importants devant survivre à cette période nécessitent un archivage revu et lié à un commit. Le manifeste est non signé et n'établit ni l'identité du runner ni le raffinement vers l'implémentation.

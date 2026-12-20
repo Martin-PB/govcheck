@@ -26,7 +26,9 @@ La dernière exécution observée du workflow de reçu authentifié sur la PR #2
 
 `scripts/audit-github-acceptance-boundary.py` consomme des instantanés JSON sauvegardés depuis les appels API GitHub en lecture seule. Il rapporte les rulesets actifs applicables, l’obligation de PR, les nombres d’approbations, la revue CODEOWNERS, les contrôles de statut requis et les acteurs de contournement. La protection de branche est rapportée séparément avec l’état `inspected`, `unavailable` ou `not-supplied` ; l’absence d’instantané n’est jamais interprétée comme une politique vide.
 
-L’auditeur conserve également, pour chaque ruleset applicable, la valeur `current_user_can_bypass` séparément des `bypass_actors` configurés. Il s’agit d’un élément de preuve relatif à l’appelant de l’API : un champ absent reste explicitement signalé comme absent, et l’auditeur ne déduit aucune capacité de contournement de la seule absence d’acteurs dans la liste.\n\nLe rapport distingue également l’exécution d’un workflow de la politique du dépôt. Un workflow vert n’est pas un contrôle requis tant que la configuration effective du ruleset/de la protection de branche ne le nomme pas.
+L’auditeur conserve également, pour chaque ruleset applicable, la valeur `current_user_can_bypass` séparément des `bypass_actors` configurés. Il s’agit d’un élément de preuve relatif à l’appelant de l’API : un champ absent reste explicitement signalé comme absent, et l’auditeur ne déduit aucune capacité de contournement de la seule absence d’acteurs dans la liste.
+
+Le rapport distingue également l’exécution d’un workflow de la politique du dépôt. Un workflow vert n’est pas un contrôle requis tant que la configuration effective du ruleset/de la protection de branche ne le nomme pas.
 
 ## Reproduction
 

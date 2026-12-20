@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:govcheck:schema:tlc-run-manifest:v2",
+  "title": "GovCheck TLA+/TLC run manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "trust",
+    "run",
+    "invocation",
+    "modelChecking",
+    "sources",
+    "reports"
+  ],
+  "properties": {
+    "format": {
+      "const": "govcheck.tlc-run-manifest/v2"
+    },
+    "trust": {
+      "const": "unsigned-integrity-record-not-an-authenticated-attestation"
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "checkoutCommit"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attempt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eventName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workflowRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workflowSha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkoutCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "pullRequestHeadSha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pullRequestBaseSha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "invocation": {
+      "type": "object",
+      "required": [
+        "model",
+        "configuration",
+        "workers",
+        "javaVersion",
+        "sanyVersion",
+        "tlcVersion",
+        "tla2toolsVersion",
+        "tlcToolSha256",
+        "sanyOutcome",
+        "sanyConclusion",
+        "tlcOutcome"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "configuration": {
+          "type": "string"
+        },
+        "workers": {
+          "const": 4
+        },
+        "javaVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sanyVersion": {
+          "const": "2.1"
+        },
+        "tlcVersion": {
+          "const": "2.19"
+        },
+        "tla2toolsVersion": {
+          "const": "1.7.4"
+        },
+        "tlcToolSha256": {
+          "const": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        },
+        "sanyOutcome": {
+          "type": "string"
+        },
+        "sanyConclusion": {
+          "enum": [
+            "parsed",
+            "failed-or-unavailable",
+            "unverified-output"
+          ]
+        },
+        "tlcOutcome": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelChecking": {
+      "type": "object",
+      "required": [
+        "conclusion",
+        "statesGenerated",
+        "distinctStates",
+        "statesRemaining",
+        "graphDepth",
+        "configuredInvariants",
+        "configuredTemporalProperties",
+        "reportedViolations",
+        "metricsParsed",
+        "noErrorMessageObserved"
+      ],
+      "properties": {
+        "conclusion": {
+          "enum": [
+            "no-counterexample",
+            "counterexample",
+            "failed-or-cancelled",
+            "incomplete-or-unparsed"
+          ]
+        },
+        "statesGenerated": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "distinctStates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "statesRemaining": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "graphDepth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "configuredInvariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "configuredTemporalProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reportedViolations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metricsParsed": {
+          "type": "boolean"
+        },
+        "noErrorMessageObserved": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "model",
+        "configuration",
+        "reusableWorkflow",
+        "formalTlaTree"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/source"
+        },
+        "configuration": {
+          "$ref": "#/$defs/source"
+        },
+        "reusableWorkflow": {
+          "$ref": "#/$defs/source"
+        },
+        "formalTlaTree": {
+          "$ref": "#/$defs/source"
+        },
+        "callerWorkflow": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "reports": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "present",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "present": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "gitBlob"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "gitBlob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -98,3 +98,10 @@ The model separates volatile pending state from the durable append-only journal.
 The new bounded TLA+ model `GovCheckPijulRemoteBoundary` treats the Pijul channel version and native change-set identity as distinct model values. It checks that an applied channel update is bound to the exact candidate/base/policy and an authenticated accepted decision in enforced mode; accepted risk remains distinct from PASS; advisory/admin bypasses are explicitly marked; and post-receive receipt failure cannot undo an already-applied update.
 
 Three TLC configurations (enforced, advisory, administrator-bypassable) are wired into the dedicated workflow. This is a design model only, not a Nest/server implementation or proof of transport interception. See [R-226](../../../docs/references.md#r-226) and formal artifact catalogue entry `govcheck.pijul-remote-acceptance-boundary`.
+
+
+## TLA+/TLC execution records
+
+- [Versioned run manifest, schema, integrity checks and retention policy](tlc-run-records.md) · [French](tlc-run-records.fr.md)
+
+The repository workflow emits a source-bound v2 manifest and raw reports. CI artifacts are retained for 90 days; important results that must outlive that period require a reviewed, commit-bound archival record. The manifest is unsigned and does not establish runner identity or implementation refinement.

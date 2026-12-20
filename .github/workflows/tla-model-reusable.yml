@@ -65,7 +65,6 @@ jobs:
           CONFIG: ${{ inputs.config }}
           SANY_OUTCOME: ${{ steps.sany.outcome }}
           TLC_OUTCOME: ${{ steps.tlc.outcome }}
-          JAVA_VERSION: '17'
         run: |
           CONFIG_FILE="${CONFIG:-${MODEL}.cfg}"
           python3 scripts/tlc-run-manifest.py \
@@ -79,6 +78,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tlc-report-${{ inputs.model }}-${{ inputs.config }}
+          retention-days: 90
           path: |
             sany-${{ inputs.model }}.txt
             tlc-${{ inputs.model }}-*.txt

@@ -48,7 +48,7 @@ Le modèle est une abstraction à transitions bornées du régime initial à rac
 - [Module TLA+](../../formal/tla/GovCheckGovernanceApplicability.tla)
 - [Configuration TLC](../../formal/tla/GovCheckGovernanceApplicability.cfg)
 
-Ce modèle borné distinct lie chaque évaluation à la révision de gouvernance effective à sa position d'événement, exige l'autorisation de l'autorité enregistrée à cette position et ne permet la publication qu'à une position ultérieure. Il préserve les liens des décisions historiques et rejette les évaluations périmées lors de l'autorisation. Il ne modélise pas encore les changements/délégations d'autorité, le consensus distribué, l'identité cryptographique, toute la concurrence multi-écrivain ou le raffinement de l'implémentation. Son exécution TLC constitue une preuve relative à cette abstraction finie uniquement.
+Ce modèle borné distinct lie chaque évaluation à la révision de gouvernance effective à sa position d'événement, exige l'autorisation de l'autorité enregistrée à cette position et ne permet la publication qu'à une position ultérieure. Il préserve les liens des décisions historiques et rejette les évaluations périmées lors de l'autorisation. L'autorité de ce composant est volontairement immuable (`AuthorityIsImmutable` est vérifié par TLC) ; la succession/délégation d'autorité est hors de son périmètre et doit être composée via un contrat d'historique d'autorité spécifié séparément. Le modèle ne couvre pas non plus le consensus distribué, l'identité cryptographique, toute la concurrence multi-écrivain ni le raffinement de l'implémentation. Son exécution TLC constitue une preuve relative à cette abstraction finie uniquement.
 
 ## Publication canonique de la gouvernance
 
@@ -108,3 +108,4 @@ Le modèle distingue l'état volatil en attente du journal durable append-only. 
 Le nouveau modèle TLA+ borné `GovCheckPijulRemoteBoundary` distingue les valeurs de modèle représentant la version du canal Pijul et l'identité native du change-set. Il vérifie qu'une mise à jour appliquée est liée au candidat/base/politique exacts et à une décision acceptée authentifiée en mode enforced ; le risque accepté reste distinct de PASS ; les bypass advisory/administrateur sont explicitement marqués ; et l'échec du reçu post-receive ne peut pas annuler une mise à jour déjà appliquée.
 
 Trois configurations TLC (enforced, advisory, bypass administrateur) sont raccordées au workflow dédié. Il s'agit d'un modèle de conception uniquement, pas d'une implémentation Nest/serveur ni d'une preuve d'interception des transports. Voir [R-226](../references.md#r-226) et l'entrée du catalogue d'artefacts formels `govcheck.pijul-remote-acceptance-boundary`.
+

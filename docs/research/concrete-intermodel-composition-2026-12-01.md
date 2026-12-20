@@ -126,9 +126,26 @@ This dossier does not claim:
 - that the adapter is a theorem about the concrete repository implementation;
 - that a successful TLC run on an isolated model proves cross-model correspondence.
 
-## 9. Immediate next implementation step
+## 9. Current bounded result and remaining gap
 
-The first code change should address the clearest structural gap: governance decisions need an explicit, checkable binding to the Authority model's revision history at their decision position. Do not add a superficial equality invariant over independently evolving variables. Either introduce a shared position-aware authority projection or a synchronized amendment action, and test authority succession before proceeding to the full product model.
+The first implementation slice now makes the legacy component's immutable authority principal and revision explicit. It also checks two deliberately restricted correspondences:
+
+- the legacy GovernanceApplicability transition relation with the actual Authority component's genesis state, while authority amendments are frozen;
+- the integrated authority/governance candidate, restricted to evaluation, authorization and publication traces with no authority amendment or decision cancellation, mapped to the legacy applicability specification.
+
+The second check is a bounded refinement result for the configured finite abstraction, not a full component composition. See §10 for its exact restrictions and result.
+
+The remaining structural gap is succession: a successor-capable product must synchronize Authority amendments with GovernanceApplicability's authority state and preserve the common logical position. It must not infer that relation from equal initial values or from the frozen-authority result.
+
+## 10. Bounded refinement to legacy GovernanceApplicability
+
+`formal/tla/GovCheckAuthorityGovernanceLegacyApplicabilityRefinement.tla` defines projections for governance history, evaluations, decisions and pending publication from the integrated Authority/Governance model into the legacy `GovCheckGovernanceApplicability` state. The checked sub-specification retains only `Evaluate`, `Authorize` and `PublishGovernance`; it excludes `AmendAuthority` and `CancelPendingDecision`.
+
+The finite configuration uses a singleton decision-ID set. This is necessary because the legacy component chooses its decision ID with deterministic TLA+ `CHOOSE`, whereas the integrated candidate exposes the decision ID as a nondeterministic action parameter. The result therefore does not establish equivalence for arbitrary ID allocation or for cancellation.
+
+On the configured run, SANY and TLC succeeded: 10,273 states generated, 8,947 distinct states explored, no counterexample. TLC checked the temporal refinement property only for this finite configuration. The result does not cover authority succession, cancellation, the standalone Authority transition relation, Assurance/Lifecycle composition, an implementation adapter or repository enforcement.
+
+A separate `GovCheckGovernanceApplicabilityAuthorityBinding` product check uses the standalone Authority model's genesis state with the legacy GovernanceApplicability transitions frozen to that authority revision; it explored 453 distinct states without a counterexample. That result checks the revision binding under the same immutable-authority boundary, not succession.
 
 ## Related dossier
 

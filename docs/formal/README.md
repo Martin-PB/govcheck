@@ -50,7 +50,7 @@ The authority model is a bounded transition model for the initial single-root re
 - [TLA+ module](../../formal/tla/GovCheckGovernanceApplicability.tla)
 - [TLC configuration](../../formal/tla/GovCheckGovernanceApplicability.cfg)
 
-This separate bounded model links each evaluation to the governance revision effective at its event position, requires authorization by the authority recorded for that position, and permits publication only at a later position. It preserves historical decision bindings and rejects stale evaluations at authorization. It does not yet model authority changes/delegation, distributed consensus, cryptographic identity, full multi-writer concurrency or implementation refinement. Its TLC run is evidence about this finite abstraction only.
+This separate bounded model links each evaluation to the governance revision effective at its event position, requires authorization by the authority recorded for that position, and permits publication only at a later position. It preserves historical decision bindings and rejects stale evaluations at authorization. The component's authority is intentionally immutable (`AuthorityIsImmutable` is checked by TLC); authority succession/delegation is outside this model and must be composed through a separately specified authority-history contract. It also does not model distributed consensus, cryptographic identity, full multi-writer concurrency or implementation refinement. Its TLC run is evidence about this finite abstraction only.
 
 ## Canonical governance publication
 
@@ -121,3 +121,4 @@ The model separates volatile pending state from the durable append-only journal.
 The new bounded TLA+ model `GovCheckPijulRemoteBoundary` treats the Pijul channel version and native change-set identity as distinct model values. It checks that an applied channel update is bound to the exact candidate/base/policy and an authenticated accepted decision in enforced mode; accepted risk remains distinct from PASS; advisory/admin bypasses are explicitly marked; and post-receive receipt failure cannot undo an already-applied update.
 
 Three TLC configurations (enforced, advisory, administrator-bypassable) are wired into the dedicated workflow. This is a design model only, not a Nest/server implementation or proof of transport interception. See [R-226](../references.md#r-226) and formal artifact catalogue entry `govcheck.pijul-remote-acceptance-boundary`.
+

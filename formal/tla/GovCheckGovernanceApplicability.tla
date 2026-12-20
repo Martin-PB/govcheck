@@ -3,7 +3,7 @@ EXTENDS Naturals, Sequences, FiniteSets
 
 CONSTANTS
   Principals, RootPrincipal, InitialGovernanceRevision, GovernanceRevisions, Candidates,
-  EvaluationIds, DecisionIds, HistoryLimit
+  EvaluationIds, DecisionIds, InitialAuthorityRevision, HistoryLimit
 
 ASSUME RootPrincipal \in Principals
 ASSUME InitialGovernanceRevision \in GovernanceRevisions
@@ -18,6 +18,7 @@ GenesisRecord ==
   [ revision |-> InitialGovernanceRevision,
     predecessor |-> "NoRevision",
     authority |-> RootPrincipal,
+    authorityRevision |-> InitialAuthorityRevision,
     effectivePosition |-> 0,
     decision |-> "NoDecision",
     kind |-> "Genesis" ]
@@ -77,7 +78,8 @@ Authorize(evalId, actor) ==
              evaluationId |-> e.id, candidate |-> e.candidate,
              governanceAtDecision |-> currentGovernance,
              resultingGovernance |-> e.resultingGovernance,
-             actor |-> actor, decisionPosition |-> position + 1,
+             actor |-> actor, authorityRevision |-> InitialAuthorityRevision,
+             decisionPosition |-> position + 1,
              outcome |-> "Authorized"])
        /\ pendingPublication' = CHOOSE d \in AvailableDecisionIds : TRUE
   /\ position' = position + 1
@@ -95,6 +97,7 @@ Publish ==
             [revision |-> d.resultingGovernance,
              predecessor |-> currentGovernance,
              authority |-> currentAuthority,
+             authorityRevision |-> InitialAuthorityRevision,
              effectivePosition |-> position + 1,
              decision |-> d.id, kind |-> "Amendment"])
        /\ currentGovernance' = d.resultingGovernance
@@ -114,6 +117,7 @@ TypeOK ==
   /\ position \in Nat
   /\ governanceHistory \in Seq([revision : GovernanceRevisions,
        predecessor : GovernanceRevisions \cup {"NoRevision"}, authority : Principals,
+       authorityRevision : {InitialAuthorityRevision},
        effectivePosition : Nat, decision : DecisionIds \cup {"NoDecision"},
        kind : {"Genesis", "Amendment"}])
   /\ Len(governanceHistory) >= 1
@@ -123,12 +127,23 @@ TypeOK ==
   /\ decisions \in Seq([id : DecisionIds, evaluationId : EvaluationIds,
        candidate : Candidates, governanceAtDecision : GovernanceRevisions,
        resultingGovernance : GovernanceRevisions, actor : Principals,
+       authorityRevision : {InitialAuthorityRevision},
        decisionPosition : Nat, outcome : {"Authorized"}])
   /\ pendingPublication \in DecisionIds \cup {"NoDecision"}
   /\ governanceHistory[1] = GenesisRecord
   /\ governanceHistory[Len(governanceHistory)].revision = currentGovernance
   /\ governanceHistory[Len(governanceHistory)].authority = currentAuthority
   /\ governanceHistory[Len(governanceHistory)].effectivePosition <= position
+
+(* This component intentionally has one immutable authority; succession is modeled elsewhere. *)
+AuthorityIsImmutable == currentAuthority = RootPrincipal
+
+GovernanceHistoryAuthorityIsImmutable ==
+  \A i \in 1..Len(governanceHistory) : governanceHistory[i].authority = RootPrincipal
+
+AuthorityRevisionIsImmutable ==
+  /\ \A i \in 1..Len(governanceHistory) : governanceHistory[i].authorityRevision = InitialAuthorityRevision
+  /\ \A i \in 1..Len(decisions) : decisions[i].authorityRevision = InitialAuthorityRevision
 
 UniqueGovernanceRevisions ==
   \A i, j \in 1..Len(governanceHistory) : i # j => governanceHistory[i].revision # governanceHistory[j].revision
@@ -169,6 +184,9 @@ AppendOnly == [][HistoriesAreAppendOnly]_vars
 Spec == Init /\ [][Next]_vars
 
 THEOREM Spec => []TypeOK
+THEOREM Spec => []AuthorityIsImmutable
+THEOREM Spec => []GovernanceHistoryAuthorityIsImmutable
+THEOREM Spec => []AuthorityRevisionIsImmutable
 THEOREM Spec => []UniqueGovernanceRevisions
 THEOREM Spec => []GovernanceChainIsContinuous
 THEOREM Spec => []OnlyApplicableAuthorityCanAuthorize

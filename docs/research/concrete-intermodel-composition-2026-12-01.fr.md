@@ -126,9 +126,26 @@ Ce dossier ne prétend pas :
 - que l'adaptateur est un théorème sur l'implémentation concrète du dépôt ;
 - qu'une exécution TLC réussie sur un modèle isolé prouve une correspondance intermodèle.
 
-## 9. Prochaine étape d'implémentation
+## 9. Résultat borné actuel et lacune restante
 
-La première modification de code devrait traiter la lacune structurelle la plus nette : les décisions de gouvernance doivent être explicitement et vérifiablement liées à l'historique des révisions du modèle Authority à leur position de décision. Ne pas ajouter un invariant d'égalité superficiel entre variables qui évoluent indépendamment. Introduire soit une projection d'autorité partagée et indexée par position, soit une action d'amendement synchronisée, puis tester la succession d'autorité avant de poursuivre vers le modèle produit complet.
+La première tranche d'implémentation rend désormais explicites le principal et la révision d'autorité immuables du composant historique. Elle vérifie également deux correspondances volontairement restreintes :
+
+- la relation de transition de GovernanceApplicability avec l'état de genèse du composant Authority réel, en gelant les amendements d'autorité ;
+- le candidat intégré autorité/gouvernance, restreint aux traces d'évaluation, d'autorisation et de publication, sans amendement d'autorité ni annulation de décision, projeté vers la spécification historique d'applicabilité.
+
+Le second contrôle constitue un résultat de raffinement borné pour l'abstraction finie configurée, et non une composition complète des composants. Le §10 en précise les restrictions et le résultat.
+
+La lacune structurelle restante concerne la succession : un produit qui autorise la succession doit synchroniser les amendements Authority avec l'état d'autorité de GovernanceApplicability et préserver une position logique commune. Il ne faut pas déduire cette relation des seules valeurs initiales égales ni du résultat obtenu avec une autorité gelée.
+
+## 10. Raffinement borné vers le composant historique GovernanceApplicability
+
+`formal/tla/GovCheckAuthorityGovernanceLegacyApplicabilityRefinement.tla` définit des projections de l'historique de gouvernance, des évaluations, des décisions et de la publication en attente depuis le modèle intégré Authority/Governance vers l'état du composant historique `GovCheckGovernanceApplicability`. La sous-spécification vérifiée ne conserve que `Evaluate`, `Authorize` et `PublishGovernance` ; elle exclut `AmendAuthority` et `CancelPendingDecision`.
+
+La configuration finie utilise un ensemble singleton d'identifiants de décision. Cette restriction est nécessaire parce que le composant historique choisit son identifiant avec le `CHOOSE` déterministe de TLA+, alors que le candidat intégré expose l'identifiant comme paramètre nondéterministe de l'action. Le résultat ne démontre donc pas l'équivalence pour une allocation arbitraire des identifiants ni pour l'annulation.
+
+Sur l'exécution configurée, SANY et TLC réussissent : 10 273 états générés, 8 947 états distincts explorés, aucun contre-exemple. TLC vérifie la propriété temporelle de raffinement uniquement pour cette configuration finie. Le résultat ne couvre ni la succession d'autorité, ni l'annulation, ni la relation de transition du composant Authority autonome, ni la composition Assurance/Lifecycle, ni un adaptateur d'implémentation ou l'enforcement du dépôt.
+
+Un contrôle produit distinct, `GovCheckGovernanceApplicabilityAuthorityBinding`, utilise l'état de genèse du modèle Authority autonome avec les transitions GovernanceApplicability gelées à cette révision d'autorité ; il explore 453 états distincts sans contre-exemple. Ce résultat vérifie la liaison de révision sous la même frontière d'autorité immuable, pas la succession.
 
 ## Dossier associé
 

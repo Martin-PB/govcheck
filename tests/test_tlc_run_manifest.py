@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from argparse import Namespace
+from jsonschema import Draft202012Validator
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "tlc-run-manifest.py"
 SPEC = importlib.util.spec_from_file_location("tlc_run_manifest", SCRIPT)
@@ -109,6 +110,11 @@ class TlcRunManifestTests(unittest.TestCase):
         self.assertEqual(parsed["conclusion"], "failed-or-cancelled")
     def test_config_parser_captures_singular_and_plural_directives(self):
         self.assertEqual(MODULE.configured_checks("INVARIANT Safe\nPROPERTY Live\nINVARIANTS\n  TypeOK\nPROPERTIES\n  Progress\n"), {"invariants": ["Safe", "TypeOK"], "temporalProperties": ["Live", "Progress"]})
+    def test_manifest_conforms_to_published_schema(self):
+        schema_path = SCRIPT.parents[1] / "formal" / "schemas" / "tlc-run-manifest-v2.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator(schema).validate(self.manifest)
+
     def test_unsigned_boundary_is_explicit(self):
         self.assertEqual(self.manifest["trust"], "unsigned-integrity-record-not-an-authenticated-attestation")
 

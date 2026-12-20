@@ -108,6 +108,7 @@ StartEvaluation(runId) ==
 PublishEvidence(obligation, outcome) ==
   /\ Len(history) < HistoryLimit
   /\ phase \notin {"Accepted", "Applied"}
+  /\ acceptedTuple = NoTuple
   /\ obligation \in Obligations
   /\ outcome \in Outcomes
   /\ evidence' = evidence \cup {obligation}
@@ -138,17 +139,13 @@ ChangeInputs(newBase, newCandidate, newGovernance, newSpec) ==
   /\ governanceId' = newGovernance
   /\ specId' = newSpec
   /\ phase' = "Stale"
-  /\ evaluationStatus' = IF evaluationStatus = "Completed"
-                           THEN "Stale" ELSE evaluationStatus
   /\ evidence' = {}
   /\ evidenceOutcomes' = UnknownOutcomes
-  /\ outcomes' = UnknownOutcomes
   /\ approvals' = {}
-  /\ acceptedTuple' = NoTuple
-  /\ appliedTuple' = NoTuple
   /\ selfApprovalExceptionUsed' = FALSE
   /\ UNCHANGED <<evaluationId, evaluationOwner, evaluationTuple,
-                 evaluationEvidence, usedEvaluationIds>>
+                 evaluationEvidence, usedEvaluationIds, evaluationStatus,
+                 outcomes, acceptedTuple, appliedTuple>>
   /\ history' = Append(history, "InputsChanged")
 
 CompleteEvaluation(runId) ==
@@ -211,10 +208,9 @@ Approve(actor) ==
 
 Accept ==
   /\ Len(history) < HistoryLimit
-  /\ phase = "Reviewable"
+  /\ phase \in {"Reviewable", "Evaluated", "Stale"}
   /\ evaluationStatus = "Completed"
   /\ EvaluationSnapshotMatches
-  /\ EvaluationSnapshotPasses
   /\ outcomes = [o \in Obligations |-> Pass]
   /\ Cardinality(approvals) >= RequiredApprovals
   /\ (CandidateAuthor \notin approvals \/
@@ -230,10 +226,8 @@ Accept ==
 
 Apply ==
   /\ Len(history) < HistoryLimit
-  /\ phase = "Accepted"
+  /\ phase \in {"Accepted", "Stale"}
   /\ acceptedTuple = CurrentTuple
-  /\ evaluationStatus = "Completed"
-  /\ EvaluationSnapshotMatches
   /\ phase' = "Applied"
   /\ appliedTuple' = CurrentTuple
   /\ UNCHANGED <<baseId, candidateId, governanceId, specId,
@@ -251,7 +245,7 @@ Next ==
        ChangeInputs(b, c, g, s)
   \/ \E runId \in EvaluationIds : CompleteEvaluation(runId)
   \/ \E runId \in EvaluationIds : CancelEvaluation(runId)
-  \/ \E actor \in AuthorizedReviewers : Approve(actor)
+  \/ \E actor \in Actors : Approve(actor)
   \/ Accept
   \/ Apply
 
@@ -272,7 +266,7 @@ TypeOK ==
        [published : SUBSET Obligations, outcomes : [Obligations -> Outcomes]]
   /\ usedEvaluationIds \subseteq EvaluationIds
   /\ outcomes \in [Obligations -> Outcomes]
-  /\ approvals \subseteq AuthorizedReviewers
+  /\ approvals \subseteq Actors
   /\ acceptedTuple \in {NoTuple} \cup
        (Bases \X Candidates \X Governances \X Specs)
   /\ appliedTuple \in {NoTuple} \cup
@@ -280,6 +274,9 @@ TypeOK ==
   /\ selfApprovalExceptionUsed \in BOOLEAN
   /\ history \in Seq(STRING)
   /\ Len(history) <= HistoryLimit
+
+ApprovalAuthorization ==
+  approvals \subseteq AuthorizedReviewers
 
 EvaluationRunSnapshotSoundness ==
   evaluationStatus \in {"Running", "Completed", "Stale", "Cancelled"} =>
@@ -337,6 +334,7 @@ NoUnexpectedNonterminalDeadlock ==
 Spec == Init /\ [][Next]_vars
 
 THEOREM Spec => []TypeOK
+THEOREM Spec => []ApprovalAuthorization
 THEOREM Spec => []EvaluationRunSnapshotSoundness
 THEOREM Spec => []NoLateEvaluationAcceptance
 THEOREM Spec => []AcceptanceSoundness

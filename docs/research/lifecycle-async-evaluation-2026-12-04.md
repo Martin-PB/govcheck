@@ -33,3 +33,20 @@ The configuration deliberately bounds the exploration to one active run, one non
 This result does not cover multiple concurrent workers/runs, network partitions, clock-based expiry, evidence revocation, concurrent reviewers, concurrent application, or the historical L1/L2/L3/L5 mutation suite. It does not prove refinement to the atomic lifecycle model or implementation conformance.
 
 Next: introduce versioned evidence identities, model multiple in-flight evaluations and stale approvals, add expiry/revocation and application races, then define and kill the targeted mutants with counterexamples attributable to the intended guard.
+
+## Targeted mutation checks
+
+The asynchronous model now preserves a completed evaluation's result as evidence about its captured snapshot when current inputs change. The lifecycle enters `Stale`, clears uncommitted approvals, but retains the old accepted tuple as a historical decision. This makes delayed `Accept` and `Apply` attempts explicit: acceptance must re-check the evaluation snapshot, and application must re-check the accepted tuple against the current tuple.
+
+The CI mutation suite removes one guard at a time and requires TLC to report the corresponding invariant violation:
+
+| Mutant | Removed guard | Expected invariant |
+|---|---|---|
+| L1 | Pass outcome at acceptance | `AcceptanceSoundness` |
+| L2 | Evaluation snapshot match at acceptance | `AcceptanceSoundness` |
+| L3 | Reviewer authorization | `ApprovalAuthorization` |
+| L5 | Accepted/current tuple match at application | `ApplicationSoundness` |
+
+L3 includes an actor who is not in the authorized-reviewer set, and the type invariant only constrains approvals to be actors. The dedicated authorization invariant is therefore the reason the mutant is killed, not a type error. Each mutation run checks for its named invariant violation; a parse error, tool failure, unrelated invariant failure or surviving mutant fails the job.
+
+These mutation runs test the usefulness of the selected guards in this finite abstraction. They do not prove implementation refinement or production scheduling correctness.

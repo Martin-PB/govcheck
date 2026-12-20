@@ -33,3 +33,20 @@ La configuration borne volontairement l'exploration à une seule exécution acti
 Ce résultat ne couvre ni plusieurs workers/exécutions simultanés, ni les partitions réseau, ni l'expiration liée à l'horloge, ni la révocation de preuves, ni les courses entre réviseurs, ni l'application concurrente, ni la suite historique de mutants L1/L2/L3/L5. Il ne prouve ni le raffinement du modèle de cycle de vie atomique ni la conformité d'une implémentation.
 
 Suite : introduire des identités de preuves versionnées, modéliser plusieurs évaluations en vol et les approbations périmées, ajouter expiration/révocation et courses d'application, puis définir et tuer les mutants ciblés avec des contre-exemples imputables à la garde concernée.
+
+## Vérifications de mutation ciblées
+
+Le modèle asynchrone conserve désormais le résultat d'une évaluation terminée comme résultat relatif à son instantané initial lorsque les entrées courantes changent. Le cycle de vie passe à `Stale`, les approbations non engagées sont effacées, mais l'ancien tuple accepté est conservé comme décision historique. Les tentatives tardives de `Accept` et `Apply` deviennent ainsi explicites : l'acceptation doit revérifier l'instantané de l'évaluation, et l'application doit revérifier le tuple accepté par rapport au tuple courant.
+
+La suite de mutation CI retire une garde à la fois et exige que TLC signale la violation de l'invariant correspondant :
+
+| Mutant | Garde retirée | Invariant attendu |
+|---|---|---|
+| L1 | Résultat Pass à l'acceptation | `AcceptanceSoundness` |
+| L2 | Correspondance de l'instantané à l'acceptation | `AcceptanceSoundness` |
+| L3 | Autorisation du réviseur | `ApprovalAuthorization` |
+| L5 | Correspondance tuple accepté/courant à l'application | `ApplicationSoundness` |
+
+L3 inclut un acteur qui ne figure pas parmi les réviseurs autorisés, et l'invariant de types limite les approbations aux acteurs. C'est donc l'invariant dédié d'autorisation qui doit tuer le mutant, et non une erreur de type. Chaque exécution vérifie le nom de l'invariant violé ; une erreur de parsing, un échec d'outil, une violation sans rapport ou un mutant survivant fait échouer le job.
+
+Ces mutations testent l'utilité des gardes dans cette abstraction finie. Elles ne prouvent ni le raffinement de l'implémentation ni la correction d'un ordonnanceur de production.

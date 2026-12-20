@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run targeted TLC mutation checks for the asynchronous lifecycle model.
 
-Each mutant removes one historical guard. The run is successful only when TLC
-finds the specifically intended invariant violation, not merely any failure.
+Each mutant removes one historical guard. Success requires TLC to report the
+specifically intended invariant violation, not merely any failure.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ MODEL = ROOT / "formal/tla/GovCheckLifecycleAsync.tla"
 CONFIG = ROOT / "formal/tla/GovCheckLifecycleAsync.cfg"
 
 MUTANTS = {
-    "L1": ("Accept ==", "Apply ==", '  /\\ outcomes = [o \\in Obligations |-> Pass]\n', "AcceptanceSoundness", 0),
+    "L1": ("Accept ==", "Apply ==", "  /\\ outcomes = [o \\in Obligations |-> Pass]\n", "AcceptanceSoundness", 0),
     "L2": ("Accept ==", "Apply ==", "  /\\ EvaluationSnapshotMatches\n", "AcceptanceSoundness", 0),
     "L3": ("Approve(actor) ==", "Accept ==", "  /\\ actor \\in AuthorizedReviewers\n", "ApprovalAuthorization", 1),
     "L5": ("Apply ==", "Next ==", "  /\\ acceptedTuple = CurrentTuple\n", "ApplicationSoundness", 1),
@@ -35,18 +35,19 @@ def replace_in_action(source: str, start: str, end: str, target: str) -> str:
 
 def mutant_config(source: str, name: str, required_approvals: int) -> str:
     result = source.replace("HistoryLimit = 6", "HistoryLimit = 10")
-    result = re.sub(r"RequiredApprovals = \\d+", f"RequiredApprovals = {required_approvals}", result)
+    result = result.replace(
+        "RequiredApprovals = 1",
+        f"RequiredApprovals = {required_approvals}",
+    )
     if name == "L3":
         result = result.replace("Actors = {alice, bob}", "Actors = {alice, bob, charlie}")
         result = result.replace("AuthorizedReviewers = {alice, bob}", "AuthorizedReviewers = {bob}")
     if result == source:
         raise ValueError("configuration mutation made no change")
-    result = re.sub(
-        r"INVARIANTS\\n.*?\\n\\nPROPERTIES",
-        lambda _: f"INVARIANTS\\n  TypeOK\\n  {MUTANTS[name][3]}\\n\\nPROPERTIES",
-        result,
-        flags=re.S,
-    )
+    start = result.index("INVARIANTS\n")
+    end = result.index("\n\nPROPERTIES", start)
+    invariant = MUTANTS[name][3]
+    result = result[:start] + f"INVARIANTS\n  TypeOK\n  {invariant}" + result[end:]
     return result
 
 
@@ -62,17 +63,19 @@ def run_mutant(name: str, java_jar: Path, model_text: str, config_text: str) -> 
             mutant_config(config_text, name, approvals), encoding="utf-8"
         )
         completed = subprocess.run(
-            ["java", "-XX:+UseParallelGC", "-cp", str(java_jar.resolve()),
-             "tlc2.TLC", "-workers", "1", "-config", "mutant.cfg",
-             "GovCheckLifecycleAsync.tla"],
+            [
+                "java", "-XX:+UseParallelGC", "-cp", str(java_jar.resolve()),
+                "tlc2.TLC", "-workers", "1", "-config", "mutant.cfg",
+                "GovCheckLifecycleAsync.tla",
+            ],
             cwd=work, text=True, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, check=False, timeout=120,
         )
-        match = re.search(
-            rf"Invariant\\s+{re.escape(expected_invariant)}\\s+is violated",
+        expected = re.search(
+            rf"Invariant\s+{re.escape(expected_invariant)}\s+is violated",
             completed.stdout,
         )
-        if completed.returncode == 0 or not match:
+        if completed.returncode == 0 or expected is None:
             print(completed.stdout)
             raise RuntimeError(
                 f"{name}: expected TLC to violate {expected_invariant}; "

@@ -9,6 +9,8 @@ on:
       - 'formal/tla/GovCheckIntermodelAdapter.cfg'
       - 'formal/tla/GovCheckLifecycleAsync.tla'
       - 'formal/tla/GovCheckLifecycleAsync.cfg'
+      - 'scripts/run-lifecycle-async-mutants.py'
+      - 'scripts/run-lifecycle-async-mutants.py'
       - 'docs/research/lifecycle-async-evaluation-2026-12-04.md'
       - 'docs/research/lifecycle-async-evaluation-2026-12-04.fr.md'
       - 'docs/formal/lifecycle-model.md'
@@ -49,3 +51,23 @@ jobs:
     uses: ./.github/workflows/tla-model-reusable.yml
     with:
       model: GovCheckLifecycleAsync
+  async-mutants:
+    name: TLC mutation suite — GovCheckLifecycleAsync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download and verify pinned tla2tools v1.7.4
+        run: |
+          curl --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 20 --max-time 180 -fsSL \
+            -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+          echo "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  tla2tools.jar" | sha256sum -c -
+      - name: Kill the L1, L2, L3 and L5 async lifecycle mutants
+        run: python3 scripts/run-lifecycle-async-mutants.py --tlc-jar tla2tools.jar
+

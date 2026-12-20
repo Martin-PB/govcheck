@@ -26,6 +26,8 @@ The latest observed authenticated-receipt workflow run on PR #288 was run `47519
 
 `scripts/audit-github-acceptance-boundary.py` consumes saved JSON snapshots from read-only GitHub API calls. It reports applicable active rulesets, PR requirements, approval counts, code-owner review, required status-check names and bypass actors. Branch protection is reported independently as `inspected`, `unavailable` or `not-supplied`; absence of a snapshot is never interpreted as an empty policy.
 
+The auditor also preserves each applicable ruleset’s `current_user_can_bypass` value separately from its configured `bypass_actors`. This is caller-relative API evidence: a missing field remains explicitly marked as absent, and the report does not infer a bypass capability from an empty actor list.
+
 The report also keeps workflow execution separate from repository policy. A green workflow is not a required check unless the effective ruleset/branch-protection configuration names it.
 
 ## Reproduction

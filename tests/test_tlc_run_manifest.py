@@ -48,7 +48,7 @@ class TlcRunManifestTests(unittest.TestCase):
         self.assertEqual(self.manifest["format"], "govcheck.tlc-run-manifest/v2")
         self.assertEqual(self.manifest["run"]["id"], "123")
         self.assertEqual(self.manifest["run"]["attempt"], "2")
-        self.assertEqual(self.manifest["invocation"]["tlcToolVersion"], "1.7.4")
+        self.assertEqual(self.manifest["invocation"]["tla2toolsVersion"], "1.7.4")
         self.assertEqual(self.manifest["invocation"]["sanyVersion"], "2.1")
         self.assertEqual(self.manifest["invocation"]["tlcVersion"], "2.19")
         self.assertEqual(self.manifest["invocation"]["javaVersion"], "17.0.12")

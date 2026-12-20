@@ -54,7 +54,7 @@ def configured_checks(config_text: str) -> dict[str, list[str]]:
     for raw in config_text.splitlines():
         line = raw.split("\\*", 1)[0].strip()
         if not line: continue
-        match = re.fullmatch(r"(INVARIANT|INVARIANTS|PROPERTY|PROPERTIES)\s*(.*)", line)
+        match = re.fullmatch(r"(INVARIANTS|INVARIANT|PROPERTIES|PROPERTY)\s*(.*)", line)
         if match:
             current = match.group(1)
             if match.group(2).strip(): sections[current].append(match.group(2).strip())
